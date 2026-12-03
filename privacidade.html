@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="CH Technology — softwares e aplicativos para o seu trabalho e a sua gestão. Página oficial e Política de Privacidade dos aplicativos CH Technology.">
+    <link rel="icon" href="data:,">
+    <title>CH Technology — Política de Privacidade</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+    </style>
+    <style>
+      :root {
+        --bg: #f4f8fc;
+        --surface: #ffffff;
+        --surface-2: #e9f1f9;
+        --ink: #16283c;
+        --ink-soft: #42586e;
+        --ink-faint: #6b8098;
+        --accent: #1d6fb8;
+        --accent-strong: #14568f;
+        --accent-soft: #dcecf8;
+        --gold: #b98a1e;
+        --line: #d3e0ec;
+        --wa: #1faa55;
+        --danger: #b3372a;
+        --radius: 14px;
+        --shadow: 0 10px 30px rgba(22, 40, 60, .08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c1520;
+          --surface: #13202f;
+          --surface-2: #182a3e;
+          --ink: #e8f0f7;
+          --ink-soft: #b3c4d4;
+          --ink-faint: #8298ad;
+          --accent: #5ea9e6;
+          --accent-strong: #8cc2ef;
+          --accent-soft: #1b344d;
+          --gold: #d9ab3c;
+          --line: #27405a;
+          --wa: #2fbf6b;
+          --danger: #e88a7d;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+
+      /* ---------- Cabeçalho da marca ---------- */
+      .brand {
+        padding: 52px 0 8px;
+        text-align: left;
+      }
+      .brand .mark {
+        display: inline-flex; align-items: center; gap: 14px;
+      }
+      .brand .glyph {
+        width: 58px; height: 58px; flex: none;
+        border-radius: 14px;
+        background: var(--accent);
+        color: #fff;
+        display: grid; place-items: center;
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 700; font-size: 24px; letter-spacing: .5px;
+        box-shadow: var(--shadow);
+      }
+      .brand .logo-img {
+        width: 58px; height: 58px; flex: none;
+        border-radius: 14px;
+        object-fit: cover;
+        background: var(--surface-2);
+        box-shadow: var(--shadow);
+      }
+      .brand h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(30px, 5.4vw, 42px);
+        font-weight: 700;
+        letter-spacing: -.01em;
+        line-height: 1.15;
+      }
+      .brand .tagline {
+        margin: 16px 0 0;
+        font-size: clamp(17px, 2.6vw, 20px);
+        color: var(--ink-soft);
+        max-width: 620px;
+      }
+
+      /* ---------- Cartões de apps ---------- */
+      .apps { margin-top: 36px; }
+      .apps h2, .section-title {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 24px; font-weight: 700; margin: 0 0 6px;
+      }
+      .apps .lead { color: var(--ink-soft); margin: 0 0 18px; }
+      .app-grid {
+        display: grid; gap: 12px;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 640px) {
+        .app-grid { grid-template-columns: 1fr 1fr; }
+      }
+      .app-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+      }
+      .app-card h3 { margin: 0 0 4px; font-size: 18px; }
+      .app-card p { margin: 0; color: var(--ink-soft); font-size: 15.5px; line-height: 1.55; }
+      .app-card .plat {
+        display: inline-block; margin-top: 10px;
+        font-size: 12.5px; font-weight: 600; letter-spacing: .04em;
+        color: var(--accent-strong);
+        background: var(--accent-soft);
+        padding: 3px 10px; border-radius: 999px;
+      }
+
+      /* ---------- Contato rápido ---------- */
+      .contact-bar {
+        margin-top: 28px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px;
+        display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      }
+      .contact-bar .txt { flex: 1 1 240px; }
+      .contact-bar .txt strong { display: block; font-size: 17px; }
+      .contact-bar .txt span { color: var(--ink-soft); font-size: 15px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 44px; padding: 10px 18px;
+        border-radius: 10px; border: 1px solid transparent;
+        font-size: 15.5px; font-weight: 600; text-decoration: none;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .btn-mail { background: var(--accent); color: #fff; }
+      .btn-mail:hover { background: var(--accent-strong); }
+      .btn-wa { background: transparent; color: var(--wa); border-color: var(--wa); }
+      .btn-wa:hover { background: var(--wa); color: #fff; }
+      .btn-ghost { background: transparent; color: var(--accent-strong); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--accent); }
+
+      /* ---------- Destaque de privacidade ---------- */
+      .privacy-highlight {
+        margin-top: 28px;
+        background: var(--accent-soft);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px;
+      }
+      .privacy-highlight h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 21px; margin: 0 0 10px; line-height: 1.3;
+      }
+      .privacy-highlight p { margin: 0 0 10px; color: var(--ink); }
+      .privacy-highlight p:last-child { margin-bottom: 0; }
+      .privacy-highlight strong { color: var(--ink); }
+
+      /* ---------- Política ---------- */
+      .policy-head { margin-top: 64px; }
+      .policy-head .updated {
+        display: inline-block;
+        font-size: 13.5px; font-weight: 600; letter-spacing: .03em;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        padding: 4px 12px; border-radius: 999px;
+        margin-bottom: 14px;
+      }
+      .policy-head h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(28px, 5vw, 38px);
+        margin: 0 0 10px; line-height: 1.2;
+      }
+      .policy-head p { color: var(--ink-soft); margin: 0; max-width: 680px; }
+
+      .toc {
+        margin-top: 28px;
+        background: var(--surface-2);
+        border-radius: var(--radius);
+        padding: 20px 22px;
+      }
+      .toc strong { display: block; margin-bottom: 10px; font-size: 15px; letter-spacing: .02em; }
+      .toc ol { margin: 0; padding-left: 22px; columns: 1; }
+      @media (min-width: 640px) { .toc ol { columns: 2; column-gap: 36px; } }
+      .toc li { margin: 2px 0; break-inside: avoid; }
+      .toc a {
+        color: var(--accent-strong); text-decoration: none;
+        display: inline-block; padding: 4px 0; font-size: 15.5px;
+      }
+      .toc a:hover { text-decoration: underline; }
+
+      .policy {
+        margin-top: 12px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: clamp(22px, 4.5vw, 44px);
+        box-shadow: var(--shadow);
+      }
+      .policy section { margin-top: 38px; scroll-margin-top: 20px; }
+      .policy section:first-child { margin-top: 0; }
+      .policy h3 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 21px; margin: 0 0 10px; line-height: 1.3;
+      }
+      .policy h3 .num { color: var(--accent); margin-right: 8px; }
+      .policy p { margin: 0 0 12px; color: var(--ink); }
+      .policy p:last-child { margin-bottom: 0; }
+      .policy ul { margin: 0 0 12px; padding-left: 22px; }
+      .policy li { margin: 5px 0; }
+      .policy a { color: var(--accent-strong); }
+      .policy .note {
+        background: var(--surface-2);
+        border-radius: 10px;
+        padding: 14px 16px;
+        font-size: 15.5px;
+        color: var(--ink-soft);
+        margin: 0 0 12px;
+      }
+      .policy .note strong { color: var(--ink); }
+
+      footer {
+        margin-top: 44px; text-align: center;
+        color: var(--ink-faint); font-size: 14.5px;
+      }
+      footer a { color: var(--accent-strong); text-decoration: none; display: inline-block; padding: 8px 4px; }
+      footer a:hover { text-decoration: underline; }
+      footer .dev-link {
+        background: none; border: none; cursor: pointer;
+        color: var(--ink-faint); font: inherit; font-size: 14.5px;
+        padding: 8px 4px; text-decoration: none;
+      }
+      footer .dev-link:hover { text-decoration: underline; color: var(--accent-strong); }
+
+      /* ---------- Área Dev ---------- */
+      .dev-head { padding: 52px 0 4px; }
+      .dev-head h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(28px, 5vw, 36px); margin: 0 0 8px; line-height: 1.2;
+      }
+      .dev-note { color: var(--ink-soft); margin: 0 0 14px; font-size: 15.5px; }
+      .dev-note strong { color: var(--ink); }
+      .dev-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px;
+        margin-top: 18px;
+        box-shadow: var(--shadow);
+      }
+      .dev-card h3 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 20px; margin: 0 0 10px;
+      }
+      .field {
+        display: block;
+        margin: 0 0 14px;
+        font-size: 14.5px; font-weight: 600; color: var(--ink-soft);
+      }
+      .field input, .field textarea {
+        display: block; width: 100%;
+        margin-top: 6px;
+        padding: 10px 12px;
+        font: inherit; font-size: 16px; font-weight: 400;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .field textarea { resize: vertical; line-height: 1.5; }
+      .field textarea.code { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-size: 13.5px; }
+      .field input:focus, .field textarea:focus {
+        outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent);
+      }
+      .dev-logo-row {
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+        margin: 4px 0 14px;
+      }
+      .dev-logo-preview {
+        width: 72px; height: 72px;
+        border-radius: 14px; object-fit: cover;
+        border: 1px solid var(--line);
+        background: var(--surface-2);
+      }
+      .dev-status { font-size: 14.5px; color: var(--ink-soft); margin: 0 0 12px; }
+      .dev-status.err { color: var(--danger); font-weight: 600; }
+      .dev-app {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 14px;
+        background: var(--surface-2);
+      }
+      .dev-app .field input, .dev-app .field textarea { background: var(--surface); }
+      .dev-app .field:last-child { margin-bottom: 0; }
+      .dev-app-head {
+        display: flex; justify-content: space-between; align-items: center;
+        margin-bottom: 12px;
+      }
+      .dev-app-head strong { font-size: 15.5px; }
+      .dev-del {
+        background: none; cursor: pointer;
+        border: 1px solid var(--line); border-radius: 8px;
+        color: var(--danger); font: inherit; font-size: 13.5px; font-weight: 600;
+        padding: 6px 12px; min-height: 36px;
+      }
+      .dev-del:hover { border-color: var(--danger); }
+      .dev-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+
+      @media print {
+        body { background: #fff; }
+        .contact-bar, .toc, footer .top-link, #devView, [data-dev-only] { display: none; }
+        .policy { box-shadow: none; border: none; padding: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+    <div id="siteView">
+
+      <!-- ===================== PÁGINA INICIAL ===================== -->
+      <header class="brand">
+        <div class="mark">
+          <div class="glyph" id="brandGlyph" aria-hidden="true" hidden="">CH</div>
+          <img class="logo-img" id="brandLogo" alt="Logo da CH Technology" data-fb="" src="https://lh3.googleusercontent.com/d/1KMlGI2NCcF8TS_pd10rv3FARWSfvdthX">
+          <h1>CH Technology</h1>
+        </div>
+        <p class="tagline" id="brandTagline">Temos softwares e aplicativos para você ter um controle maior sobre o seu trabalho e a sua gestão.</p>
+      </header>
+
+      <section class="apps" aria-labelledby="apps-title">
+        <h2 id="apps-title">Nossos aplicativos, programas e site da loja</h2>
+        <p class="lead">Uma única conta de cliente dá acesso aos produtos que você adquirir. Esta página é a página oficial da CH Technology e vale para todos os aplicativos, programas e o site da loja abaixo.</p>
+        <div class="app-grid" id="appGrid"><article class="app-card"><h3>Hub — Site da Loja</h3><p>O Hub não é um aplicativo: é o site da loja da CH Technology. É por ele que você conhece, compra e gerencia os aplicativos, seus planos e suas compras.</p><span class="plat">Web · Site da loja</span></article><article class="app-card"><h3>Central de Documentos</h3><p>Organize seus documentos e envie arquivos em PDF por e-mail para quem você precisar, direto do celular.</p><span class="plat">Android</span></article><article class="app-card"><h3>Gestão Financeira CH Technology</h3><p>O Unificado é o sistema de gestão financeira da CH Technology: acompanhe seu dinheiro, seus ganhos e seus gastos em um só lugar, no celular.</p><span class="plat">Android</span></article><article class="app-card"><h3>CPU-CH</h3><p>Veja as informações do processador do seu celular em tempo real: núcleos, velocidade e desempenho.</p><span class="plat">Android</span></article><article class="app-card"><h3>Programa de gestão para PC</h3><p>Versão para computador da gestão CH Technology, com planos mensais, vitalício e personalizado.</p><span class="plat">Windows</span></article><article class="app-card"><h3>Portal do Cliente</h3><p>Acompanhe suas compras e seu plano, troque sua senha de acesso e fale com o suporte.</p><span class="plat">Web</span></article></div>
+      </section>
+
+      <div class="contact-bar">
+        <div class="txt">
+          <strong>Fale com a CH Technology</strong>
+          <span>Suporte pelo e-mail tabelacaixa@gmail.com ou pelo WhatsApp.</span>
+        </div>
+        <a class="btn btn-mail" href="mailto:tabelacaixa@gmail.com">tabelacaixa@gmail.com</a>
+        <a class="btn btn-wa" href="https://wa.me/558699518864" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+
+      <section class="privacy-highlight" aria-labelledby="privacy-highlight-title">
+        <h2 id="privacy-highlight-title">Seus dados ficam no seu aparelho</h2>
+        <p><strong>Os dados que você usa dentro dos aplicativos não são armazenados no servidor da CH Technology.</strong> Lançamentos, documentos, planilhas, notas e outros conteúdos que você cria ficam somente no seu aparelho ou no seu programa, sob o seu controle. A única exceção é quando você mesmo pede para enviar um arquivo pela Central de Documentos: nesse caso, ele fica guardado temporariamente por até 7 dias só para completar o envio, como explicado na seção 5 desta política.</p>
+        <p><strong>Toda permissão que os aplicativos pedem é só para o próprio aplicativo funcionar no seu aparelho</strong> — como abrir e salvar arquivos, usar a câmera ou acessar a internet para login e atualizações. Nenhuma permissão é usada para coletar ou enviar os seus dados sem você saber.</p>
+      </section>
+
+      <!-- ===================== POLÍTICA DE PRIVACIDADE ===================== -->
+      <div class="policy-head">
+        <span class="updated" id="policyUpdated">Última atualização: 3 de dezembro de 2026</span>
+        <h2>Política de Privacidade</h2>
+        <p>Esta política explica quais dados a CH Technology coleta, para que eles são usados e quais são os seus direitos. Ela vale para todos os aplicativos, programas, serviços e para o site da loja (Hub) da CH Technology listados acima.</p>
+      </div>
+
+      <nav class="toc" aria-label="Índice da política">
+        <strong>Índice</strong>
+        <ol id="tocList"><li><a href="#quem-somos">Quem somos</a></li><li><a href="#dados-coletados">Dados que coletamos</a></li><li><a href="#permissoes">Permissões dos aplicativos</a></li><li><a href="#login-google">Login com a conta Google</a></li><li><a href="#uso-dos-dados">Como usamos os seus dados</a></li><li><a href="#documentos-enviados">Documentos e arquivos que você envia</a></li><li><a href="#pagamentos">Compras e pagamentos</a></li><li><a href="#compartilhamento">Compartilhamento de dados</a></li><li><a href="#seguranca">Segurança e acesso à conta</a></li><li><a href="#retencao">Por quanto tempo guardamos os dados</a></li><li><a href="#seus-direitos">Seus direitos (LGPD)</a></li><li><a href="#criancas">Crianças e adolescentes</a></li><li><a href="#alteracoes">Alterações desta política</a></li><li><a href="#contato">Contato</a></li></ol>
+      </nav>
+
+      <article class="policy" id="policyBody"><section id="quem-somos"><h3><span class="num">1.</span>Quem somos</h3><p>A CH Technology é a desenvolvedora dos aplicativos e programas e a responsável pelo site da loja (Hub) listados nesta página. Somos os responsáveis pelo tratamento dos dados descritos nesta política. Para qualquer assunto sobre privacidade, fale com a gente pelo e-mail <a href="mailto:tabelacaixa@gmail.com">tabelacaixa@gmail.com</a>.</p></section><section id="dados-coletados"><h3><span class="num">2.</span>Dados que coletamos</h3><p class="note"><strong>Importante — os seus dados de uso NÃO são armazenados no nosso servidor:</strong> tudo o que você cadastra e usa dentro dos aplicativos — como lançamentos financeiros, documentos, planilhas, notas, currículos e demais conteúdos de trabalho — fica somente no seu aparelho ou no seu programa, sob o seu controle. A CH Technology não recebe, não acessa e não guarda esse conteúdo em servidor. A única exceção é o arquivo que você mesmo manda enviar pela Central de Documentos, que fica guardado temporariamente por até 7 dias só para completar o envio (veja a seção "Documentos e arquivos que você envia").</p>
+          <p>Coletamos somente os dados necessários para o funcionamento dos aplicativos e da sua conta:</p>
+          <ul>
+            <li><strong>Dados da conta:</strong> seu e-mail e sua senha de acesso. A senha é guardada de forma protegida e nunca é exibida para ninguém.</li>
+            <li><strong>Dados de acesso:</strong> registros de login, troca de senha e um identificador do aparelho, usado para manter uma sessão ativa por vez em cada aplicativo.</li>
+            <li><strong>Dados de compra:</strong> quais produtos e planos você adquiriu, datas, valores, vencimento do plano e cupons utilizados.</li>
+            <li><strong>Pontos e indicações:</strong> seu saldo de pontos, o código de convite que você vinculou e os pontos gerados pelas suas indicações.</li>
+            <li><strong>Conteúdo que você cria nos apps:</strong> as informações que você mesmo cadastra dentro de cada aplicativo (por exemplo, os lançamentos financeiros no Gestão Financeira CH Technology, o Unificado) <strong>não são armazenadas no servidor da CH Technology</strong> — ficam guardadas somente no seu aparelho ou no seu programa, sob o seu controle.</li>
+          </ul>
+          <p>Não coletamos dados de localização, contatos, fotos ou qualquer outro dado do seu aparelho que não seja necessário para o funcionamento descrito aqui.</p></section><section id="permissoes"><h3><span class="num">3.</span>Permissões dos aplicativos</h3><p>Os aplicativos da CH Technology podem pedir permissões no seu aparelho — por exemplo, acesso a arquivos, câmera, galeria, armazenamento ou internet. <strong>Todas essas permissões servem unicamente para o próprio aplicativo funcionar no seu aparelho.</strong></p>
+          <ul>
+            <li><strong>Arquivos e armazenamento:</strong> para abrir, editar, juntar, separar, converter e salvar os arquivos que você mesmo escolhe dentro do aplicativo;</li>
+            <li><strong>Câmera e galeria:</strong> quando o aplicativo tem função de escanear, fotografar ou escolher uma imagem que você quer usar;</li>
+            <li><strong>Internet:</strong> para fazer login, confirmar sua compra ou plano, receber atualizações e, quando você pede, enviar um arquivo para o destinatário que você escolheu.</li>
+          </ul>
+          <p>Nenhuma permissão é usada para coletar, copiar, enviar ou armazenar os seus dados pessoais ou o seu conteúdo em servidor sem você saber. A permissão não muda onde os seus dados ficam: eles continuam no seu aparelho, e é você quem decide o que abrir, salvar ou enviar dentro de cada aplicativo.</p>
+          <p>Você pode revisar e retirar as permissões a qualquer momento nas configurações do seu aparelho. Se retirar uma permissão, apenas a função que depende dela deixa de funcionar.</p></section><section id="login-google"><h3><span class="num">4.</span>Login com a conta Google</h3><p>Alguns aplicativos oferecem a opção de criar a conta ou entrar usando a sua conta Google. Nesse caso, recebemos do Google apenas o seu <strong>endereço de e-mail</strong>, que é usado para identificar a sua conta na CH Technology.</p>
+          <p>Não recebemos a sua senha do Google, não acessamos seu Gmail, seu Google Drive pessoal, seus arquivos nem qualquer outro serviço da sua conta Google. O uso dos dados recebidos do Google segue esta política e a Política de Uso Limitado (Limited Use) do Google.</p>
+          <p>Se preferir, você pode criar e acessar a sua conta sem usar o Google, informando o e-mail e a senha de acesso normalmente.</p></section><section id="uso-dos-dados"><h3><span class="num">5.</span>Como usamos os seus dados</h3><ul>
+            <li>Para criar e manter a sua conta e permitir o seu acesso aos aplicativos;</li>
+            <li>Para confirmar suas compras, liberar os produtos e controlar a validade dos planos;</li>
+            <li>Para enviar o recibo da compra, a senha de acesso e avisos importantes sobre os seus produtos (como mudança de preço e início de descontos);</li>
+            <li>Para creditar pontos, aplicar cupons e registrar indicações;</li>
+            <li>Para prestar suporte quando você entra em contato;</li>
+            <li>Para proteger as contas contra uso indevido, como acessos simultâneos não autorizados.</li>
+          </ul>
+          <p>Não vendemos os seus dados e não os usamos para publicidade de terceiros.</p></section><section id="documentos-enviados"><h3><span class="num">6.</span>Documentos e arquivos que você envia</h3><p>Na Central de Documentos, você pode enviar arquivos (como PDFs) por e-mail para destinatários que você mesmo escolhe. Para fazer esse envio, o arquivo passa pelo nosso servidor de envios e fica guardado temporariamente por <strong>até 7 dias</strong>; depois desse prazo, ele é apagado automaticamente e o link para de funcionar.</p>
+          <p class="note"><strong>Chave de envio:</strong> cada cliente que envia arquivos recebe uma chave pessoal de envio. Essa chave fica guardada somente no seu aparelho e serve para autorizar os seus envios. Quem só recebe arquivos não precisa de chave nenhuma.</p>
+          <p>Os arquivos são compartilhados apenas com o destinatário que você indicar. Não lemos nem usamos o conteúdo dos seus documentos para nenhuma outra finalidade.</p></section><section id="pagamentos"><h3><span class="num">7.</span>Compras e pagamentos</h3><p>Os pagamentos são processados pelo <strong>Mercado Pago</strong>. A CH Technology <strong>nunca pede os dados do seu cartão, a sua chave Pix nem os dados da sua conta de banco</strong> — nem na compra, nem em caso de reembolso.</p>
+          <p>Em caso de reembolso, o valor volta automaticamente para o mesmo meio que você usou para pagar (Pix volta para o Pix, cartão volta para o cartão), pelo próprio Mercado Pago. Quando um pagamento é reembolsado, estornado ou contestado, o acesso ao produto correspondente é encerrado e o registro da compra é mantido no nosso sistema.</p></section><section id="compartilhamento"><h3><span class="num">8.</span>Compartilhamento de dados</h3><p>Compartilhamos dados apenas com os serviços necessários para os aplicativos funcionarem:</p>
+          <ul>
+            <li><strong>Google:</strong> para o login com a conta Google (apenas o e-mail) e para o envio de e-mails e armazenamento temporário dos arquivos que você envia;</li>
+            <li><strong>Mercado Pago:</strong> para processar os pagamentos das suas compras;</li>
+            <li><strong>Destinatários escolhidos por você:</strong> os arquivos e documentos que você decide enviar pela Central de Documentos.</li>
+          </ul>
+          <p>Fora esses casos, não compartilhamos os seus dados com terceiros, exceto se formos obrigados por lei ou por ordem judicial.</p></section><section id="seguranca"><h3><span class="num">9.</span>Segurança e acesso à conta</h3><ul>
+            <li>O acesso aos aplicativos é feito com o seu e-mail, um código de verificação enviado para esse e-mail e a sua senha de acesso;</li>
+            <li>Cada conta pode estar conectada em <strong>um aparelho por vez em cada aplicativo</strong>; um novo login encerra a sessão anterior;</li>
+            <li>Você pode trocar a sua senha quando quiser pelo Portal do Cliente;</li>
+            <li>As chaves de envio de documentos são pessoais e ficam guardadas somente no seu aparelho.</li>
+          </ul>
+          <p>Mesmo com essas medidas, nenhum sistema é 100% à prova de falhas. Cuide da sua senha e não a compartilhe com ninguém — a CH Technology nunca pede a sua senha por WhatsApp ou por e-mail.</p></section><section id="retencao"><h3><span class="num">10.</span>Por quanto tempo guardamos os dados</h3><ul>
+            <li><strong>Dados da conta e das compras:</strong> enquanto a sua conta existir, para garantir o seu acesso aos produtos adquiridos;</li>
+            <li><strong>Arquivos enviados pela Central de Documentos:</strong> até 7 dias, com exclusão automática depois desse prazo;</li>
+            <li><strong>Pontos:</strong> os pontos acumulados zeram todo dia 1º de janeiro, conforme as regras do programa de pontos apresentadas no site da loja (Hub).</li>
+          </ul>
+          <p>Você pode pedir a exclusão da sua conta e dos seus dados a qualquer momento pelo e-mail de contato. A exclusão encerra o acesso aos produtos vinculados à conta.</p></section><section id="seus-direitos"><h3><span class="num">11.</span>Seus direitos (LGPD)</h3><p>De acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você tem direito a:</p>
+          <ul>
+            <li>Saber quais dados seus nós temos e como eles são usados;</li>
+            <li>Corrigir dados incorretos ou desatualizados;</li>
+            <li>Pedir a exclusão dos seus dados e da sua conta;</li>
+            <li>Revogar o consentimento para o uso dos seus dados, quando ele for a base do tratamento.</li>
+          </ul>
+          <p>Para exercer qualquer um desses direitos, basta enviar um e-mail para <a href="mailto:tabelacaixa@gmail.com">tabelacaixa@gmail.com</a> a partir do e-mail cadastrado na sua conta.</p></section><section id="criancas"><h3><span class="num">12.</span>Crianças e adolescentes</h3><p>Os aplicativos e programas da CH Technology são ferramentas de trabalho e gestão, destinadas a maiores de 18 anos. Não coletamos intencionalmente dados de crianças.</p></section><section id="alteracoes"><h3><span class="num">13.</span>Alterações desta política</h3><p>Se esta política mudar, a nova versão será publicada nesta mesma página, com a data de atualização no início do texto. Mudanças importantes também poderão ser avisadas por e-mail ou dentro dos aplicativos.</p></section><section id="contato"><h3><span class="num">14.</span>Contato</h3><p>Dúvidas sobre esta política ou sobre os seus dados:</p>
+          <ul>
+            <li><strong>E-mail:</strong> <a href="mailto:tabelacaixa@gmail.com">tabelacaixa@gmail.com</a></li>
+            <li><strong>WhatsApp:</strong> <a href="https://wa.me/558699518864" target="_blank" rel="noopener">falar com o suporte</a></li>
+          </ul></section></article>
+
+      <footer>
+        <p>© 2026 CH Technology. Todos os direitos reservados.</p>
+        <a class="top-link" href="#quem-somos" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Voltar ao início</a>
+        <p></p>
+      </footer>
+
+    </div><!-- /#siteView -->
+
+    <!-- ===================== ÁREA DEV ===================== -->
+    
+
+    </div><!-- /.wrap -->
+
+    
+  
+
+</body></html>
