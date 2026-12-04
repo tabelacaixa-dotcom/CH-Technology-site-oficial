@@ -4,7 +4,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <!-- Política de segurança: a página só se conecta ao seu Apps Script (e ao serviço de IP, só para registro). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: https://drive.google.com https://drive.usercontent.google.com https://lh3.googleusercontent.com; connect-src https://script.google.com https://script.googleusercontent.com https://api.ipify.org; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com; style-src 'unsafe-inline'; img-src data: blob: https://drive.google.com https://drive.usercontent.google.com https://lh3.googleusercontent.com https://accounts.google.com; connect-src https://script.google.com https://script.googleusercontent.com https://api.ipify.org https://accounts.google.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Portal do Cliente — CH Technology</title>
   <script>
     /* Anti-clickjacking: se esta página for aberta dentro de outro site, não funciona. */
@@ -61,14 +61,86 @@
     @keyframes wa-neon { 0%,100% { box-shadow:0 4px 14px rgba(0,0,0,.25), 0 0 10px rgba(37,211,102,.45); } 50% { box-shadow:0 4px 14px rgba(0,0,0,.25), 0 0 26px rgba(37,211,102,.9); } }
     @media (max-width:760px){ #toast{ bottom:86px; } .wa-float .wa-ball{ width:52px; height:52px; } }
     @media (prefers-reduced-motion: reduce){ .wa-float .wa-ball{ animation:none; } }
+
+    /* ===== Portal v2: tela de login, fundo pastel, Voltar, motion, pedidos ===== */
+    header, main { position:relative; z-index:1; }
+    #chPortalFundo { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+    #chPortalFundo .ch-portal-fundo-inner { position:absolute; inset:0; overflow:hidden; }
+    #chPortalFundo .ch-login-tema { opacity:.55; }
+    #chPortalFundo .ch-portal-veu { position:absolute; inset:0; background:rgba(255,255,255,.62); }
+    @keyframes chPortalFadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .card { animation:chPortalFadeUp .4s ease both; }
+    .prod { transition:transform .2s ease, box-shadow .2s ease; }
+    .prod:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(30,41,59,.14); }
+    nav button { transition:background .2s ease, color .2s ease; }
+    .pedido-badge { display:inline-block; margin-top:6px; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:800; background:#e2e8f0; color:#334155; }
+    .pedido-badge.ok { background:#dcfce7; color:#15803d; }
+    .pedido-badge.warn { background:#fef3c7; color:#92400e; }
+    .pedido-badge.err { background:#fee2e2; color:#b91c1c; }
+    .ch-voltar-btn { position:fixed; top:12px; right:12px; z-index:60; min-width:96px; padding:12px 18px; border:1px solid rgba(255,255,255,.6); border-radius:14px; background-size:cover; background-position:center; background-color:var(--acBtn); color:#fff; font-weight:800; font-size:14px; cursor:pointer; text-shadow:0 1px 4px rgba(0,0,0,.8), 0 0 8px rgba(0,0,0,.6); box-shadow:0 4px 14px rgba(0,0,0,.25); }
+    .ch-voltar-btn:focus-visible { outline:2px solid var(--ac); outline-offset:2px; }
+    @media (max-width:760px){ .ch-voltar-btn { min-width:0; padding:8px 12px; font-size:12px; top:10px; right:10px; } }
+    /* --- Tela de login (adaptada do Hub v32) --- */
+    .ch-login-tela{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b0620;transition:opacity .45s ease;}
+    .ch-login-tela.ch-login-sumindo{opacity:0;}
+    .ch-login-tela .ch-login-fundo{position:absolute;inset:0;overflow:hidden;background:#0b0620;}
+    .ch-login-tela .ch-login-fundo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .ch-login-tela .ch-login-tema{position:absolute;inset:0;overflow:hidden;background:linear-gradient(160deg,var(--ch-login-escura,#241b4d),var(--ch-login-cor,#4a7fb5) 55%,var(--ch-login-clara,#a78bfa));}
+    .ch-login-tela .ch-login-tema[data-tema="espaco"]{background:linear-gradient(180deg,#070313 0%,var(--ch-login-escura,#241b4d) 55%,var(--ch-login-cor,#4a7fb5) 130%);}
+    .ch-login-tela .ch-login-estrela{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:chLoginPiscar 2.6s ease-in-out infinite;}
+    .ch-login-tela .ch-login-planeta{position:absolute;border-radius:50%;box-shadow:inset -14px -10px 30px rgba(0,0,0,.45),0 0 40px rgba(255,255,255,.12);animation:chLoginFlutuar 11s ease-in-out infinite;}
+    .ch-login-tela .ch-login-cadente{position:absolute;width:90px;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95));transform:rotate(-32deg);animation:chLoginCadente 7s linear infinite;}
+    .ch-login-tela .ch-login-blob{position:absolute;border-radius:48% 52% 60% 40%/55% 45% 55% 45%;opacity:.85;animation:chLoginFlutuar 9s ease-in-out infinite;}
+    .ch-login-tela .ch-login-tema[data-tema="gradiente"]{background:linear-gradient(150deg,var(--ch-login-escura,#3b0764),var(--ch-login-cor,#4a7fb5) 50%,#db2777 115%);}
+    .ch-login-tela .ch-login-mancha{position:absolute;border-radius:50%;filter:blur(46px);opacity:.8;animation:chLoginDeriva 13s ease-in-out infinite alternate;}
+    @keyframes chLoginPiscar{0%,100%{opacity:.25}50%{opacity:1}}
+    @keyframes chLoginFlutuar{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-18px) rotate(4deg)}}
+    @keyframes chLoginDeriva{from{transform:translate(0,0) scale(1)}to{transform:translate(34px,-26px) scale(1.18)}}
+    @keyframes chLoginCadente{0%{transform:translate(0,0) rotate(-32deg);opacity:0}8%{opacity:1}28%{transform:translate(-260px,150px) rotate(-32deg);opacity:0}100%{transform:translate(-260px,150px) rotate(-32deg);opacity:0}}
+    .ch-login-tela .ch-login-painel{position:relative;z-index:2;width:min(92vw,400px);max-height:94vh;max-height:94dvh;overflow:auto;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.38);border-radius:24px;padding:26px 22px;box-shadow:0 24px 70px rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);}
+    .ch-login-tela .ch-login-logo{display:block;width:64px;height:64px;object-fit:contain;margin:0 auto 10px;border-radius:14px;}
+    .ch-login-tela .ch-login-painel h2{font-size:21px;font-weight:800;margin:0 0 6px;text-align:center;color:#fff;}
+    .ch-login-tela .ch-login-sub{font-size:13.5px;color:rgba(255,255,255,.85);margin:0 0 14px;line-height:1.5;text-align:center;}
+    .ch-login-tela .ch-login-status{font-size:13px;color:#fecaca;margin:0 0 12px;line-height:1.5;min-height:18px;text-align:center;}
+    .ch-login-tela .ch-login-campo{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px 14px;border-radius:13px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff;font-size:15px;outline:none;}
+    .ch-login-tela .ch-login-campo::placeholder{color:rgba(255,255,255,.6);}
+    .ch-login-tela .ch-login-campo:focus{border-color:#fff;background:rgba(255,255,255,.24);}
+    .ch-login-tela .ch-login-campo:disabled{opacity:.6;}
+    .ch-login-tela .ch-login-email-mostrado{font-size:13px;font-weight:700;margin:0 0 10px;line-height:1.5;text-align:center;color:#fff;}
+    .ch-login-tela .ch-login-primario{display:block;width:100%;border:0;border-radius:13px;padding:13px 16px;font-size:15px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--ch-login-cor,#4a7fb5),var(--ch-login-clara,#a78bfa));box-shadow:0 8px 22px rgba(0,0,0,.35);}
+    .ch-login-tela .ch-login-primario:disabled{opacity:.6;cursor:default;}
+    .ch-login-tela .ch-login-texto{display:block;width:100%;background:transparent;border:0;color:rgba(255,255,255,.9);font-weight:700;padding:9px;font-size:13px;cursor:pointer;}
+    .ch-login-tela .ch-login-texto:disabled{opacity:.6;cursor:default;}
+    .ch-login-tela .ch-login-rodape{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;}
+    .ch-login-tela .ch-login-rodape .ch-login-link{flex:0 0 auto;background:transparent;border:0;color:rgba(255,255,255,.88);font-size:12.5px;font-weight:600;text-decoration:underline;cursor:pointer;padding:10px 2px;white-space:nowrap;}
+    .ch-login-tela .ch-login-google-area{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 4px;}
+    .ch-login-tela .ch-login-google-btn{display:flex;justify-content:center;width:100%;margin:2px 0;min-height:48px;}
+    .ch-login-tela .ch-login-google-btn>div{width:100%;}
+    .ch-login-tela .ch-login-ou{display:flex;align-items:center;gap:10px;width:100%;color:rgba(255,255,255,.65);font-size:12px;font-weight:600;margin:12px 0;}
+    .ch-login-tela .ch-login-ou::before,.ch-login-tela .ch-login-ou::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.25);}
+    .ch-login-tela .ch-login-google-grande{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;background:#fff;color:#1f2937;border:0;border-radius:13px;padding:12px 16px;font-size:15px;font-weight:700;font-family:Arial,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.3);}
+    .ch-login-tela .ch-login-google-grande .ch-login-g{font-size:20px;font-weight:700;color:#4285f4;}
+    .ch-login-tela .ch-login-google-grande:disabled{opacity:.6;}
+    .ch-login-tela .ch-login-aviso{font-size:12.5px;color:rgba(255,255,255,.85);margin:8px 0 0;line-height:1.5;text-align:center;}
+    .ch-login-tela .ch-login-continuar{display:block;width:100%;background:transparent;border:0;color:rgba(255,255,255,.75);font-weight:600;padding:12px 8px 0;font-size:13px;cursor:pointer;text-decoration:underline;}
+    #chLoginPreviaAoVivo{position:relative;width:300px;max-width:100%;height:520px;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.25);margin:0 auto;background:#0b0620;}
+    #chLoginPreviaAoVivo .ch-login-tela{position:absolute;inset:0;z-index:1;}
+    #chLoginPreviaAoVivo .ch-login-painel{width:86%;padding:18px 14px;border-radius:18px;max-height:92%;}
+    #chLoginPreviaAoVivo .ch-login-painel h2{font-size:18px;}
+    #chLoginPreviaAoVivo .ch-login-sub{font-size:12px;}
+    #chLoginPreviaAoVivo .ch-login-rodape .ch-login-link{font-size:11px;}
+    #chLoginPreviaAoVivo .ch-login-primario{font-size:13px;padding:11px 10px;}
+    #chLoginPreviaAoVivo .ch-login-google-grande{font-size:13px;padding:10px 12px;}
+    @media (prefers-reduced-motion: reduce){ .card{animation:none;} .prod{transition:none;} .ch-login-tela .ch-login-estrela,.ch-login-tela .ch-login-planeta,.ch-login-tela .ch-login-blob,.ch-login-tela .ch-login-mancha,.ch-login-tela .ch-login-cadente{animation:none;} }
   </style>
 </head>
 <body>
+  <div id="chPortalFundo" aria-hidden="true" data-tema="espaco" data-cor="#c98a4a" style="--ch-login-cor: #f2e2d2; --ch-login-clara: #ebd9c7; --ch-login-escura: #d29b63; --ch-login-comp: #cce8b0;"><div class="ch-portal-fundo-inner"><div class="ch-login-tema" data-tema="espaco" data-ch-login-tema="espaco"><i class="ch-login-estrela" style="left: 83.5%; top: 68.7%; animation-delay: 0.98s; animation-duration: 3.64s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 93%; top: 31.8%; animation-delay: 1.97s; animation-duration: 1.88s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 33.8%; top: 15.7%; animation-delay: 1.85s; animation-duration: 2.17s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 70.8%; top: 9.5%; animation-delay: 0.72s; animation-duration: 1.79s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 47%; top: 98.8%; animation-delay: 1.83s; animation-duration: 1.62s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 27.6%; top: 98%; animation-delay: 1.66s; animation-duration: 2.42s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 80.6%; top: 92.8%; animation-delay: 0.99s; animation-duration: 3.48s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 82.8%; top: 64.8%; animation-delay: 1.86s; animation-duration: 3.13s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 55.5%; top: 47.4%; animation-delay: 1.28s; animation-duration: 3.26s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 83.1%; top: 16%; animation-delay: 0.21s; animation-duration: 1.76s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 38.3%; top: 30.6%; animation-delay: 2.25s; animation-duration: 2.77s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 67%; top: 29.3%; animation-delay: 2.4s; animation-duration: 3.47s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 91.8%; top: 88.6%; animation-delay: 0.35s; animation-duration: 2.36s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 83.9%; top: 28.9%; animation-delay: 1.12s; animation-duration: 3.74s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 6.9%; top: 33.5%; animation-delay: 1.59s; animation-duration: 3.43s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 22.7%; top: 9%; animation-delay: 0.39s; animation-duration: 3.29s; width: 3px; height: 3px;"></i><div class="ch-login-planeta" style="width: 150px; height: 150px; top: -30px; right: -30px; background: radial-gradient(circle at 32% 30%, rgb(235, 217, 199), rgb(242, 226, 210) 65%, rgb(210, 155, 99));"></div><div class="ch-login-planeta" style="width: 64px; height: 64px; bottom: 12%; left: 6%; animation-delay: 2.5s; background: radial-gradient(circle at 32% 30%, rgb(235, 217, 199), rgb(204, 232, 176) 70%);"></div><div class="ch-login-cadente" style="top: 18%; right: 12%;"></div></div></div><div class="ch-portal-veu"></div></div>
   <header>
     <h1><img id="brand-logo" class="brand-logo" alt="" data-ch-logo-step="direct" src="https://lh3.googleusercontent.com/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T"><span id="brand-title-text" class="hide"><span>CH</span> Technology — </span>Portal do Cliente</h1>
     <nav>
-      <button type="button" id="nav-comprar" class="on">Comprar</button>
-      <button type="button" id="nav-area">Minha área</button>
+      <button type="button" id="nav-area" class="on">Minha área</button>
+      <button type="button" id="nav-relatorio" class="">Relatório</button>
     </nav>
   </header>
 
@@ -76,62 +148,9 @@
     <!-- Configuração do endereço do servidor (aparece só se ainda não estiver configurado) -->
     
 
-    <!-- ============ COMPRAR ============ -->
-    <section id="view-comprar">
-      <div class="card" id="box-form">
-        <h2>Comprar</h2>
-        <p class="sub">Escolha o produto e a forma de pagamento. Depois da aprovação você recebe o recibo e a sua senha por e-mail.</p>
-        <label for="f-produto">Produto</label>
-        <select id="f-produto"><option value="UNIFICADO_941D2E1BF559C304F3EAD65689AA293D">Gestão Financeira — R$ 25,90</option><option value="app-demo-1">CH Central PDF &amp; Docs — R$ 0,99</option></select>
-        <div class="row">
-          <div><label for="f-nome">Seu nome</label><input id="f-nome" type="text" maxlength="60" autocomplete="name"></div>
-          <div><label for="f-email">Seu e-mail</label><input id="f-email" type="email" maxlength="120" autocomplete="email"></div>
-        </div>
-        <label>Forma de pagamento</label>
-        <div class="methods" id="methods">
-          <div class="method on" data-m="pix" role="button" tabindex="0">Pix<small>Aprovação na hora</small></div>
-          <div class="method" data-m="cartao" role="button" tabindex="0">Cartão<small>Crédito ou débito</small></div>
-          <div class="method" data-m="boleto" role="button" tabindex="0">Boleto<small>Até 3 dias úteis</small></div>
-        </div>
-        <div class="note" style="margin-top:14px">Sua conta ficará vinculada a <b>um único aparelho</b>. Não compartilhe e-mail nem senha.</div>
-        <div class="msg" id="f-msg"></div>
-        <button type="button" class="main" id="f-go" style="margin-top:8px">Continuar</button>
-      </div>
-
-      <div class="card hide" id="box-pix">
-        <h2>Pague com Pix</h2>
-        <p class="sub">Abra o app do seu banco, escolha Pix → “Pix Copia e Cola” ou leia o QR Code.</p>
-        <div class="qr"><img id="pix-qr" alt="QR Code do Pix"><div style="flex:1;min-width:220px">
-          <label>Pix Copia e Cola</label>
-          <div class="copy"><input id="pix-code" readonly=""><button type="button" class="sec" id="pix-copy">Copiar</button></div>
-          <p class="dev" id="pix-timer"></p>
-        </div></div>
-        <div class="msg warn" id="pix-status">Aguardando o pagamento…</div>
-      </div>
-
-      <div class="card hide" id="box-wait">
-        <h2 id="wait-title">Confirmando pagamento…</h2>
-        <p class="sub" id="wait-sub">Assim que o pagamento for aprovado, enviamos o recibo e a senha para o seu e-mail.</p>
-        <div class="msg warn" id="wait-status"></div>
-        <div class="row"><button type="button" class="sec" id="wait-check">Já paguei — verificar</button></div>
-      </div>
-
-      <div class="card hide" id="box-login-needed">
-        <h2>Entre para acompanhar o pagamento</h2>
-        <p class="sub">O pagamento foi criado. Para acompanhar a confirmação e depois baixar o produto, entre com o e-mail e a senha da sua conta.</p>
-        <p class="sub">Se esta é a sua primeira compra, você ainda não tem senha: quando o pagamento for aprovado, enviamos o recibo e a senha para o seu e-mail. Depois é só entrar aqui.</p>
-        <button type="button" class="main" id="ln-go">Entrar para acompanhar</button>
-      </div>
-
-      <div class="card hide" id="box-done">
-        <h2 style="color:var(--ok)">Pagamento aprovado! ✅</h2>
-        <p class="sub">Enviamos o <b>recibo</b> e a sua <b>senha</b> para <b id="done-email"></b>. Confira também o spam.</p>
-        <button type="button" class="main" id="done-go">Ir para Minha área</button>
-      </div>
-    </section>
 
     <!-- ============ MINHA ÁREA ============ -->
-    <section id="view-area" hidden="">
+    <section id="view-area">
       <div class="card" id="box-login">
         <h2>Minha área</h2>
         <p class="sub">Entre com o e-mail e a senha que você recebeu por e-mail.</p>
@@ -158,11 +177,30 @@
 
       <div id="box-area" class="hide">
         <div class="card">
-          <div class="row" style="align-items:center"><div><h2 id="a-nome">Olá</h2><p class="sub" style="margin:0" id="a-email"></p></div>
+          <div class="row" style="align-items:center"><div><h2 id="a-nome">Olá</h2><p class="sub" style="margin:0" id="a-email"></p><p class="sub" id="a-total-perfil" style="margin:4px 0 0;font-weight:700;display:none"></p></div>
             <div style="text-align:right;flex:0 0 auto"><button type="button" class="sec" id="a-logout">Sair</button></div></div>
         </div>
-        <div class="card"><h3>Meus produtos</h3><div id="a-prods"></div><div class="msg" id="a-msg"></div></div>
-        <div class="card"><h3>Meu histórico</h3><p class="sub">Suas compras (aprovadas e aguardando pagamento) e seus últimos acessos e trocas de senha. Só você vê este histórico.</p><div id="a-hist"></div><div class="msg" id="a-hist-msg"></div><button type="button" class="sec" id="a-hist-reload">Atualizar histórico</button></div>
+        <div class="card"><h3>Meus aplicativos</h3><p class="sub"><a id="a-loja-link" href="https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/" target="_blank" rel="noopener">Ver na loja</a></p><div id="a-prods"></div><div class="msg" id="a-msg"></div></div>
+        <div class="card"><h3>Meus pedidos</h3><p class="sub">Seus pedidos e o status de cada um.</p><div id="a-pedidos"></div><div class="msg" id="a-pedidos-msg"></div></div>
+        <div class="card"><h3>Meu histórico</h3><p class="sub">Suas compras (aprovadas e aguardando pagamento) e seus últimos acessos e trocas de senha. Só você vê este histórico.</p><p id="a-total" style="font-weight:800"></p><div id="a-hist"></div><div class="msg" id="a-hist-msg"></div><button type="button" class="sec" id="a-hist-reload">Atualizar histórico</button></div>
+        <div class="card">
+          <h3>Acompanhar pagamento</h3>
+          <p class="sub">Cole o código da compra (o mesmo do recibo) para ver o status do pagamento.</p>
+          <div class="row"><input id="ac-compra" type="text" maxlength="40" placeholder="Código da compra"><button type="button" class="sec" id="ac-go">Consultar</button></div>
+          <div class="msg" id="ac-msg"></div>
+        </div>
+        <div class="card">
+          <h3>Como quero entrar</h3>
+          <p class="sub">Escolha como você entra na loja e nos aplicativos.</p>
+          <p id="metodo-atual" class="sub" style="font-weight:700"></p>
+          <p id="metodo-aviso" class="sub"></p>
+          <div class="methods">
+            <div class="method metodo-btn" data-metodo="A" role="button" tabindex="0">A<small>só e-mail e senha</small></div>
+            <div class="method metodo-btn" data-metodo="B" role="button" tabindex="0">B<small>e-mail e código</small></div>
+            <div class="method metodo-btn" data-metodo="C" role="button" tabindex="0">C<small>e-mail, código e senha</small></div>
+          </div>
+          <div class="msg" id="metodo-msg"></div>
+        </div>
         <div class="card">
           <h3>Alterar senha</h3>
           <div class="row"><div><label for="p-atual">Senha atual</label><input id="p-atual" type="password" autocomplete="current-password"></div>
@@ -171,16 +209,26 @@
         </div>
       </div>
     </section>
+    <!-- ============ RELATÓRIO ============ -->
+    <section id="view-relatorio" hidden="">
+      <div class="card">
+        <h2>Relatório de compras</h2>
+        <p class="sub">Cada compra numa linha, com data, horário, valor total, desconto e status. Os mesmos dados de "Meus pedidos" — nenhuma consulta nova ao servidor.</p>
+        <div id="rel-lista"></div>
+        <div class="msg" id="rel-msg">Entre na sua conta em Minha área para ver o relatório.</div>
+        <button type="button" class="sec" id="rel-reload">Atualizar relatório</button>
+      </div>
+    </section>
     <!-- ============ DEV (só no arquivo DEV; some no export final) ============ -->
     
   </main>
-  <div id="toast" role="status" style="display: none;"></div>
+  <div id="toast" role="status" style="display: none;">Tela de login salva.</div>
   <a class="wa-float" id="wa-float" href="https://wa.me/558699518864" target="_blank" rel="noopener" aria-label="Suporte no WhatsApp">
     <span class="wa-ball"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.2-1.36A9.96 9.96 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"></path><g transform="translate(12,12) scale(0.58) translate(-12,-12)"><path fill="#25D366" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></g></svg></span>
     <span class="wa-label">Suporte</span>
   </a>
 
-  <script>var EMBEDDED_PORTAL_CONFIG = {"apiUrl":"https://script.google.com/macros/s/AKfycbxFXoTIE-xPF92m7rorVfUCsmCDZ7Y5rWwEu4KSE0x3NHTcOLMa2WZMI5es7Qu8kO5ltQ/exec","color":"#c98a4a","logoUrl":"https://drive.google.com/file/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T/view?usp=drivesdk"};/* EMBEDDED_EXPORT */</script>
+  <script>var EMBEDDED_PORTAL_CONFIG = {"apiUrl":"https://script.google.com/macros/s/AKfycbxFXoTIE-xPF92m7rorVfUCsmCDZ7Y5rWwEu4KSE0x3NHTcOLMa2WZMI5es7Qu8kO5ltQ/exec","logoUrl":"","lojaUrl":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/","telaLogin":{"fundoHorizontal":"","fundoVertical":"","tema":"espaco","cor":"#c98a4a","googleClientId":"191959079436-8mlduo2ko2rgd1spmcf692j2f13emigk.apps.googleusercontent.com","hubAppId":"HUB_43F04CC77E99E5E8E9C0DC38D87F56DA"},"voltar":{"gif":"https://drive.google.com/file/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T/view?usp=drivesdk","link":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/"}};/* EMBEDDED_EXPORT */</script>
   <script id="main-script">
   (function () {
     'use strict';
@@ -189,30 +237,65 @@
     /* Config embutida (só existe no HTML final exportado) ou da Dev (localStorage). */
     var EMBEDDED = (typeof EMBEDDED_PORTAL_CONFIG !== 'undefined') ? EMBEDDED_PORTAL_CONFIG : null;
     var DEV_CFG_KEY = 'chPortalDevCfg';
+    var LOJA_URL_PADRAO = 'https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/';
+    var HUB_APP_ID_PADRAO = 'HUB_43F04CC77E99E5E8E9C0DC38D87F56DA';
+    var V34_MSG = 'Para carregar seus produtos com o login do Google, o servidor da loja precisa estar atualizado. Enquanto isso, entre com e-mail e senha.';
+    var LICENCA_MSG = 'Você precisa de uma licença válida para entrar. Compre o aplicativo na loja e tente de novo.';
     function devCfg() { if (EMBEDDED) return EMBEDDED; try { return JSON.parse(localStorage.getItem(DEV_CFG_KEY) || '{}'); } catch (_) { return {}; } }
     function saveDevCfg(patch) { if (EMBEDDED) return; var c = devCfg(); for (var k in patch) c[k] = patch[k]; try { localStorage.setItem(DEV_CFG_KEY, JSON.stringify(c)); } catch (_) {} }
 
     var $ = function (id) { return document.getElementById(id); };
     var _dc = devCfg();
     var api = (_dc.apiUrl) || API_URL || localStorage.getItem('chApiUrl') || '';
-    var token = sessionStorage.getItem('chPortalToken') || '';
-    var metodo = 'pix', catalogo = [], pollT = null, pixT = null, busy = false;
+    var lojaUrl = _dc.lojaUrl || LOJA_URL_PADRAO;
+    /* Dois tokens: tokenCli ('cli', de lic_portal_login) e tokenLoja (loja, de appLoginGoogle ou loginCodigoSenha). */
+    var tokenCli = localStorage.getItem('chPortalTokenCli') || '';
+    var tokenLoja = localStorage.getItem('chPortalTokenLoja') || '';
+    if (!tokenCli) { var _leg = ''; try { _leg = sessionStorage.getItem('chPortalToken') || ''; } catch (_) {}
+      if (_leg) { tokenCli = _leg; try { localStorage.setItem('chPortalTokenCli', _leg); sessionStorage.removeItem('chPortalToken'); } catch (_) {} } }
+    var userEmail = localStorage.getItem('chPortalEmail') || '';
+    var userName = '';
+    var userLoja = null;
+    var busy = false;
 
+    function salvarTokens() {
+      try {
+        if (tokenCli) localStorage.setItem('chPortalTokenCli', tokenCli); else localStorage.removeItem('chPortalTokenCli');
+        if (tokenLoja) localStorage.setItem('chPortalTokenLoja', tokenLoja); else localStorage.removeItem('chPortalTokenLoja');
+        if (userEmail) localStorage.setItem('chPortalEmail', userEmail);
+      } catch (_) {}
+    }
     function toast(m) { var t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { t.style.display = 'none'; }, 4200); }
-    function show(id, on) { $(id).classList.toggle('hide', !on); }
-    function msg(id, text, cls) { var e = $(id); e.textContent = text || ''; e.className = 'msg' + (cls ? ' ' + cls : ''); }
+    function show(id, on) { var e = $(id); if (e) e.classList.toggle('hide', !on); }
+    function msg(id, text, cls) { var e = $(id); if (!e) return; e.textContent = text || ''; e.className = 'msg' + (cls ? ' ' + cls : ''); }
     function money(n) { return 'R$ ' + Number(n || 0).toFixed(2).replace('.', ','); }
     function fmtDate(iso) { try { return new Date(iso).toLocaleDateString('pt-BR'); } catch (_) { return ''; } }
     function deviceId() { var k = 'chPortalDev'; var v = localStorage.getItem(k); if (!v) { var a = new Uint8Array(20); crypto.getRandomValues(a); v = 'P' + Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); localStorage.setItem(k, v); } return v; }
+    function emailValido(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e || '').trim()); }
 
-    function call(action, payload, useToken) {
+    /* Ações lic_* que SÓ aceitam token 'cli' na v33: com token da loja o
+       servidor devolve auth_required — não é sessão expirada, é a v34 que
+       falta. Não deslogar nesse caso; avisar na área. */
+    var V34_ACOES = ['lic_meus_produtos', 'lic_meu_historico', 'lic_baixar', 'lic_chunk', 'lic_alterar_senha', 'lic_trocar_aparelho'];
+    function call(action, payload, tokenMode) {
       var body = { action: action }; for (var k in (payload || {})) body[k] = payload[k];
-      if (useToken !== false && token) body.token = token;
+      var usado = '';
+      if (tokenMode === false) { /* público: sem token */ }
+      else if (tokenMode === 'loja') { if (tokenLoja) { body.token = tokenLoja; usado = 'loja'; } }
+      else if (tokenMode === 'cli') { if (tokenCli) { body.token = tokenCli; usado = 'cli'; } }
+      else if (tokenMode === 'either') { if (tokenLoja) { body.token = tokenLoja; usado = 'loja'; } else if (tokenCli) { body.token = tokenCli; usado = 'cli'; } }
+      else { /* auto: ações lic_* preferem o tokenCli; sem ele, o tokenLoja (caminho v34) */
+        if (tokenCli) { body.token = tokenCli; usado = 'cli'; }
+        else if (tokenLoja) { body.token = tokenLoja; usado = 'loja'; }
+      }
       return fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
         .then(function (r) { return r.json(); })
         .catch(function () { return { ok: false, mensagem: 'Sem conexão com o servidor. Tente de novo.' }; })
         .then(function (d) {
-          if (d && d.error === 'auth_required') { logout(true); return { ok: false, mensagem: 'Sua sessão expirou. Entre novamente.' }; }
+          if (d && d.error === 'auth_required') {
+            if (usado === 'loja' && V34_ACOES.indexOf(action) >= 0) return { ok: false, mensagem: V34_MSG, v34: true, error: 'auth_required' };
+            logout(true); return { ok: false, mensagem: 'Sua sessão expirou. Entre novamente.' };
+          }
           return d || { ok: false, mensagem: 'Resposta inválida.' };
         });
     }
@@ -227,12 +310,10 @@
       r.setProperty('--bg', _mix(c, 0.90)); r.setProperty('--card', '#ffffff'); r.setProperty('--card2', _mix(c, 0.78));
       r.setProperty('--line', _mix(c, 0.60)); r.setProperty('--ac', c); r.setProperty('--ac2', _mix(c, 0.35)); r.setProperty('--acBtn', _shade(c, 0.78)); }
     var LOGO_FAIL_MSG = 'Não consegui carregar a logo. Compartilhe o arquivo no Drive como \'Qualquer pessoa com o link\' e tente de novo.';
-    /* Extrai o ID do arquivo de qualquer link do Drive (mesma função do Hub). */
     function driveFileId(u) {
       var m = String(u || '').match(/(?:drive|docs)\.google\.com\/(?:file\/d\/|[^\s]*?[?&]id=)([A-Za-z0-9_-]{10,})/);
       return m ? m[1] : '';
     }
-    /* Converte qualquer link do Drive para o endereço direto (mesma função do Hub). */
     function mediaUrl(u, kind) {
       var v = String(u == null ? '' : u).trim();
       if (!v || v.indexOf('data:') === 0 || v.indexOf('blob:') === 0) return v;
@@ -240,15 +321,12 @@
       if (!id) return v;
       return kind === 'audio'
         ? 'https://drive.usercontent.google.com/download?id=' + id + '&export=download'
-        : 'https://lh3.googleusercontent.com/d/' + id; // endereço direto: mantém GIF animado e transparência
+        : 'https://lh3.googleusercontent.com/d/' + id;
     }
-    /* URL direta do arquivo original (lh3, igual ao Hub: GIF anima de verdade; PNG/JPG normal). */
     function driveDirect(url) { var id = driveFileId(url); return id ? mediaUrl(url, 'image') : ''; }
-    /* Thumbnail só como reserva: imagem estática, não anima GIF. */
     function driveThumb(url) { var id = driveFileId(url); return id ? 'https://drive.google.com/thumbnail?id=' + id + '&sz=w200' : ''; }
     function setBrandTitle(showText) { var t = $('brand-title-text'); if (t) t.classList.toggle('hide', !showText); }
     function hideLogo(img) { img = img || $('brand-logo'); if (!img) return; img.onerror = null; img.removeAttribute('src'); img.classList.add('hide'); setBrandTitle(true); }
-    /* Põe a URL direta na img; se falhar, tenta o thumbnail; se falhar também, chama onBothFail. */
     function setLogoImg(img, direct, thumb, onBothFail) {
       if (!img) return;
       img.dataset.chLogoStep = 'direct';
@@ -270,17 +348,20 @@
 
     /* ---------- navegação ---------- */
     function tab(name) {
-      $('view-comprar').hidden = name !== 'comprar'; $('view-area').hidden = name !== 'area';
+      $('view-area').hidden = name !== 'area';
+      var vr = $('view-relatorio'); if (vr) vr.hidden = name !== 'relatorio';
       var vc0 = $('view-config'); if (vc0) vc0.hidden = true;
       var vd = $('view-dev'); if (vd) vd.hidden = name !== 'dev';
-      $('nav-comprar').classList.toggle('on', name === 'comprar'); $('nav-area').classList.toggle('on', name === 'area');
+      $('nav-area').classList.toggle('on', name === 'area');
+      var nr = $('nav-relatorio'); if (nr) nr.classList.toggle('on', name === 'relatorio');
       var nd = $('nav-dev'); if (nd) nd.classList.toggle('on', name === 'dev');
     }
-    $('nav-comprar').onclick = function () { tab('comprar'); }; $('nav-area').onclick = function () { tab('area'); };
+    $('nav-area').onclick = function () { tab('area'); };
+    $('nav-relatorio').onclick = function () { tab('relatorio'); abrirRelatorio(); };
 
     /* ---------- configuração do servidor ---------- */
     function needConfig() {
-      var vc1 = $('view-config'); if (vc1) { vc1.hidden = false; $('view-comprar').hidden = true; $('view-area').hidden = true; }
+      var vc1 = $('view-config'); if (vc1) { vc1.hidden = false; $('view-area').hidden = true; }
     }
     var _cs = $('cfg-save'); if (_cs) _cs.onclick = function () {
       var v = $('cfg-url').value.trim();
@@ -288,91 +369,615 @@
       localStorage.setItem('chApiUrl', v); location.reload();
     };
 
-    /* ---------- COMPRAR ---------- */
-    function loadCatalog() {
-      call('lic_catalogo', {}, false).then(function (d) {
-        var sel = $('f-produto'); sel.textContent = '';
-        if (!d.ok || !d.produtos.length) { var o = document.createElement('option'); o.textContent = 'Nenhum produto à venda no momento'; sel.appendChild(o); $('f-go').disabled = true; return; }
-        catalogo = d.produtos;
-        d.produtos.forEach(function (p) { var o = document.createElement('option'); o.value = p.produto; o.textContent = p.titulo + ' — ' + money(p.preco); sel.appendChild(o); });
-        var wanted = new URLSearchParams(location.search).get('produto'); if (wanted) sel.value = wanted;
+    /* ================= TELA DE LOGIN (adaptada do Hub v32 / Central v1.2.5) =================
+       Botão do Google GRANDE em primeiro, manual abaixo sempre visível
+       (e-mail -> código -> senha). Google via GIS -> appLoginGoogle (loja v33,
+       appId do Hub, grátis, sem compra exigida). Sem Client ID: só o manual.
+       GIS falhando: o manual continua funcionando. */
+    var CH_LOGIN_TEMAS = ['espaco', 'formas', 'gradiente'];
+    function chLoginPadrao() {
+      return { fundoHorizontal: '', fundoVertical: '', tema: 'espaco', cor: '#4a7fb5', googleClientId: '', hubAppId: HUB_APP_ID_PADRAO };
+    }
+    function chLoginNormalizarGoogleClientId(v) {
+      var s = String(v == null ? '' : v).trim();
+      s = s.replace(/^https?:\/\//i, '');
+      var barra = s.indexOf('/');
+      if (barra >= 0) s = s.slice(0, barra);
+      return s.trim();
+    }
+    function chLoginValidar(c) {
+      var p = chLoginPadrao();
+      if (!c || typeof c !== 'object') return p;
+      if (typeof c.fundoHorizontal === 'string') p.fundoHorizontal = c.fundoHorizontal.trim();
+      if (typeof c.fundoVertical === 'string') p.fundoVertical = c.fundoVertical.trim();
+      if (CH_LOGIN_TEMAS.indexOf(c.tema) >= 0) p.tema = c.tema;
+      if (typeof c.cor === 'string' && /^#[0-9a-fA-F]{6}$/.test(c.cor.trim())) p.cor = c.cor.trim();
+      else if (typeof c.cor === 'string' && /^#[0-9a-fA-F]{3}$/.test(c.cor.trim())) p.cor = c.cor.trim();
+      if (typeof c.googleClientId === 'string') p.googleClientId = chLoginNormalizarGoogleClientId(c.googleClientId);
+      if (typeof c.hubAppId === 'string' && c.hubAppId.trim()) p.hubAppId = c.hubAppId.trim();
+      return p;
+    }
+    function chLoginHexParaHsl(hex) {
+      var h = String(hex || '#4a7fb5').replace('#', '');
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      var r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255;
+      var max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, s = 0, hh = 0;
+      if (max !== min) {
+        var d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) hh = (g - b) / d + (g < b ? 6 : 0);
+        else if (max === g) hh = (b - r) / d + 2;
+        else hh = (r - g) / d + 4;
+        hh *= 60;
+      }
+      return { h: hh, s: s, l: l };
+    }
+    function chLoginHslParaHex(h, s, l) {
+      h = ((h % 360) + 360) % 360; s = Math.max(0, Math.min(1, s)); l = Math.max(0, Math.min(1, l));
+      var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2, r = 0, g = 0, b = 0;
+      if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; }
+      else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+      function v(n) { var s2 = Math.round((n + m) * 255).toString(16); return s2.length === 1 ? '0' + s2 : s2; }
+      return '#' + v(r) + v(g) + v(b);
+    }
+    function chLoginTons(cor) {
+      var hsl = chLoginHexParaHsl(cor);
+      return {
+        cor: chLoginHslParaHex(hsl.h, hsl.s, hsl.l),
+        clara: chLoginHslParaHex(hsl.h, Math.max(0, hsl.s - 0.08), Math.min(0.85, hsl.l + 0.28)),
+        escura: chLoginHslParaHex(hsl.h, hsl.s, Math.max(0.05, hsl.l - 0.28)),
+        comp: chLoginHslParaHex(hsl.h + 60, hsl.s, Math.min(0.8, hsl.l + 0.12))
+      };
+    }
+    /* Clareia um hex em direção ao branco (0..1): o fundo do Portal é a
+       versão pastel (~75% branco) da cor da tela de login. */
+    function chLoginClarearHex(hex, w) {
+      var h = String(hex || '#4a7fb5').replace('#', '');
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      function m(i) { var v = parseInt(h.slice(i, i + 2), 16); var x = Math.round(v + (255 - v) * w).toString(16); return x.length === 1 ? '0' + x : x; }
+      return '#' + m(0) + m(2) + m(4);
+    }
+    function chLoginEscolherFundo(c) {
+      c = chLoginValidar(c);
+      var larga = false;
+      try { larga = (window.innerWidth || 0) > (window.innerHeight || 0); } catch (e) {}
+      var primeiro = larga ? c.fundoHorizontal : c.fundoVertical;
+      var segundo = larga ? c.fundoVertical : c.fundoHorizontal;
+      var url = primeiro || segundo || '';
+      if (!url) return null;
+      var src = mediaUrl(url, 'image');
+      if (!src) return null;
+      return { src: src, driveId: driveFileId(url) || '', orientacao: larga ? 'horizontal' : 'vertical' };
+    }
+    function chLoginProximaUrl(img) {
+      try {
+        var id = img.getAttribute('data-ch-drive-id') || '';
+        var passo = parseInt(img.getAttribute('data-ch-login-passo') || '0', 10);
+        if (!id) return false;
+        if (passo === 0) { img.setAttribute('data-ch-login-passo', '1'); img.src = 'https://drive.google.com/uc?export=view&id=' + id; return true; }
+        if (passo === 1) { img.setAttribute('data-ch-login-passo', '2'); img.src = 'https://drive.google.com/thumbnail?id=' + id + '&sz=w1600'; return true; }
+      } catch (e) {}
+      return false;
+    }
+    function chLoginAvisarImagem(msgTxt) {
+      try { var el = document.getElementById('chLoginAvisoImagem'); if (el) el.textContent = msgTxt || ''; } catch (e) {}
+    }
+    function chLoginMontarFundo(alvo, c, opcoes) {
+      opcoes = opcoes || {};
+      c = chLoginValidar(c);
+      while (alvo.firstChild) alvo.removeChild(alvo.firstChild);
+      var tons = chLoginTons(c.cor);
+      var raiz = alvo.parentNode || alvo;
+      try {
+        raiz.style.setProperty('--ch-login-cor', tons.cor);
+        raiz.style.setProperty('--ch-login-clara', tons.clara);
+        raiz.style.setProperty('--ch-login-escura', tons.escura);
+        raiz.style.setProperty('--ch-login-comp', tons.comp);
+      } catch (e) {}
+      var tema = document.createElement('div');
+      tema.className = 'ch-login-tema';
+      tema.setAttribute('data-tema', c.tema);
+      tema.setAttribute('data-ch-login-tema', c.tema);
+      if (c.tema === 'espaco') {
+        var nEstrelas = opcoes.previa ? 16 : 34;
+        for (var i = 0; i < nEstrelas; i++) {
+          var st = document.createElement('i');
+          st.className = 'ch-login-estrela';
+          st.style.left = (Math.random() * 100).toFixed(1) + '%';
+          st.style.top = (Math.random() * 100).toFixed(1) + '%';
+          st.style.animationDelay = (Math.random() * 2.6).toFixed(2) + 's';
+          st.style.animationDuration = (1.6 + Math.random() * 2.2).toFixed(2) + 's';
+          var tam = 1 + Math.floor(Math.random() * 3);
+          st.style.width = tam + 'px'; st.style.height = tam + 'px';
+          tema.appendChild(st);
+        }
+        var p1 = document.createElement('div');
+        p1.className = 'ch-login-planeta';
+        p1.style.cssText = 'width:150px;height:150px;top:-30px;right:-30px;background:radial-gradient(circle at 32% 30%,' + tons.clara + ',' + tons.cor + ' 65%, ' + tons.escura + ');';
+        tema.appendChild(p1);
+        var p2 = document.createElement('div');
+        p2.className = 'ch-login-planeta';
+        p2.style.cssText = 'width:64px;height:64px;bottom:12%;left:6%;animation-delay:2.5s;background:radial-gradient(circle at 32% 30%,' + tons.clara + ',' + tons.comp + ' 70%);';
+        tema.appendChild(p2);
+        var cad = document.createElement('div');
+        cad.className = 'ch-login-cadente';
+        cad.style.top = '18%'; cad.style.right = '12%';
+        tema.appendChild(cad);
+      } else if (c.tema === 'formas') {
+        var blobs = [
+          { w: 210, h: 210, t: '-6%', l: '-10%', d: '0s', cor: tons.clara },
+          { w: 170, h: 170, t: '58%', l: '62%', d: '1.4s', cor: tons.comp },
+          { w: 120, h: 120, t: '12%', l: '68%', d: '2.6s', cor: tons.clara },
+          { w: 90, h: 90, t: '70%', l: '8%', d: '3.4s', cor: tons.cor },
+          { w: 150, h: 110, t: '34%', l: '30%', d: '2s', cor: tons.escura }
+        ];
+        blobs.forEach(function (b) {
+          var bl = document.createElement('div');
+          bl.className = 'ch-login-blob';
+          bl.style.cssText = 'width:' + b.w + 'px;height:' + b.h + 'px;top:' + b.t + ';left:' + b.l + ';animation-delay:' + b.d + ';background:radial-gradient(circle at 35% 30%,' + b.cor + ',' + tons.cor + ' 75%);';
+          tema.appendChild(bl);
+        });
+      } else {
+        var manchas = [
+          { w: 260, h: 260, t: '-8%', l: '-12%', d: '0s', cor: tons.clara },
+          { w: 300, h: 300, t: '42%', l: '52%', d: '2s', cor: '#db2777' },
+          { w: 200, h: 200, t: '62%', l: '-8%', d: '4s', cor: tons.comp },
+          { w: 180, h: 180, t: '8%', l: '58%', d: '1s', cor: tons.cor }
+        ];
+        manchas.forEach(function (m) {
+          var ma = document.createElement('div');
+          ma.className = 'ch-login-mancha';
+          ma.style.cssText = 'width:' + m.w + 'px;height:' + m.h + 'px;top:' + m.t + ';left:' + m.l + ';animation-delay:' + m.d + ';background:' + m.cor + ';';
+          tema.appendChild(ma);
+        });
+      }
+      alvo.appendChild(tema);
+      var fundo = chLoginEscolherFundo(c);
+      if (fundo) {
+        var img = document.createElement('img');
+        img.className = 'ch-login-fundo-img';
+        img.alt = '';
+        if (fundo.driveId) { img.setAttribute('data-ch-drive-id', fundo.driveId); img.setAttribute('data-ch-login-passo', '0'); }
+        img.onerror = function () {
+          if (!chLoginProximaUrl(img)) {
+            try { if (img.parentNode) img.parentNode.removeChild(img); } catch (e2) {}
+            chLoginAvisarImagem('Não consegui carregar a imagem de fundo do login. Confira o link na Dev — enquanto isso, o tema animado fica como fundo.');
+          }
+        };
+        img.src = fundo.src;
+        alvo.appendChild(img);
+      }
+      return alvo;
+    }
+    function chLoginMontarTela(alvo, c, opcoes) {
+      opcoes = opcoes || {};
+      c = chLoginValidar(c);
+      function pid(id) { return opcoes.previa ? id + '-previa' : id; }
+      while (alvo.firstChild) alvo.removeChild(alvo.firstChild);
+      var raiz = alvo;
+      if (opcoes.previa) {
+        raiz = document.createElement('div');
+        raiz.className = 'ch-login-tela';
+        alvo.appendChild(raiz);
+      }
+      var fundo = document.createElement('div');
+      fundo.className = 'ch-login-fundo';
+      raiz.appendChild(fundo);
+      chLoginMontarFundo(fundo, c, opcoes);
+      var painel = document.createElement('div');
+      painel.className = 'ch-login-painel';
+      var logoUrl = '';
+      try { logoUrl = devCfg().logoUrl || ''; } catch (e) {}
+      if (logoUrl) {
+        var lg = document.createElement('img');
+        lg.className = 'ch-login-logo';
+        lg.alt = 'Logo';
+        lg.onerror = function () { try { lg.style.display = 'none'; } catch (e2) {} };
+        try { lg.src = mediaUrl(logoUrl, 'image'); } catch (e3) { lg.src = logoUrl; }
+        painel.appendChild(lg);
+      }
+      function mk(tag, txt, css) {
+        var el = document.createElement(tag);
+        if (txt !== undefined && txt !== null) el.textContent = txt;
+        if (css) el.style.cssText = css;
+        return el;
+      }
+      function campo(id, tipo, placeholder, autocomplete) {
+        var inp = document.createElement('input');
+        inp.id = id; inp.type = tipo; inp.placeholder = placeholder;
+        if (autocomplete) inp.autocomplete = autocomplete;
+        inp.className = 'ch-login-campo';
+        if (opcoes.previa) inp.disabled = true;
+        return inp;
+      }
+      function btnPrimario(id, txt) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.id = id; b.textContent = txt;
+        b.className = 'ch-login-primario';
+        if (opcoes.previa) b.disabled = true;
+        return b;
+      }
+      function btnTexto(id, txt) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.id = id; b.textContent = txt;
+        b.className = 'ch-login-texto';
+        if (opcoes.previa) b.disabled = true;
+        return b;
+      }
+      var titulo = mk('h2', opcoes.modoTeste ? 'Testar login na entrada' : 'Portal do Cliente');
+      var sub = mk('p', opcoes.modoTeste
+        ? 'Teste da tela de login com a URL da loja salva na Dev. O código vai para o seu e-mail de verdade.'
+        : 'Entre com a sua conta da loja para ver seus aplicativos.', 'font-size:13.5px;color:rgba(255,255,255,.85);margin:0 0 14px;line-height:1.5;text-align:center;');
+      sub.className = 'ch-login-sub';
+      var statusEl = mk('p', '', 'font-size:13px;color:#fecaca;margin:0 0 12px;line-height:1.5;min-height:18px;text-align:center;');
+      statusEl.id = pid('ch-auth-status');
+      statusEl.className = 'ch-login-status';
+      statusEl.setAttribute('role', 'alert');
+      painel.appendChild(titulo);
+      painel.appendChild(sub);
+      painel.appendChild(statusEl);
+      var passo1 = document.createElement('div');
+      passo1.id = pid('ch-auth-passo1');
+      var googleArea = document.createElement('div');
+      googleArea.id = pid('ch-auth-google-area');
+      googleArea.className = 'ch-login-google-area';
+      googleArea.style.display = 'none';
+      var gBtnLogin = document.createElement('div');
+      gBtnLogin.className = 'ch-login-google-btn';
+      gBtnLogin.id = pid('ch-auth-google-btn-login');
+      var gAvisoLogin = mk('p', '', 'font-size:12.5px;color:rgba(255,255,255,.85);margin:8px 0 0;line-height:1.5;text-align:center;');
+      gAvisoLogin.className = 'ch-login-aviso';
+      gAvisoLogin.id = pid('ch-auth-google-aviso-login');
+      googleArea.appendChild(gBtnLogin);
+      googleArea.appendChild(gAvisoLogin);
+      if (opcoes.previa) {
+        googleArea.style.display = '';
+        var gGrandePrevia = document.createElement('button');
+        gGrandePrevia.type = 'button';
+        gGrandePrevia.className = 'ch-login-google-grande';
+        gGrandePrevia.disabled = true;
+        var gLetra = document.createElement('span');
+        gLetra.className = 'ch-login-g';
+        gLetra.textContent = 'G';
+        gGrandePrevia.appendChild(gLetra);
+        gGrandePrevia.appendChild(document.createTextNode('Continuar com o Google'));
+        gBtnLogin.appendChild(gGrandePrevia);
+      }
+      var gDivisor = mk('div', 'ou');
+      gDivisor.className = 'ch-login-ou';
+      gDivisor.id = pid('ch-auth-google-ou');
+      var manualArea = document.createElement('div');
+      manualArea.id = pid('ch-auth-manual-area');
+      var emailInput = campo(pid('ch-auth-email'), 'email', 'Seu e-mail da loja', 'email');
+      var btnEnviarCodigo = btnPrimario(pid('ch-auth-enviar-codigo'), 'Enviar código');
+      var rodape = document.createElement('div');
+      rodape.className = 'ch-login-rodape';
+      var btnCriar = document.createElement('button');
+      btnCriar.type = 'button'; btnCriar.id = pid('ch-auth-criar'); btnCriar.textContent = 'Criar conta';
+      btnCriar.className = 'ch-login-link';
+      var btnEsqueci = document.createElement('button');
+      btnEsqueci.type = 'button'; btnEsqueci.id = pid('ch-auth-esqueci'); btnEsqueci.textContent = 'Esqueceu senha';
+      btnEsqueci.className = 'ch-login-link';
+      if (opcoes.previa) { btnCriar.disabled = true; btnEsqueci.disabled = true; }
+      rodape.appendChild(btnCriar);
+      rodape.appendChild(btnEsqueci);
+      manualArea.appendChild(emailInput);
+      manualArea.appendChild(btnEnviarCodigo);
+      manualArea.appendChild(rodape);
+      passo1.appendChild(googleArea);
+      passo1.appendChild(gDivisor);
+      passo1.appendChild(manualArea);
+      if (!opcoes.previa && !opcoes.modoTeste) {
+        var btnContinuar = document.createElement('button');
+        btnContinuar.type = 'button';
+        btnContinuar.id = pid('ch-auth-continuar-sem-entrar');
+        btnContinuar.textContent = 'Continuar sem entrar';
+        btnContinuar.className = 'ch-login-continuar';
+        passo1.appendChild(btnContinuar);
+      }
+      var passo2 = document.createElement('div');
+      passo2.id = pid('ch-auth-passo2');
+      passo2.style.display = 'none';
+      var emailMostrado = mk('p', '', 'font-size:13px;font-weight:700;margin:0 0 10px;line-height:1.5;text-align:center;color:#fff;');
+      emailMostrado.className = 'ch-login-email-mostrado';
+      emailMostrado.id = pid('ch-auth-email-mostrado');
+      var codigoInput = campo(pid('ch-auth-codigo'), 'text', 'Código de 6 dígitos', 'one-time-code');
+      codigoInput.inputMode = 'numeric';
+      codigoInput.maxLength = 6;
+      var senhaInput = campo(pid('ch-auth-senha'), 'password', 'Senha de acesso', 'current-password');
+      var btnValidar = btnPrimario(pid('ch-auth-validar'), 'Validar acesso');
+      var btnReenviar = btnTexto(pid('ch-auth-reenviar'), 'Reenviar código');
+      var btnTrocarEmail = btnTexto(pid('ch-auth-trocar-email'), 'Usar outro e-mail');
+      passo2.appendChild(emailMostrado);
+      passo2.appendChild(codigoInput);
+      passo2.appendChild(senhaInput);
+      passo2.appendChild(btnValidar);
+      passo2.appendChild(btnReenviar);
+      passo2.appendChild(btnTrocarEmail);
+      painel.appendChild(passo1);
+      painel.appendChild(passo2);
+      if (opcoes.modoTeste) {
+        var btnFecharTeste = document.createElement('button');
+        btnFecharTeste.type = 'button';
+        btnFecharTeste.id = pid('ch-auth-fechar-teste');
+        btnFecharTeste.textContent = 'Fechar (teste)';
+        btnFecharTeste.className = 'ch-login-texto';
+        btnFecharTeste.style.cssText = 'display:block;width:100%;background:transparent;border:0;color:rgba(255,255,255,.75);font-weight:700;padding:12px 8px 0;font-size:13px;cursor:pointer;';
+        painel.appendChild(btnFecharTeste);
+      }
+      raiz.appendChild(painel);
+      return raiz;
+    }
+    /* Config atual da tela de login (Dev ou embutida; cor legada como reserva). */
+    function telaLoginCfg() {
+      var c = chLoginValidar((_dc && _dc.telaLogin) || {});
+      if ((!_dc.telaLogin || !_dc.telaLogin.cor) && _dc.color) {
+        var leg = chLoginValidar({ cor: _dc.color });
+        c.cor = leg.cor;
+      }
+      return c;
+    }
+    function aplicarTelaLoginAoPortal() {
+      var c = telaLoginCfg();
+      applyTheme(c.cor);
+      chPortalAplicarFundo(c);
+    }
+    /* Fundo do Portal: os mesmos elementos do tema da tela de login, em
+       pastel (cor misturada com ~75% de branco, baixa opacidade), atrás de
+       um véu branco leve para o conteúdo continuar legível. */
+    function chPortalAplicarFundo(c) {
+      var fundo = $('chPortalFundo');
+      if (!fundo) return;
+      c = c || telaLoginCfg();
+      fundo.setAttribute('data-tema', c.tema);
+      fundo.setAttribute('data-cor', c.cor);
+      var inner = fundo.querySelector('.ch-portal-fundo-inner');
+      if (!inner) return;
+      var pastel = { fundoHorizontal: c.fundoHorizontal, fundoVertical: c.fundoVertical, tema: c.tema, cor: chLoginClarearHex(c.cor, 0.75), googleClientId: '', hubAppId: c.hubAppId };
+      chLoginMontarFundo(inner, pastel, { previa: true });
+    }
+
+    /* ---------- GIS (botão do Google) ---------- */
+    var __chPortalGisPromise = null;
+    var chPortalLoginGoogleDireto = null;
+    function chLoginCarregarGIS() {
+      try {
+        if (window.google && window.google.accounts && window.google.accounts.id) return Promise.resolve(window.google.accounts.id);
+      } catch (e) {}
+      if (__chPortalGisPromise) return __chPortalGisPromise;
+      __chPortalGisPromise = new Promise(function (res, rej) {
+        var s = document.createElement('script');
+        s.src = 'https://accounts.google.com/gsi/client';
+        s.async = true; s.defer = true;
+        var feito = false;
+        function ok() {
+          if (feito) return; feito = true;
+          if (window.google && window.google.accounts && window.google.accounts.id) res(window.google.accounts.id);
+          else rej(new Error('O login do Google não carregou.'));
+        }
+        function no() { if (feito) return; feito = true; rej(new Error('Não foi possível carregar o login do Google. Verifique a internet e tente de novo.')); }
+        s.onload = ok; s.onerror = no;
+        var tmo = 8000;
+        try { if (window.__chPortalLoginGisTimeoutMs) tmo = Number(window.__chPortalLoginGisTimeoutMs) || 8000; } catch (e2) {}
+        setTimeout(function () { if (!feito) { feito = true; rej(new Error('O login do Google demorou demais. Verifique a internet e tente de novo.')); } }, tmo);
+        document.head.appendChild(s);
+      });
+      __chPortalGisPromise.catch(function () { __chPortalGisPromise = null; });
+      return __chPortalGisPromise;
+    }
+    function chPortalLoginGoogleCallback(resp) {
+      try {
+        var cred = resp && resp.credential;
+        if (!cred) throw new Error('O Google não devolveu a conta. Tente de novo.');
+        var partes = String(cred).split('.');
+        if (partes.length !== 3) throw new Error('Resposta do Google inválida. Tente de novo.');
+        var b64 = partes[1].replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        var payload = JSON.parse(atob(b64));
+        var email = String(payload.email || '').trim().toLowerCase();
+        if (!emailValido(email)) throw new Error('O Google não devolveu um e-mail válido. Tente de novo.');
+        if (typeof chPortalLoginGoogleDireto === 'function') { chPortalLoginGoogleDireto(email, cred); return; }
+        chPortalLoginGoogleDiretoImpl(email, cred).catch(function () {});
+      } catch (e) {
+        var st = document.getElementById('ch-auth-status');
+        if (st) st.textContent = (e && e.message) || 'Não foi possível usar a conta do Google.';
+      }
+    }
+    window.__chPortalLoginGoogleCallback = chPortalLoginGoogleCallback;
+    /* Login DIRETO com o Google (loja v33, ação pública appLoginGoogle).
+       AppId do Hub (grátis): sem compra exigida. Sucesso devolve token da
+       loja + user; guarda tokenLoja e chama me() para a identidade/método. */
+    function chPortalLoginGoogleDiretoImpl(email, idToken) {
+      var cfg = telaLoginCfg();
+      var appId = cfg.hubAppId || HUB_APP_ID_PADRAO;
+      return call('appLoginGoogle', { idToken: idToken, appId: appId, deviceId: deviceId() }, false).then(function (d) {
+        if (!d || !d.ok || !d.sessionId) {
+          var m = (d && (d.message || d.mensagem || d.error)) || '';
+          if (/PRODUTO_NAO_ADQUIRIDO|não adquirido|SEM_PLANO/i.test(m)) throw new Error(LICENCA_MSG);
+          throw new Error(m || 'Login negado. Tente de novo ou entre com e-mail e senha.');
+        }
+        if (d.token) { tokenLoja = d.token; }
+        if (d.user) { userLoja = d.user; userName = d.user.name || userName; }
+        userEmail = email;
+        salvarTokens();
+        if (tokenLoja) {
+          return call('me', {}, 'loja').then(function (dm) {
+            if (dm && dm.ok && dm.user) { userLoja = dm.user; userName = dm.user.name || userName; }
+            return { email: email };
+          }).catch(function () { return { email: email }; });
+        }
+        return { email: email };
       });
     }
-    Array.prototype.forEach.call(document.querySelectorAll('.method'), function (m) {
-      var pick = function () { metodo = m.getAttribute('data-m'); Array.prototype.forEach.call(document.querySelectorAll('.method'), function (x) { x.classList.toggle('on', x === m); }); };
-      m.onclick = pick; m.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
-    });
-
-    $('f-go').onclick = function () {
-      var nome = $('f-nome').value.trim(), email = $('f-email').value.trim(), produto = $('f-produto').value;
-      if (!nome) { msg('f-msg', 'Informe seu nome.'); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg('f-msg', 'Informe um e-mail válido (a senha será enviada para ele).'); return; }
-      msg('f-msg', ''); $('f-go').disabled = true; $('f-go').textContent = 'Aguarde…';
-      var back = location.protocol === 'https:' ? location.origin + location.pathname : '';
-      call('lic_checkout', { produto: produto, nome: nome, email: email, metodo: metodo, returnUrl: back }, false).then(function (d) {
-        $('f-go').disabled = false; $('f-go').textContent = 'Continuar';
-        if (!d.ok) { msg('f-msg', say(d)); return; }
-        localStorage.setItem('chPendente', JSON.stringify({ id: d.purchaseId, email: email, metodo: metodo }));
-        if (metodo === 'pix') showPix(d, email);
-        else { show('box-form', false); showWait(d.purchaseId, email, metodo); if (location.protocol === 'https:') location.href = d.checkoutUrl; else window.open(d.checkoutUrl, '_blank', 'noopener'); }
-      });
-    };
-
-    function showPix(d, email) {
-      show('box-form', false); show('box-pix', true);
-      $('pix-qr').src = d.qr_code_base64 ? 'data:image/png;base64,' + d.qr_code_base64 : '';
-      $('pix-qr').classList.toggle('hide', !d.qr_code_base64);
-      $('pix-code').value = d.qr_code;
-      var fim = new Date(d.expiraEm).getTime();
-      clearInterval(pixT); pixT = setInterval(function () {
-        var s = Math.max(0, Math.round((fim - Date.now()) / 1000));
-        $('pix-timer').textContent = s ? 'Este Pix vale por mais ' + Math.floor(s / 60) + 'min ' + ('0' + (s % 60)).slice(-2) + 's.' : 'Este Pix expirou. Volte e gere outro.';
-        if (!s) { clearInterval(pixT); stopPoll(); }
-      }, 1000);
-      if (!token) { show('box-login-needed', true); }
-      else { show('box-login-needed', false); poll(d.purchaseId, email, fim + 60000); }
+    window.__chPortalLoginGoogleDireto = chPortalLoginGoogleDiretoImpl;
+    window.__chPortalLoginCarregarGIS = chLoginCarregarGIS;
+    var chPortalTelaAberta = null;
+    var chPortalOverflowAnterior = '';
+    function chPortalLoginFechar() {
+      try {
+        if (chPortalTelaAberta && chPortalTelaAberta.parentNode) chPortalTelaAberta.parentNode.removeChild(chPortalTelaAberta);
+      } catch (e) {}
+      chPortalTelaAberta = null;
+      try { document.body.style.overflow = chPortalOverflowAnterior || ''; } catch (e2) {}
     }
-    $('pix-copy').onclick = function () {
-      var v = $('pix-code').value;
-      (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { toast('Código Pix copiado!'); }, function () { $('pix-code').select(); document.execCommand('copy'); toast('Código Pix copiado!'); });
-    };
-
-    function showWait(id, email, m) {
-      show('box-wait', true);
-      $('wait-title').textContent = m === 'boleto' ? 'Aguardando o boleto' : 'Confirmando pagamento…';
-      $('wait-sub').textContent = m === 'boleto' ? 'O boleto pode levar até 3 dias úteis para compensar. Quando for aprovado, enviamos o recibo e a senha por e-mail.' : 'Assim que o pagamento for aprovado, enviamos o recibo e a senha para o seu e-mail.';
-      if (!token) {
-        show('box-login-needed', true);
-        $('wait-status').textContent = 'Entre com e-mail e senha para acompanhar a confirmação.';
-        $('wait-check').onclick = function () { show('box-login-needed', true); toast('Entre com e-mail e senha para acompanhar o pagamento.'); };
+    function chPortalLoginAbrir(opcoes) {
+      opcoes = opcoes || {};
+      if (document.getElementById('chPortalLogin')) return;
+      var cfgLogin = chLoginValidar(opcoes.telaLogin || telaLoginCfg());
+      var tela = document.createElement('div');
+      tela.id = 'chPortalLogin';
+      tela.className = 'ch-login-tela';
+      tela.setAttribute('role', 'dialog');
+      tela.setAttribute('aria-label', opcoes.modoTeste ? 'Testar login na entrada' : 'Entrar no Portal do Cliente');
+      chLoginMontarTela(tela, cfgLogin, { modoTeste: !!opcoes.modoTeste });
+      document.body.appendChild(tela);
+      try { chPortalOverflowAnterior = document.body.style.overflow || ''; document.body.style.overflow = 'hidden'; } catch (e2) {}
+      chPortalTelaAberta = tela;
+      var status = document.getElementById('ch-auth-status');
+      var passo1 = document.getElementById('ch-auth-passo1');
+      var passo2 = document.getElementById('ch-auth-passo2');
+      var emailInput = document.getElementById('ch-auth-email');
+      var codigoInput = document.getElementById('ch-auth-codigo');
+      var senhaInput = document.getElementById('ch-auth-senha');
+      var emailMostrado = document.getElementById('ch-auth-email-mostrado');
+      var btnEnviarCodigo = document.getElementById('ch-auth-enviar-codigo');
+      var btnValidar = document.getElementById('ch-auth-validar');
+      var btnReenviar = document.getElementById('ch-auth-reenviar');
+      var btnTrocarEmail = document.getElementById('ch-auth-trocar-email');
+      var btnCriar = document.getElementById('ch-auth-criar');
+      var btnEsqueci = document.getElementById('ch-auth-esqueci');
+      var btnFecharTeste = document.getElementById('ch-auth-fechar-teste');
+      var btnContinuar = document.getElementById('ch-auth-continuar-sem-entrar');
+      if (userEmail && emailInput) emailInput.value = userEmail;
+      function mostrarPasso(n) {
+        if (passo1) passo1.style.display = n === 1 ? '' : 'none';
+        if (passo2) passo2.style.display = n === 2 ? '' : 'none';
+      }
+      function travar(botoes, t) {
+        botoes.forEach(function (b) { if (!b) return; b.disabled = t; try { b.style.opacity = t ? '.6' : '1'; } catch (e) {} });
+      }
+      function concluirLogin() {
+        try { tela.classList.add('ch-login-sumindo'); } catch (e) {}
+        setTimeout(function () {
+          chPortalLoginFechar();
+          tab('area');
+          loadArea();
+        }, 450);
+      }
+      function dispensar() { chPortalLoginFechar(); }
+      function irParaEsqueci(email) {
+        chPortalLoginFechar();
+        tab('area');
+        show('forgot-box', true);
+        if (email) $('fp-email').value = email;
+        var f = $('fp-email'); if (f) f.focus();
+      }
+      if (!api) {
+        if (status) status.textContent = 'Falta a URL do servidor da loja. Cole a URL /exec da loja na aba Dev e exporte a versão final de novo.';
+        if (passo1) passo1.style.display = 'none';
+        if (passo2) passo2.style.display = 'none';
+        if (btnFecharTeste) btnFecharTeste.addEventListener('click', dispensar);
+        if (btnContinuar) btnContinuar.addEventListener('click', dispensar);
         return;
       }
-      show('box-login-needed', false);
-      $('wait-check').onclick = function () { check(id, email, true); };
-      poll(id, email, Date.now() + 15 * 60000);
-    }
-    $('ln-go').onclick = function () { tab('area'); var p = null; try { p = JSON.parse(localStorage.getItem('chPendente') || 'null'); } catch (_) {} if (p && p.email) $('l-email').value = p.email; var s2 = $('l-senha'); if (s2) s2.focus(); };
-    function stopPoll() { clearInterval(pollT); pollT = null; }
-    function poll(id, email, until) { if (!token) return; stopPoll(); pollT = setInterval(function () { if (Date.now() > until) { stopPoll(); return; } check(id, email, false); }, 4000); check(id, email, false); }
-    function check(id, email, manual) {
-      if (!token) { if (manual) { show('box-login-needed', true); toast('Entre com e-mail e senha para acompanhar o pagamento.'); } return; }
-      call('lic_status', { purchaseId: id }).then(function (d) {
-        if (!d.ok) { if (manual) toast(say(d)); return; }
-        if (d.status === 'approved') {
-          stopPoll(); clearInterval(pixT); localStorage.removeItem('chPendente');
-          show('box-form', false); show('box-pix', false); show('box-wait', false); show('box-login-needed', false); show('box-done', true); $('done-email').textContent = email;
-          $('l-email').value = email;
-        } else if (d.status === 'revoked') { stopPoll(); msg('wait-status', 'Este pagamento foi cancelado ou reembolsado.'); }
-        else { msg('wait-status', manual ? 'Ainda não confirmado. Aguarde alguns instantes e tente de novo.' : '', 'warn'); }
+      /* ---------- Google GRANDE em primeiro (topo da caixa) ---------- */
+      var googleArea = document.getElementById('ch-auth-google-area');
+      var googleBtnLogin = document.getElementById('ch-auth-google-btn-login');
+      var googleAvisoLogin = document.getElementById('ch-auth-google-aviso-login');
+      chPortalLoginGoogleDireto = function (email, idToken) {
+        if (!document.getElementById('chPortalLogin')) return;
+        if (status) status.textContent = 'Entrando com o Google…';
+        chPortalLoginGoogleDiretoImpl(email, idToken).then(function () { concluirLogin(); }).catch(function (err) {
+          if (status) status.textContent = (err && err.message) || 'Não foi possível entrar com o Google.';
+        });
+      };
+      (function chPortalIniciarGoogle() {
+        var clientIdLogin = cfgLogin.googleClientId || '';
+        if (!clientIdLogin) return; /* sem Client ID: só o manual aparece */
+        if (googleAvisoLogin) googleAvisoLogin.textContent = 'Carregando o login do Google…';
+        chLoginCarregarGIS().then(function (gis) {
+          try {
+            gis.initialize({ client_id: clientIdLogin, callback: chPortalLoginGoogleCallback, auto_select: false });
+            if (googleBtnLogin) {
+              while (googleBtnLogin.firstChild) googleBtnLogin.removeChild(googleBtnLogin.firstChild);
+              var larg = 320;
+              try { var cw = googleBtnLogin.clientWidth || 0; if (cw > 0) larg = Math.max(200, Math.min(360, cw)); } catch (e7) {}
+              gis.renderButton(googleBtnLogin, { theme: 'outline', size: 'large', type: 'standard', text: 'signin_with', width: larg });
+            }
+            if (googleAvisoLogin) googleAvisoLogin.textContent = '';
+            if (googleArea) googleArea.style.display = '';
+          } catch (e8) {
+            if (googleAvisoLogin) googleAvisoLogin.textContent = 'Não foi possível abrir o login do Google. Use o e-mail abaixo.';
+          }
+        }).catch(function () {
+          if (googleArea) googleArea.style.display = '';
+          if (googleAvisoLogin) googleAvisoLogin.textContent = 'Não foi possível carregar o login do Google. Use o e-mail abaixo.';
+        });
+      })();
+      function irParaCodigo(email) {
+        if (emailMostrado) emailMostrado.textContent = 'Código enviado para ' + email + '. Confira a caixa de entrada (e o spam).';
+        mostrarPasso(2);
+        if (status) status.textContent = '';
+        try { if (codigoInput) codigoInput.focus(); } catch (e9) {}
+      }
+      if (btnFecharTeste) btnFecharTeste.addEventListener('click', dispensar);
+      if (btnContinuar) btnContinuar.addEventListener('click', dispensar);
+      if (btnCriar) btnCriar.addEventListener('click', function () { window.open(lojaUrl, '_blank', 'noopener'); });
+      if (btnEsqueci) btnEsqueci.addEventListener('click', function () { irParaEsqueci(emailInput ? emailInput.value.trim() : ''); });
+      if (btnEnviarCodigo) btnEnviarCodigo.addEventListener('click', function () {
+        var email = String((emailInput && emailInput.value) || '').trim().toLowerCase();
+        if (!emailValido(email)) { if (status) status.textContent = 'Digite um e-mail válido.'; try { emailInput.focus(); } catch (e10) {} return; }
+        travar([btnEnviarCodigo], true);
+        if (status) status.textContent = 'Enviando o código…';
+        call('requestCode', { email: email }, false).then(function (d) {
+          travar([btnEnviarCodigo], false);
+          if (!d.ok) { if (status) status.textContent = say(d); return; }
+          irParaCodigo(email);
+        });
+      });
+      if (emailInput) emailInput.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); if (btnEnviarCodigo) btnEnviarCodigo.click(); } });
+      if (btnReenviar) btnReenviar.addEventListener('click', function () {
+        var email = String((emailInput && emailInput.value) || '').trim().toLowerCase();
+        if (!emailValido(email)) return;
+        if (status) status.textContent = 'Enviando o código…';
+        call('requestCode', { email: email }, false).then(function (d) {
+          if (!d.ok) { if (status) status.textContent = say(d); return; }
+          irParaCodigo(email);
+        });
+      });
+      if (btnTrocarEmail) btnTrocarEmail.addEventListener('click', function () { mostrarPasso(1); if (status) status.textContent = ''; });
+      if (btnValidar) btnValidar.addEventListener('click', function () {
+        var email = String((emailInput && emailInput.value) || '').trim().toLowerCase();
+        var codigo = String((codigoInput && codigoInput.value) || '').replace(/\D/g, '');
+        var senha = (senhaInput && senhaInput.value) || '';
+        if (codigo.length !== 6) { if (status) status.textContent = 'Digite o código de 6 dígitos que chegou no seu e-mail.'; try { codigoInput.focus(); } catch (e11) {} return; }
+        if (!senha) { if (status) status.textContent = 'Digite a sua senha de acesso.'; try { senhaInput.focus(); } catch (e12) {} return; }
+        travar([btnValidar, btnReenviar], true);
+        if (status) status.textContent = 'Validando o acesso…';
+        call('loginCodigoSenha', { email: email, code: codigo, password: senha }, false).then(function (d) {
+          if (!d.ok) { travar([btnValidar, btnReenviar], false); if (status) status.textContent = say(d); return; }
+          tokenLoja = d.token || tokenLoja;
+          if (d.user) { userLoja = d.user; userName = d.user.name || userName; }
+          userEmail = email;
+          salvarTokens();
+          if (status) status.textContent = 'Entrando na sua área…';
+          call('lic_portal_login', { email: email, senha: senha, device_id: deviceId() }, false).then(function (d2) {
+            travar([btnValidar, btnReenviar], false);
+            if (!d2.ok) { if (status) status.textContent = say(d2); return; }
+            tokenCli = d2.token;
+            if (d2.usuario && d2.usuario.nome) userName = d2.usuario.nome;
+            salvarTokens();
+            concluirLogin();
+          });
+        });
       });
     }
-    $('done-go').onclick = function () { tab('area'); };
 
     /* ---------- MINHA ÁREA ---------- */
     $('l-forgot').onclick = function () { show('forgot-box', true); $('fp-email').value = $('l-email').value; };
     $('fp-go').onclick = function () {
       var email = $('fp-email').value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg('fp-msg', 'Informe um e-mail válido.'); return; }
+      if (!emailValido(email)) { msg('fp-msg', 'Informe um e-mail válido.'); return; }
       $('fp-go').disabled = true;
       call('requestCode', { email: email }, false).then(function (d) {
         $('fp-go').disabled = false;
@@ -403,35 +1008,63 @@
       call('lic_portal_login', { email: email, senha: senha, device_id: deviceId() }, false).then(function (d) {
         busy = false; $('l-go').disabled = false; $('l-senha').value = '';
         if (!d.ok) { msg('l-msg', say(d)); return; }
-        token = d.token; sessionStorage.setItem('chPortalToken', token); loadArea(); resumePendente();
+        tokenCli = d.token; userEmail = email;
+        if (d.usuario && d.usuario.nome) userName = d.usuario.nome;
+        salvarTokens(); loadArea();
       });
     };
     function logout(silent) {
-      var t = token; token = ''; sessionStorage.removeItem('chPortalToken');
-      if (t && !silent) call('lic_logout', { token: t }, false);
+      var tc = tokenCli, tl = tokenLoja;
+      tokenCli = ''; tokenLoja = ''; userLoja = null;
+      try { localStorage.removeItem('chPortalTokenCli'); localStorage.removeItem('chPortalTokenLoja'); sessionStorage.removeItem('chPortalToken'); } catch (_) {}
+      if (!silent) {
+        if (tc) call('lic_logout', { token: tc }, false);
+        if (tl) call('logout', { token: tl }, false);
+      }
       show('box-area', false); show('box-login', true);
+      if (EMBEDDED) { tab('area'); chPortalLoginAbrir(); }
     }
     $('a-logout').onclick = function () { logout(false); };
 
-    function resumePendente() {
-      var p = null; try { p = JSON.parse(localStorage.getItem('chPendente') || 'null'); } catch (_) {}
-      if (!p || !p.id) return;
-      tab('comprar');
-      show('box-form', false); show('box-pix', false); show('box-done', false); show('box-login-needed', false);
-      showWait(p.id, p.email || '', p.metodo || 'pix');
+    function mostrarAvisoV34() {
+      show('box-login', false); show('box-area', true);
+      $('a-nome').textContent = 'Olá' + (userName ? ', ' + userName : '');
+      $('a-email').textContent = userEmail || '';
+      var box = $('a-prods'); box.textContent = '';
+      var p0 = document.createElement('p'); p0.className = 'sub'; p0.textContent = V34_MSG; box.appendChild(p0);
+      msg('a-msg', V34_MSG, 'warn');
+      var hb = $('a-hist'); if (hb) hb.textContent = '';
+      var pb = $('a-pedidos'); if (pb) pb.textContent = '';
+      var tt = $('a-total'); if (tt) tt.textContent = '';
+      var tp = $('a-total-perfil'); if (tp) { tp.textContent = ''; tp.style.display = 'none'; }
+      histCache = null; histLoading = false;
+      var rb = $('rel-lista'); if (rb) rb.textContent = '';
+      msg('rel-msg', V34_MSG, 'warn');
     }
     function loadArea() {
+      histCache = null; histLoading = false;
+      var tp0 = $('a-total-perfil'); if (tp0) { tp0.textContent = ''; tp0.style.display = 'none'; }
       call('lic_meus_produtos', {}).then(function (d) {
-        if (!d.ok) { if (token) toast(say(d)); return; }
+        if (!d.ok) {
+          if (d.v34) { mostrarAvisoV34(); return; }
+          if (tokenCli || tokenLoja) toast(say(d));
+          return;
+        }
         show('box-login', false); show('box-area', true);
-        $('a-nome').textContent = 'Olá, ' + d.nome; $('a-email').textContent = '';
+        if (d.nome) userName = d.nome;
+        $('a-nome').textContent = 'Olá, ' + (d.nome || userName || '');
+        $('a-email').textContent = userEmail || '';
+        msg('a-msg', '');
         var box = $('a-prods'); box.textContent = '';
-        if (!d.produtos.length) { var p0 = document.createElement('p'); p0.className = 'sub'; p0.textContent = 'Nenhum produto ativo nesta conta.'; box.appendChild(p0); }
+        if (!d.produtos.length) {
+          var p0 = document.createElement('p'); p0.className = 'sub'; p0.textContent = 'Você ainda não tem aplicativos. Compre na loja para vê-los aqui.'; box.appendChild(p0);
+          var lk = document.createElement('a'); lk.href = lojaUrl; lk.target = '_blank'; lk.rel = 'noopener'; lk.textContent = 'Ver na loja'; lk.className = 'link-loja'; box.appendChild(lk);
+        }
         var dv = d.dispositivo || {};
         d.produtos.forEach(function (p) {
           var c = document.createElement('div'); c.className = 'prod';
           var h = document.createElement('b'); h.textContent = p.titulo; c.appendChild(h);
-          var m = document.createElement('div'); m.className = 'meta'; m.textContent = 'Comprado em ' + fmtDate(p.data) + ' • ' + money(p.valor) + ' • ' + p.forma; c.appendChild(m);
+          var m = document.createElement('div'); m.className = 'meta'; m.textContent = 'Comprado em ' + fmtDate(p.data) + (p.forma ? ' • ' + p.forma : ''); c.appendChild(m);
           var acts = document.createElement('div'); acts.className = 'acts';
           var b1 = document.createElement('button'); b1.className = 'main'; b1.textContent = '⬇ Baixar Produto'; b1.onclick = function () { download(p.produto, b1, c); };
           var b2 = document.createElement('button'); b2.className = 'sec'; b2.textContent = '🔄 Trocar de Aparelho'; b2.onclick = function () { trocar(); };
@@ -443,19 +1076,121 @@
           (dv.diasParaNovaTroca > 0 ? 'Nova troca de aparelho disponível em ' + dv.diasParaNovaTroca + ' dia(s).' : 'Troca de aparelho disponível agora.');
         box.appendChild(info);
         loadHistorico();
+        loadMetodoLogin();
       });
     }
-    /* ---------- Meu histórico (v11) ---------- */
+    /* ---------- Meu histórico (v11) + Total investido (v2) ---------- */
     function fmtDT(iso) { try { var d = new Date(iso); if (isNaN(d.getTime())) return String(iso || ''); return d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); } catch (_) { return String(iso || ''); } }
     function fmtDataHora(data, hora) { var p = String(data || '').split('-'); if (p.length !== 3) return String(data || '') + ' ' + String(hora || ''); return p[2] + '/' + p[1] + '/' + p[0] + ' às ' + String(hora || '').slice(0, 5); }
     function histItem(titulo, meta) { var d = document.createElement('div'); d.className = 'hist-item'; var b = document.createElement('b'); b.textContent = titulo; var m = document.createElement('div'); m.className = 'meta'; m.textContent = meta; d.appendChild(b); d.appendChild(m); return d; }
+    /* ---------- Meus pedidos (v2): mesma resposta do lic_meu_historico que o
+       histórico já busca — nenhuma chamada nova. Status: approved → Concluída,
+       pending → Pendente, revoked → Cancelada; desconhecido usa statusTexto. */
+    function pedidoStatus(c) {
+      if (c.status === 'approved') return { texto: 'Concluída', cls: 'ok' };
+      if (c.status === 'pending') return { texto: 'Pendente', cls: 'warn' };
+      if (c.status === 'revoked') return { texto: 'Cancelada', cls: 'err' };
+      return { texto: c.statusTexto || c.status || '—', cls: '' };
+    }
+    function renderPedidos(compras) {
+      var box = $('a-pedidos'); if (!box) return;
+      box.textContent = '';
+      if (!compras.length) { var p0 = document.createElement('p'); p0.className = 'sub'; p0.textContent = 'Você ainda não fez nenhum pedido.'; box.appendChild(p0); return; }
+      compras.forEach(function (c) {
+        var st = pedidoStatus(c);
+        var d = document.createElement('div'); d.className = 'hist-item pedido-item';
+        d.setAttribute('data-status', c.status || '');
+        var b = document.createElement('b'); b.textContent = c.titulo || c.produto; d.appendChild(b);
+        var m = document.createElement('div'); m.className = 'meta'; m.textContent = fmtDT(c.data) + ' • ' + money(c.valor) + (c.forma ? ' • ' + c.forma : ''); d.appendChild(m);
+        var badge = document.createElement('span'); badge.className = 'pedido-badge ' + st.cls; badge.textContent = st.texto; d.appendChild(badge);
+        box.appendChild(d);
+      });
+    }
+    /* ---------- Relatório (v2): mesmas compras do lic_meu_historico —
+       nenhuma chamada nova. A v33 NÃO devolve cupom/desconto por compra
+       (licMeuHistorico_ só traz produto/titulo/data/valor/forma/status/
+       statusTexto; o desconto existe na planilha Purchases, mas só o
+       relatório admin o expõe). Por isso a coluna Desconto mostra "—"
+       quando o servidor não manda o desconto — nunca inventa valor.
+       Se um servidor futuro devolver discountValue/couponCode/inviteCode,
+       o desconto passa a aparecer. */
+    var histCache = null;   // { compras, atividades } da última resposta ok
+    var histLoading = false;
+    function relDataHora(iso) {
+      var s = String(iso || '').trim();
+      if (!s) return { data: '—', hora: '' };
+      var p = s.match(/^(\d{4})-(\d{2})-(\d{2})$/); // só data: formata direto, sem new Date (evita trocar o dia pelo fuso)
+      if (p) return { data: p[3] + '/' + p[2] + '/' + p[1], hora: '' };
+      var d = new Date(s);
+      if (isNaN(d.getTime())) return { data: s, hora: '' };
+      var data = d.toLocaleDateString('pt-BR');
+      if (s.indexOf('T') < 0) return { data: data, hora: '' }; // só data, sem hora
+      return { data: data, hora: d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) };
+    }
+    function relStatus(c) {
+      if (c.status === 'approved') return { texto: 'Válida', cls: 'ok' };
+      if (c.status === 'pending') return { texto: 'Pendente', cls: 'warn' };
+      if (c.status === 'revoked') return { texto: 'Cancelada', cls: 'err' };
+      return { texto: c.statusTexto || c.status || '—', cls: '' };
+    }
+    function descontoTexto(c) {
+      var v = Number(c.discountValue || 0);
+      var cod = String(c.couponCode || c.cupom || '').trim();
+      var conv = String(c.inviteCode || c.convite || '').trim();
+      if (v > 0) return '− ' + money(v) + (cod ? ' (' + cod + ')' : (conv ? ' (convite)' : ''));
+      if (cod) return cod;
+      if (conv) return 'Convite ' + conv;
+      return '—';
+    }
+    function renderRelatorio(compras) {
+      var box = $('rel-lista'); if (!box) return;
+      box.textContent = '';
+      msg('rel-msg', '');
+      if (!compras || !compras.length) { var p0 = document.createElement('p'); p0.className = 'sub'; p0.textContent = 'Você ainda não fez nenhuma compra.'; box.appendChild(p0); return; }
+      compras.forEach(function (c) {
+        var st = relStatus(c), dh = relDataHora(c.data);
+        var d = document.createElement('div'); d.className = 'hist-item rel-item';
+        d.setAttribute('data-status', c.status || '');
+        var b = document.createElement('b'); b.textContent = c.titulo || c.produto; d.appendChild(b);
+        var m1 = document.createElement('div'); m1.className = 'meta rel-data'; m1.textContent = 'Data: ' + dh.data; d.appendChild(m1);
+        if (dh.hora) { var m2 = document.createElement('div'); m2.className = 'meta rel-hora'; m2.textContent = 'Hora: ' + dh.hora; d.appendChild(m2); }
+        var m3 = document.createElement('div'); m3.className = 'meta rel-valor'; m3.textContent = 'Valor total: ' + money(c.valor); d.appendChild(m3);
+        var m4 = document.createElement('div'); m4.className = 'meta rel-desconto'; m4.textContent = 'Desconto: ' + descontoTexto(c); d.appendChild(m4);
+        var badge = document.createElement('span'); badge.className = 'pedido-badge ' + st.cls + ' rel-status'; badge.textContent = st.texto; d.appendChild(badge);
+        box.appendChild(d);
+      });
+    }
+    function abrirRelatorio() {
+      if (histCache) { renderRelatorio(histCache.compras); return; }
+      if (histLoading) { msg('rel-msg', 'Carregando…', 'warn'); return; }
+      if (tokenCli || tokenLoja) { msg('rel-msg', 'Carregando…', 'warn'); loadHistorico(); return; }
+      var box = $('rel-lista'); if (box) box.textContent = '';
+      msg('rel-msg', 'Entre na sua conta em Minha área para ver o relatório.');
+    }
     function loadHistorico() {
       var box = $('a-hist'); if (!box) return;
+      histLoading = true;
+      var tp = $('a-total-perfil');
+      if (tp) { tp.style.display = ''; tp.textContent = 'Carregando…'; }
       box.textContent = 'Carregando…'; msg('a-hist-msg', '');
+      var _vr = $('view-relatorio'); if (_vr && !_vr.hidden) msg('rel-msg', 'Carregando…', 'warn');
       call('lic_meu_historico', {}).then(function (d) {
         box.textContent = '';
-        if (!d.ok) { var m = say(d); msg('a-hist-msg', m + (m.indexOf('desconhecida') >= 0 ? ' Atualize o servidor da loja para a v11.' : '')); return; }
+        histLoading = false;
+        if (!d.ok) {
+          histCache = null;
+          if (tp) { tp.textContent = ''; tp.style.display = 'none'; }
+          if (d.v34) { msg('a-hist-msg', V34_MSG, 'warn'); var pb = $('a-pedidos'); if (pb) pb.textContent = ''; msg('rel-msg', V34_MSG, 'warn'); return; }
+          var m = say(d); msg('a-hist-msg', m + (m.indexOf('desconhecida') >= 0 ? ' Atualize o servidor da loja para a v11.' : '')); msg('rel-msg', m); return;
+        }
         var compras = d.compras || [], atvs = d.atividades || [];
+        histCache = { compras: compras, atividades: atvs };
+        var total = 0;
+        compras.forEach(function (c) { if (c.status === 'approved') total += Number(c.valor || 0); });
+        var tt = $('a-total'); if (tt) tt.textContent = 'Total investido até hoje: ' + money(total);
+        if (tp) { tp.style.display = ''; tp.textContent = 'Total investido até hoje: ' + money(total); }
+        renderPedidos(compras);
+        renderRelatorio(compras);
         var h1 = document.createElement('h3'); h1.textContent = 'Compras'; box.appendChild(h1);
         if (!compras.length) { var p0 = document.createElement('p'); p0.className = 'sub'; p0.textContent = 'Nenhuma compra por aqui ainda.'; box.appendChild(p0); }
         compras.forEach(function (c) { box.appendChild(histItem(c.titulo || c.produto, fmtDT(c.data) + ' • ' + money(c.valor) + (c.forma ? ' • ' + c.forma : '') + ' • ' + (c.statusTexto || c.status))); });
@@ -465,6 +1200,64 @@
       });
     }
     $('a-hist-reload').onclick = function () { loadHistorico(); };
+    $('rel-reload').onclick = function () { loadHistorico(); };
+    /* ---------- Acompanhar pagamento (só consulta; sem checkout) ---------- */
+    var _acGo = $('ac-go');
+    if (_acGo) _acGo.onclick = function () {
+      var id = $('ac-compra').value.trim();
+      if (!/^[A-Za-z0-9]{10,40}$/.test(id)) { msg('ac-msg', 'Cole o código da compra (o mesmo do recibo).'); return; }
+      msg('ac-msg', 'Consultando…', 'warn');
+      call('lic_status', { purchaseId: id }, 'either').then(function (d) {
+        if (!d.ok) { msg('ac-msg', say(d)); return; }
+        var mapa = { approved: 'Aprovada', pending: 'Aguardando pagamento', revoked: 'Cancelada ou reembolsada', none: 'Compra não encontrada' };
+        var txt = 'Status: ' + (mapa[d.status] || d.status || '—');
+        if (d.produto) txt += ' • ' + d.produto;
+        if (d.valor != null) txt += ' • ' + money(d.valor);
+        msg('ac-msg', txt, d.status === 'approved' ? 'ok' : 'warn');
+      });
+    };
+    /* ---------- Como quero entrar (método de login A/B/C — vem da loja) ---------- */
+    var METODO_TXT = { A: 'A — só e-mail e senha', B: 'B — e-mail e código', C: 'C — e-mail, código e senha' };
+    function metodoAtualUI(metodo) {
+      var cur = $('metodo-atual');
+      if (cur) cur.textContent = metodo ? ('Método atual: ' + (METODO_TXT[metodo] || metodo)) : 'Método atual: não sei ainda.';
+      Array.prototype.forEach.call(document.querySelectorAll('.metodo-btn'), function (b) {
+        b.classList.toggle('on', b.getAttribute('data-metodo') === metodo);
+      });
+    }
+    function loadMetodoLogin() {
+      var aviso = $('metodo-aviso');
+      if (tokenLoja) {
+        if (aviso) aviso.textContent = '';
+        call('me', {}, 'loja').then(function (d) {
+          if (d && d.ok && d.user) { userLoja = d.user; if (d.user.name) userName = d.user.name; metodoAtualUI(d.user.metodoLoginLoja || 'B'); }
+          else if (userEmail) {
+            call('checkLogin', { email: userEmail }, false).then(function (d2) { if (d2 && d2.ok) metodoAtualUI(d2.metodoLoginLoja || 'B'); });
+          }
+        });
+      } else if (userEmail) {
+        if (aviso) aviso.textContent = 'Entre com o Google para trocar como você entra.';
+        call('checkLogin', { email: userEmail }, false).then(function (d) { if (d && d.ok) metodoAtualUI(d.metodoLoginLoja || 'B'); });
+      } else {
+        if (aviso) aviso.textContent = 'Entre com o Google para trocar como você entra.';
+      }
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.metodo-btn'), function (b) {
+      b.onclick = function () {
+        var m = b.getAttribute('data-metodo');
+        if (!tokenLoja) { msg('metodo-msg', 'Entre com o Google para trocar como você entra.'); return; }
+        msg('metodo-msg', 'Salvando…', 'warn');
+        call('setMetodoLogin', { metodo: m }, 'loja').then(function (d) {
+          if (!d.ok) {
+            if (d.error === 'SEM_SENHA' || d.code === 'SEM_SENHA') { msg('metodo-msg', 'Para usar só e-mail e senha, crie primeiro uma senha de acesso (use "Esqueci minha senha").'); return; }
+            msg('metodo-msg', say(d)); return;
+          }
+          if (d.user) userLoja = d.user;
+          metodoAtualUI(m);
+          msg('metodo-msg', 'Método de login alterado para ' + (METODO_TXT[m] || m) + '.', 'ok');
+        });
+      };
+    });
     function trocar() {
       if (!confirm('Desvincular o aparelho atual? Você só poderá trocar de aparelho de novo daqui a 30 dias.')) return;
       call('lic_trocar_aparelho', {}).then(function (d) { msg('a-msg', say(d), d.ok ? 'ok' : ''); if (d.ok) loadArea(); });
@@ -488,7 +1281,7 @@
       var bar = document.createElement('div'); bar.className = 'bar'; var fill = document.createElement('i'); bar.appendChild(fill); card.appendChild(bar);
       var done = function () { btn.disabled = false; btn.textContent = label; bar.remove(); };
       call('lic_baixar', { produto: produto, ip: '' }).then(function (d) {
-        if (!d.ok) { msg('a-msg', say(d)); done(); return; }
+        if (!d.ok) { msg('a-msg', say(d), d.v34 ? 'warn' : ''); done(); return; }
         if (d.url && !d.seguro) { window.open(d.url, '_blank', 'noopener'); done(); return; }
         var parts = [];
         function next(i) {
@@ -507,21 +1300,110 @@
       });
     };
 
+    /* ================= BOTÃO VOLTAR (GIF por link + contorno neon) =================
+       Criado em runtime pelo JS (não fica no HTML estático), então aparece
+       também no final exportado. Exige GIF E link; sem os dois, botão nenhum.
+       Fixo no canto superior direito, acima do cabeçalho e abaixo da tela de
+       login; o balão do WhatsApp fica embaixo e não é coberto. */
+    function chVoltarCorDominante(url, cb) {
+      try {
+        var img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function () {
+          try {
+            var cv = document.createElement('canvas');
+            var ctx = cv.getContext('2d');
+            if (!ctx) { cb(null); return; }
+            cv.width = 32; cv.height = 32;
+            ctx.drawImage(img, 0, 0, 32, 32);
+            var px = ctx.getImageData(0, 0, 32, 32).data;
+            var r = 0, g = 0, b = 0, n = 0;
+            for (var i = 0; i < px.length; i += 4) {
+              if (px[i + 3] < 128) continue;
+              r += px[i]; g += px[i + 1]; b += px[i + 2]; n++;
+            }
+            if (!n) { cb(null); return; }
+            cb('rgb(' + Math.round(r / n) + ',' + Math.round(g / n) + ',' + Math.round(b / n) + ')');
+          } catch (e) { cb(null); }
+        };
+        img.onerror = function () { cb(null); };
+        img.src = url;
+      } catch (e) { cb(null); }
+    }
+    function chVoltarAplicarNeon(btn, corGif) {
+      var cor = corGif || telaLoginCfg().cor || '#4a7fb5';
+      btn.style.boxShadow = '0 0 0 2px ' + cor + ', 0 0 14px 3px ' + cor + ', 0 0 28px 6px ' + cor;
+      btn.style.outline = '2px solid ' + cor;
+    }
+    function chVoltarLimparNeon(btn) {
+      btn.style.boxShadow = '';
+      btn.style.outline = '';
+    }
+    function chVoltarCriarBotao(cfg, dentroPrevia) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ch-voltar-btn';
+      btn.textContent = 'Voltar';
+      btn.setAttribute('aria-label', 'Voltar para o site');
+      btn.style.backgroundImage = 'url("' + mediaUrl(cfg.gif, 'image') + '")';
+      btn.setAttribute('data-ch-voltar-link', cfg.link);
+      var corGif = null, neonPronto = false;
+      function ligarNeon() {
+        if (neonPronto) { chVoltarAplicarNeon(btn, corGif); return; }
+        neonPronto = true;
+        chVoltarAplicarNeon(btn, null); /* feedback imediato na cor do tema; melhora para a cor do GIF quando a amostra terminar */
+        chVoltarCorDominante(mediaUrl(cfg.gif, 'image'), function (cor) { if (cor) { corGif = cor; chVoltarAplicarNeon(btn, corGif); } });
+      }
+      btn.addEventListener('mouseenter', ligarNeon);
+      btn.addEventListener('focus', ligarNeon);
+      btn.addEventListener('mouseleave', function () { chVoltarLimparNeon(btn); });
+      btn.addEventListener('blur', function () { chVoltarLimparNeon(btn); });
+      btn.addEventListener('click', function () {
+        if (dentroPrevia) { toast('Prévia: o botão levaria para ' + cfg.link); return; }
+        ligarNeon();
+        location.href = cfg.link;
+      });
+      return btn;
+    }
+    function chVoltarAplicar() {
+      var antigo = $('chPortalVoltarBtn');
+      if (antigo && antigo.parentNode) antigo.parentNode.removeChild(antigo);
+      var cfg = devCfg().voltar || {};
+      if (!cfg.gif || !cfg.link) return;
+      var btn = chVoltarCriarBotao(cfg, false);
+      btn.id = 'chPortalVoltarBtn';
+      document.body.appendChild(btn);
+    }
+    function chVoltarAtualizarPrevia() {
+      var quadro = $('chVoltarPrevia');
+      if (!quadro) return;
+      while (quadro.firstChild) quadro.removeChild(quadro.firstChild);
+      var gif = $('chVoltarGif') ? $('chVoltarGif').value.trim() : '';
+      var link = $('chVoltarLink') ? $('chVoltarLink').value.trim() : '';
+      if (!gif || !link) { quadro.textContent = 'Preencha o GIF e o link para ver a prévia do botão.'; return; }
+      var btn = chVoltarCriarBotao({ gif: gif, link: link }, true);
+      btn.style.position = 'static';
+      quadro.appendChild(btn);
+      var aviso = document.createElement('p'); aviso.className = 'dev'; aviso.textContent = 'Passe o mouse (ou toque) no botão para ver o contorno neon na cor do GIF.';
+      quadro.appendChild(aviso);
+    }
+
     
     /* ---------- balao do WhatsApp: saudacao conforme o turno ---------- */
     function waSaudacao(hora) { var h = (typeof hora === 'number') ? hora : new Date().getHours(); var turno = h < 12 ? 'bom dia' : (h < 18 ? 'boa tarde' : 'boa noite'); return 'Oi ' + turno + ' eu estou com uma dúvida, poderia me ajudar agora?'; }
     function waLink(hora) { return 'https://wa.me/558699518864?text=' + encodeURIComponent(waSaudacao(hora)); }
     var _wa = $('wa-float'); if (_wa) _wa.addEventListener('click', function (e) { e.preventDefault(); window.open(waLink(), '_blank', 'noopener'); });
     /* ---------- início ---------- */
-    applyTheme(_dc.color || '#4a7fb5'); applyLogo(_dc.logoUrl || '');
+    aplicarTelaLoginAoPortal(); applyLogo(_dc.logoUrl || '');
+    chVoltarAplicar();
+    var _lk = $('a-loja-link'); if (_lk) _lk.href = lojaUrl;
     if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(api)) { needConfig(); return; }
-    loadCatalog();
     if (location.hash === '#esqueci') { tab('area'); show('forgot-box', true); }
-    var retorno = new URLSearchParams(location.search).get('compra');
-    var pend = null; try { pend = JSON.parse(localStorage.getItem('chPendente') || 'null'); } catch (_) {}
-    if (retorno && /^[A-Za-z0-9]{10,40}$/.test(retorno)) { try { localStorage.setItem('chPendente', JSON.stringify({ id: retorno, email: (pend && pend.email) || '', metodo: 'cartao' })); } catch (_) {} show('box-form', false); showWait(retorno, (pend && pend.email) || '', 'cartao'); history.replaceState(null, '', location.pathname); }
-    if (token) { tab('area'); loadArea(); }
+    if (tokenCli || tokenLoja) { tab('area'); loadArea(); }
+    else if (EMBEDDED) { tab('area'); chPortalLoginAbrir(); }
+    else { tab('area'); }
   })();
+
   </script>
 
 
