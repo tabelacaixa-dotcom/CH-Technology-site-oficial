@@ -62,7 +62,7 @@
     @media (max-width:760px){ #toast{ bottom:86px; } .wa-float .wa-ball{ width:52px; height:52px; } }
     @media (prefers-reduced-motion: reduce){ .wa-float .wa-ball{ animation:none; } }
 
-    /* ===== Portal v2: tela de login, fundo pastel, Voltar, motion, pedidos ===== */
+    /* ===== Portal v3: botão do Google travado no clique, backup JSON na Dev, export como portal.html ===== */
     header, main { position:relative; z-index:1; }
     #chPortalFundo { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
     #chPortalFundo .ch-portal-fundo-inner { position:absolute; inset:0; overflow:hidden; }
@@ -116,6 +116,8 @@
     .ch-login-tela .ch-login-google-area{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 4px;}
     .ch-login-tela .ch-login-google-btn{display:flex;justify-content:center;width:100%;margin:2px 0;min-height:48px;}
     .ch-login-tela .ch-login-google-btn>div{width:100%;}
+    /* [V3] Botão do Google travado enquanto entra: sem clique + visual de carregando. */
+    .ch-login-tela .ch-login-google-btn.ch-login-google-bloqueado{pointer-events:none;opacity:.55;cursor:wait;}
     .ch-login-tela .ch-login-ou{display:flex;align-items:center;gap:10px;width:100%;color:rgba(255,255,255,.65);font-size:12px;font-weight:600;margin:12px 0;}
     .ch-login-tela .ch-login-ou::before,.ch-login-tela .ch-login-ou::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.25);}
     .ch-login-tela .ch-login-google-grande{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;background:#fff;color:#1f2937;border:0;border-radius:13px;padding:12px 16px;font-size:15px;font-weight:700;font-family:Arial,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.3);}
@@ -135,12 +137,12 @@
   </style>
 </head>
 <body>
-  <div id="chPortalFundo" aria-hidden="true" data-tema="espaco" data-cor="#c98a4a" style="--ch-login-cor: #f2e2d2; --ch-login-clara: #ebd9c7; --ch-login-escura: #d29b63; --ch-login-comp: #cce8b0;"><div class="ch-portal-fundo-inner"><div class="ch-login-tema" data-tema="espaco" data-ch-login-tema="espaco"><i class="ch-login-estrela" style="left: 83.5%; top: 68.7%; animation-delay: 0.98s; animation-duration: 3.64s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 93%; top: 31.8%; animation-delay: 1.97s; animation-duration: 1.88s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 33.8%; top: 15.7%; animation-delay: 1.85s; animation-duration: 2.17s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 70.8%; top: 9.5%; animation-delay: 0.72s; animation-duration: 1.79s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 47%; top: 98.8%; animation-delay: 1.83s; animation-duration: 1.62s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 27.6%; top: 98%; animation-delay: 1.66s; animation-duration: 2.42s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 80.6%; top: 92.8%; animation-delay: 0.99s; animation-duration: 3.48s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 82.8%; top: 64.8%; animation-delay: 1.86s; animation-duration: 3.13s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 55.5%; top: 47.4%; animation-delay: 1.28s; animation-duration: 3.26s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 83.1%; top: 16%; animation-delay: 0.21s; animation-duration: 1.76s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 38.3%; top: 30.6%; animation-delay: 2.25s; animation-duration: 2.77s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 67%; top: 29.3%; animation-delay: 2.4s; animation-duration: 3.47s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 91.8%; top: 88.6%; animation-delay: 0.35s; animation-duration: 2.36s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 83.9%; top: 28.9%; animation-delay: 1.12s; animation-duration: 3.74s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 6.9%; top: 33.5%; animation-delay: 1.59s; animation-duration: 3.43s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 22.7%; top: 9%; animation-delay: 0.39s; animation-duration: 3.29s; width: 3px; height: 3px;"></i><div class="ch-login-planeta" style="width: 150px; height: 150px; top: -30px; right: -30px; background: radial-gradient(circle at 32% 30%, rgb(235, 217, 199), rgb(242, 226, 210) 65%, rgb(210, 155, 99));"></div><div class="ch-login-planeta" style="width: 64px; height: 64px; bottom: 12%; left: 6%; animation-delay: 2.5s; background: radial-gradient(circle at 32% 30%, rgb(235, 217, 199), rgb(204, 232, 176) 70%);"></div><div class="ch-login-cadente" style="top: 18%; right: 12%;"></div></div></div><div class="ch-portal-veu"></div></div>
+  <div id="chPortalFundo" aria-hidden="true" data-tema="espaco" data-cor="#c98a4a" style="--ch-login-cor: #f2e2d2; --ch-login-clara: #ebd9c7; --ch-login-escura: #d29b63; --ch-login-comp: #cce8b0;"><div class="ch-portal-fundo-inner"><div class="ch-login-tema" data-tema="espaco" data-ch-login-tema="espaco"><i class="ch-login-estrela" style="left: 0.6%; top: 73%; animation-delay: 0.31s; animation-duration: 2.79s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 16.8%; top: 26.9%; animation-delay: 2.32s; animation-duration: 2.26s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 14.7%; top: 0.9%; animation-delay: 0.85s; animation-duration: 2.09s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 58.2%; top: 13.2%; animation-delay: 2.43s; animation-duration: 2.93s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 95.7%; top: 12.2%; animation-delay: 0.87s; animation-duration: 3.2s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 3%; top: 3.3%; animation-delay: 0.06s; animation-duration: 2.73s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 15.7%; top: 91.8%; animation-delay: 2.37s; animation-duration: 3.37s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 15.9%; top: 76.1%; animation-delay: 1.93s; animation-duration: 2.46s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 82.5%; top: 55.7%; animation-delay: 2.33s; animation-duration: 3.68s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 58.4%; top: 43.4%; animation-delay: 1.89s; animation-duration: 1.95s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 52.5%; top: 12.6%; animation-delay: 1.24s; animation-duration: 2.27s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 58.3%; top: 78.8%; animation-delay: 1.23s; animation-duration: 3.64s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 40.4%; top: 58.7%; animation-delay: 0.67s; animation-duration: 3.55s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 50.5%; top: 7.6%; animation-delay: 2.4s; animation-duration: 1.64s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 42.3%; top: 89.1%; animation-delay: 2.52s; animation-duration: 1.8s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 50.5%; top: 16.6%; animation-delay: 0.19s; animation-duration: 3.42s; width: 3px; height: 3px;"></i><div class="ch-login-planeta" style="width: 150px; height: 150px; top: -30px; right: -30px; background: radial-gradient(circle at 32% 30%, rgb(235, 217, 199), rgb(242, 226, 210) 65%, rgb(210, 155, 99));"></div><div class="ch-login-planeta" style="width: 64px; height: 64px; bottom: 12%; left: 6%; animation-delay: 2.5s; background: radial-gradient(circle at 32% 30%, rgb(235, 217, 199), rgb(204, 232, 176) 70%);"></div><div class="ch-login-cadente" style="top: 18%; right: 12%;"></div></div></div><div class="ch-portal-veu"></div></div>
   <header>
     <h1><img id="brand-logo" class="brand-logo" alt="" data-ch-logo-step="direct" src="https://lh3.googleusercontent.com/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T"><span id="brand-title-text" class="hide"><span>CH</span> Technology — </span>Portal do Cliente</h1>
     <nav>
       <button type="button" id="nav-area" class="on">Minha área</button>
-      <button type="button" id="nav-relatorio" class="">Relatório</button>
+      <button type="button" id="nav-relatorio">Relatório</button>
     </nav>
   </header>
 
@@ -215,20 +217,20 @@
         <h2>Relatório de compras</h2>
         <p class="sub">Cada compra numa linha, com data, horário, valor total, desconto e status. Os mesmos dados de "Meus pedidos" — nenhuma consulta nova ao servidor.</p>
         <div id="rel-lista"></div>
-        <div class="msg" id="rel-msg">Entre na sua conta em Minha área para ver o relatório.</div>
+        <div class="msg" id="rel-msg"></div>
         <button type="button" class="sec" id="rel-reload">Atualizar relatório</button>
       </div>
     </section>
     <!-- ============ DEV (só no arquivo DEV; some no export final) ============ -->
     
   </main>
-  <div id="toast" role="status" style="display: none;">Tela de login salva.</div>
+  <div id="toast" role="status" style="display: none;"></div>
   <a class="wa-float" id="wa-float" href="https://wa.me/558699518864" target="_blank" rel="noopener" aria-label="Suporte no WhatsApp">
     <span class="wa-ball"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.2-1.36A9.96 9.96 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"></path><g transform="translate(12,12) scale(0.58) translate(-12,-12)"><path fill="#25D366" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></g></svg></span>
     <span class="wa-label">Suporte</span>
   </a>
 
-  <script>var EMBEDDED_PORTAL_CONFIG = {"apiUrl":"https://script.google.com/macros/s/AKfycbxFXoTIE-xPF92m7rorVfUCsmCDZ7Y5rWwEu4KSE0x3NHTcOLMa2WZMI5es7Qu8kO5ltQ/exec","logoUrl":"","lojaUrl":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/","telaLogin":{"fundoHorizontal":"","fundoVertical":"","tema":"espaco","cor":"#c98a4a","googleClientId":"191959079436-8mlduo2ko2rgd1spmcf692j2f13emigk.apps.googleusercontent.com","hubAppId":"HUB_43F04CC77E99E5E8E9C0DC38D87F56DA"},"voltar":{"gif":"https://drive.google.com/file/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T/view?usp=drivesdk","link":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/"}};/* EMBEDDED_EXPORT */</script>
+  <script>var EMBEDDED_PORTAL_CONFIG = {"apiUrl":"https://script.google.com/macros/s/AKfycbxFXoTIE-xPF92m7rorVfUCsmCDZ7Y5rWwEu4KSE0x3NHTcOLMa2WZMI5es7Qu8kO5ltQ/exec","logoUrl":"","lojaUrl":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/","telaLogin":{"fundoHorizontal":"","fundoVertical":"","tema":"espaco","cor":"#c98a4a","googleClientId":"191959079436-8mlduo2ko2rgd1spmcf692j2f13emigk.apps.googleusercontent.com","hubAppId":"HUB_43F04CC77E99E5E8E9C0DC38D87F56DA"},"voltar":{"gif":"https://drive.google.com/file/d/1BP4fJ5dIbDiQ8uFjKLzvgitdksxobuuV/view?usp=drivesdk","link":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/"}};/* EMBEDDED_EXPORT */</script>
   <script id="main-script">
   (function () {
     'use strict';
@@ -856,6 +858,16 @@
       function travar(botoes, t) {
         botoes.forEach(function (b) { if (!b) return; b.disabled = t; try { b.style.opacity = t ? '.6' : '1'; } catch (e) {} });
       }
+      /* [V3] Trava do botão do Google: enquanto o login com o Google está
+         carregando, o contêiner do botão (o GIS renderiza um iframe dentro
+         dele) não aceita clique e fica com visual de carregando. */
+      var googleBloqueado = false;
+      function travarGoogleBtn(t) {
+        googleBloqueado = !!t;
+        if (!googleBtnLogin) return;
+        googleBtnLogin.classList.toggle('ch-login-google-bloqueado', !!t);
+        googleBtnLogin.setAttribute('aria-disabled', t ? 'true' : 'false');
+      }
       function concluirLogin() {
         try { tela.classList.add('ch-login-sumindo'); } catch (e) {}
         setTimeout(function () {
@@ -886,8 +898,12 @@
       var googleAvisoLogin = document.getElementById('ch-auth-google-aviso-login');
       chPortalLoginGoogleDireto = function (email, idToken) {
         if (!document.getElementById('chPortalLogin')) return;
+        if (googleBloqueado) return; /* [V3] 2º clique ignorado: 1 login só */
+        travarGoogleBtn(true);
         if (status) status.textContent = 'Entrando com o Google…';
         chPortalLoginGoogleDiretoImpl(email, idToken).then(function () { concluirLogin(); }).catch(function (err) {
+          /* [V3] Falhou: o botão volta a funcionar. No sucesso a tela fecha. */
+          travarGoogleBtn(false);
           if (status) status.textContent = (err && err.message) || 'Não foi possível entrar com o Google.';
         });
       };
