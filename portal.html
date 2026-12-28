@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" style="--bg: rgb(250,243,237); --card: #ffffff; --card2: rgb(243,229,215); --line: rgb(233,208,183); --ac: #c98a4a; --ac2: rgb(220,179,137); --acBtn: rgb(157,108,58);"><head>
+<html lang="pt-BR" style="--bg: rgb(237,242,248); --card: #ffffff; --card2: rgb(215,227,239); --line: rgb(183,204,225); --ac: #4a7fb5; --ac2: rgb(137,172,207); --acBtn: rgb(58,99,141);"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="favicon.ico">
@@ -7,6 +7,7 @@
   <!-- Política de segurança: a página só se conecta ao seu Apps Script (e ao serviço de IP, só para registro). -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com; style-src 'unsafe-inline'; img-src data: blob: https://drive.google.com https://drive.usercontent.google.com https://lh3.googleusercontent.com https://accounts.google.com; connect-src https://script.google.com https://script.googleusercontent.com https://api.ipify.org https://accounts.google.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Portal do Cliente — CH Technology</title>
+  <!-- Portal DEV v6 (2026-12-28): a Política de Privacidade mora externamente no site (privacidade.html); aqui fica só o link discreto (login, rodapé e Meus dados), com endereço configurável na Dev e gravado no final exportado. Meus dados, exclusão digitando "eu confirmo", método A/B/C, troca de senha, Campo sigiloso e visual vidro/dourado intactos. Base: DEV v5. -->
   <script>
     /* Anti-clickjacking: se esta página for aberta dentro de outro site, não funciona. */
     (function () { var f = false; try { f = window.top !== window.self; } catch (_) { f = true; } if (f) { document.documentElement.textContent = ''; var b = document.createElement('body'); b.textContent = 'Por segurança, esta página não pode ser exibida dentro de outro site.'; document.documentElement.appendChild(b); try { window.stop(); } catch (_) {} } })();
@@ -135,15 +136,52 @@
     #chLoginPreviaAoVivo .ch-login-primario{font-size:13px;padding:11px 10px;}
     #chLoginPreviaAoVivo .ch-login-google-grande{font-size:13px;padding:10px 12px;}
     @media (prefers-reduced-motion: reduce){ .card{animation:none;} .prod{transition:none;} .ch-login-tela .ch-login-estrela,.ch-login-tela .ch-login-planeta,.ch-login-tela .ch-login-blob,.ch-login-tela .ch-login-mancha,.ch-login-tela .ch-login-cadente{animation:none;} }
+
+    /* ===== Portal v5: visual do novo Hub + LGPD ===== */
+    :root{--ouro:#b8860b;--ouro2:#d4af37;--pastel:#fdf6e3;}
+    body{background:linear-gradient(160deg,#fffaf0,#fdf3d8 45%,#f7ead0);}
+    header{background:rgba(255,252,245,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(212,175,55,.45);box-shadow:0 4px 24px rgba(184,134,11,.10);}
+    header h1 span{color:var(--ouro);}
+    nav{flex-wrap:wrap;}
+    nav button{padding:6px 14px;font-size:12.5px;background:rgba(255,255,255,.65);border-color:rgba(212,175,55,.5);}
+    nav button.on{background:linear-gradient(90deg,#b8860b,#d4af37);color:#fff;}
+    .card{background:rgba(255,255,255,.78);backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25);border:1px solid rgba(212,175,55,.4);box-shadow:0 10px 34px rgba(120,90,10,.10);border-radius:20px;}
+    button.main{padding:9px 20px;border-radius:999px;background:linear-gradient(90deg,#b8860b,#d4af37);box-shadow:0 6px 18px rgba(184,134,11,.30);}
+    button.sec{padding:8px 18px;border-radius:999px;border-color:rgba(212,175,55,.55);background:rgba(255,255,255,.7);}
+    input,select{border-radius:999px;padding:10px 16px;}
+    .prod{background:rgba(253,246,227,.85);border-color:rgba(212,175,55,.4);}
+    .ch-alfredo{display:inline-block;vertical-align:middle;margin-right:8px;}
+    .ch-finalidade{font-size:12px;color:var(--mut);margin:2px 0 0;}
+    .ch-rodape{position:relative;z-index:1;text-align:center;padding:2px 16px 96px;}
+    .ch-rodape a{font-size:12.5px;color:var(--mut);text-decoration:underline;}
+    .ch-login-tela .ch-login-privacidade{display:block;text-align:center;margin-top:12px;color:rgba(255,255,255,.78);font-size:12px;font-weight:600;text-decoration:underline;}
+    .ch-dado{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;border-top:1px solid rgba(212,175,55,.35);font-size:14px;}
+    .ch-dado b{color:#8a6508;white-space:nowrap;}
+    .ch-dado span{text-align:right;word-break:break-word;}
+    #chRecusa{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:200;background:#b91c1c;color:#fff;font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:14px;box-shadow:0 12px 32px rgba(185,28,28,.4);max-width:92vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;}
+    #chRecusa.on{opacity:1;transform:translate(-50%,0);}
+    .ch-modal-fundo{position:fixed;inset:0;z-index:150;background:rgba(30,20,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;}
+    .ch-modal{background:rgba(255,253,248,.96);backdrop-filter:blur(14px);border:1px solid rgba(212,175,55,.5);border-radius:20px;max-width:440px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.3);max-height:90dvh;overflow:auto;}
+    .ch-modal .row{margin-top:16px;}
+    @media (max-width:760px){
+      nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:2px;-webkit-overflow-scrolling:touch;}
+      nav button{flex:0 0 auto;}
+      header{padding:10px 12px;} main{padding:16px 12px 90px;}
+      .card{padding:16px;} button.main,button.sec{padding:9px 16px;}
+      #chRecusa{bottom:88px;}
+      .ch-dado{flex-direction:column;gap:2px;} .ch-dado span{text-align:left;}
+    }
+    @media (prefers-reduced-motion: reduce){#chRecusa{transition:none;}}
   </style>
 </head>
-<body style="">
-  <div id="chPortalFundo" aria-hidden="true" data-tema="formas" data-cor="#c98a4a" style="--ch-login-cor: #f2e2d2; --ch-login-clara: #ebd9c7; --ch-login-escura: #d29b63; --ch-login-comp: #cce8b0;"><div class="ch-portal-fundo-inner"><div class="ch-login-tema" data-tema="formas" data-ch-login-tema="formas"><div class="ch-login-blob" style="width: 210px; height: 210px; top: -6%; left: -10%; animation-delay: 0s; background: radial-gradient(circle at 35% 30%, rgb(235, 217, 199), rgb(242, 226, 210) 75%);"></div><div class="ch-login-blob" style="width: 170px; height: 170px; top: 58%; left: 62%; animation-delay: 1.4s; background: radial-gradient(circle at 35% 30%, rgb(204, 232, 176), rgb(242, 226, 210) 75%);"></div><div class="ch-login-blob" style="width: 120px; height: 120px; top: 12%; left: 68%; animation-delay: 2.6s; background: radial-gradient(circle at 35% 30%, rgb(235, 217, 199), rgb(242, 226, 210) 75%);"></div><div class="ch-login-blob" style="width: 90px; height: 90px; top: 70%; left: 8%; animation-delay: 3.4s; background: radial-gradient(circle at 35% 30%, rgb(242, 226, 210), rgb(242, 226, 210) 75%);"></div><div class="ch-login-blob" style="width: 150px; height: 110px; top: 34%; left: 30%; animation-delay: 2s; background: radial-gradient(circle at 35% 30%, rgb(210, 155, 99), rgb(242, 226, 210) 75%);"></div></div></div><div class="ch-portal-veu"></div></div>
+<body>
+  <div id="chPortalFundo" aria-hidden="true" data-tema="espaco" data-cor="#4a7fb5" style="--ch-login-cor: #d2dfed; --ch-login-clara: #cbd8e6; --ch-login-escura: #6c96c4; --ch-login-comp: #cdb6e2;"><div class="ch-portal-fundo-inner"><div class="ch-login-tema" data-tema="espaco" data-ch-login-tema="espaco"><i class="ch-login-estrela" style="left: 38.9%; top: 66.7%; animation-delay: 0.33s; animation-duration: 3.16s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 3.8%; top: 88%; animation-delay: 1.33s; animation-duration: 2.07s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 28.1%; top: 52.1%; animation-delay: 2.24s; animation-duration: 3.44s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 48.8%; top: 73.4%; animation-delay: 1.24s; animation-duration: 2.13s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 30.8%; top: 23.8%; animation-delay: 0.61s; animation-duration: 1.95s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 73.9%; top: 10.9%; animation-delay: 2.1s; animation-duration: 2.83s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 19.7%; top: 58.1%; animation-delay: 1.83s; animation-duration: 3.1s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 36.2%; top: 68%; animation-delay: 1.65s; animation-duration: 2.06s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 67.1%; top: 14.4%; animation-delay: 0.96s; animation-duration: 2.08s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 90.9%; top: 94.6%; animation-delay: 1.69s; animation-duration: 2.07s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 57.9%; top: 39.3%; animation-delay: 2.08s; animation-duration: 2.88s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 99.1%; top: 83.7%; animation-delay: 0.11s; animation-duration: 1.98s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 4.1%; top: 39%; animation-delay: 0.97s; animation-duration: 3.07s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 10.8%; top: 25.7%; animation-delay: 0.02s; animation-duration: 2.26s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 21.1%; top: 7.6%; animation-delay: 2.06s; animation-duration: 3.5s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 77.2%; top: 8.6%; animation-delay: 1.79s; animation-duration: 2.56s; width: 1px; height: 1px;"></i><div class="ch-login-planeta" style="width: 150px; height: 150px; top: -30px; right: -30px; background: radial-gradient(circle at 32% 30%, rgb(203, 216, 230), rgb(210, 223, 237) 65%, rgb(108, 150, 196));"></div><div class="ch-login-planeta" style="width: 64px; height: 64px; bottom: 12%; left: 6%; animation-delay: 2.5s; background: radial-gradient(circle at 32% 30%, rgb(203, 216, 230), rgb(205, 182, 226) 70%);"></div><div class="ch-login-cadente" style="top: 18%; right: 12%;"></div></div></div><div class="ch-portal-veu"></div></div>
   <header>
-    <h1><img id="brand-logo" class="brand-logo" alt="" data-ch-logo-step="direct" src="https://lh3.googleusercontent.com/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T"><span id="brand-title-text" class="hide"><span>CH</span> Technology — </span>Portal do Cliente</h1>
+    <h1><svg class="ch-alfredo" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 34 L28 8 L44 24 Z" fill="#111"></path><path d="M78 34 L72 8 L56 24 Z" fill="#fff" stroke="#111" stroke-width="3"></path><path d="M50 18 a34 34 0 1 0 0 68 Z" fill="#111"></path><path d="M50 18 a34 34 0 1 1 0 68 Z" fill="#fff" stroke="#111" stroke-width="3"></path><ellipse cx="37" cy="50" rx="6" ry="8" fill="#d4af37"></ellipse><ellipse cx="63" cy="50" rx="6" ry="8" fill="#d4af37"></ellipse><path d="M44 66 q6 5 12 0" stroke="#e11d63" stroke-width="4" fill="none" stroke-linecap="round"></path><circle cx="50" cy="88" r="8" fill="#d4af37"></circle><text x="50" y="92" font-size="9" font-weight="800" text-anchor="middle" fill="#5c4300">CH</text></svg><img id="brand-logo" class="brand-logo" alt="" data-ch-logo-step="direct" src="https://lh3.googleusercontent.com/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T"><span id="brand-title-text" class="hide"><span>CH</span> Technology — </span>Portal do Cliente</h1>
     <nav>
       <button type="button" id="nav-area" class="on">Minha área</button>
-      <button type="button" id="nav-relatorio">Relatório</button>
+      <button type="button" id="nav-relatorio" class="">Relatório</button>
+      <button type="button" id="nav-dados" class="hide">Meus dados</button>
     </nav>
   </header>
 
@@ -158,14 +196,15 @@
         <h2>Minha área</h2>
         <p class="sub">Entre com o e-mail e a senha que você recebeu por e-mail.</p>
         <form id="login-form" novalidate="">
-          <label for="l-email">E-mail</label><input id="l-email" type="email" autocomplete="username" maxlength="120">
-          <label for="l-senha">Senha</label><input id="l-senha" type="password" autocomplete="current-password" maxlength="100">
+          <label for="l-email">E-mail</label><p class="ch-finalidade">É o e-mail da sua conta — usamos só pra você entrar.</p><input id="l-email" type="email" autocomplete="username" maxlength="120">
+          <label for="l-senha">Senha</label><p class="ch-finalidade">Confirma que é você. Nunca mostramos a sua senha.</p><input id="l-senha" type="password" autocomplete="current-password" maxlength="100">
           <div class="msg" id="l-msg"></div>
           <div class="row" style="align-items:center"><button class="main" type="submit" id="l-go">Entrar</button><button type="button" class="link" id="l-forgot">Esqueci minha senha</button></div>
         </form>
         <div id="box-login-novo" class="hide" style="margin-top:6px">
           <p class="sub">Entre na sua conta para ver seus aplicativos, pedidos e histórico.</p>
           <button type="button" class="main" id="l-abrir-login">Entrar</button>
+          <p class="ch-finalidade" style="margin-top:12px">Ainda não tem conta? <a href="#" id="l-criar-conta">Criar conta na loja</a> · <a href="https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/privacidade.html" id="l-privacidade" class="ch-privacidade-link" target="_blank" rel="noopener">Política de Privacidade</a></p>
         </div>
         <div id="forgot-box" class="hide" style="margin-top:14px">
           <p class="sub">Digite seu e-mail. Enviamos um <b>código de 6 dígitos</b> para ele — com o código você cria a sua senha nova aqui mesmo. Não enviamos senha por e-mail.</p>
@@ -185,14 +224,14 @@
       <div id="box-area" class="hide">
         <div class="card">
           <div class="row" style="align-items:center"><div><h2 id="a-nome">Olá</h2><p class="sub" style="margin:0" id="a-email"></p><p class="sub" id="a-total-perfil" style="margin:4px 0 0;font-weight:700;display:none"></p></div>
-            <div style="text-align:right;flex:0 0 auto"><button type="button" class="sec" id="a-logout">Sair</button></div></div>
+            <div style="text-align:right;flex:0 0 auto"><button type="button" class="sec" id="a-excluir-conta" style="color:#b91c1c;border-color:rgba(185,28,28,.5)">Excluir conta</button> <button type="button" class="sec" id="a-logout">Sair</button></div></div>
         </div>
         <div class="card"><h3>Meus aplicativos</h3><p class="sub"><a id="a-loja-link" href="https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/" target="_blank" rel="noopener">Ver na loja</a></p><div id="a-prods"></div><div class="msg" id="a-msg"></div><button type="button" class="sec hide" id="a-tentar-de-novo">Tentar de novo</button></div>
         <div class="card"><h3>Meus pedidos</h3><p class="sub">Seus pedidos e o status de cada um.</p><div id="a-pedidos"></div><div class="msg" id="a-pedidos-msg"></div></div>
         <div class="card"><h3>Meu histórico</h3><p class="sub">Suas compras (aprovadas e aguardando pagamento) e seus últimos acessos e trocas de senha. Só você vê este histórico.</p><p id="a-total" style="font-weight:800"></p><div id="a-hist"></div><div class="msg" id="a-hist-msg"></div><button type="button" class="sec" id="a-hist-reload">Atualizar histórico</button></div>
         <div class="card">
           <h3>Acompanhar pagamento</h3>
-          <p class="sub">Cole o código da compra (o mesmo do recibo) para ver o status do pagamento.</p>
+          <p class="sub">Cole o código da compra (o mesmo do recibo) para ver o status do pagamento. O código serve só pra localizar esse pedido.</p>
           <div class="row"><input id="ac-compra" type="text" maxlength="40" placeholder="Código da compra"><button type="button" class="sec" id="ac-go">Consultar</button></div>
           <div class="msg" id="ac-msg"></div>
         </div>
@@ -229,29 +268,78 @@
         <h2>Relatório de compras</h2>
         <p class="sub">Cada compra numa linha, com data, horário, valor total, desconto e status. Os mesmos dados de "Meus pedidos" — nenhuma consulta nova ao servidor.</p>
         <div id="rel-lista"></div>
-        <div class="msg" id="rel-msg"></div>
+        <div class="msg" id="rel-msg">Entre na sua conta em Minha área para ver o relatório.</div>
         <button type="button" class="sec" id="rel-reload">Atualizar relatório</button>
       </div>
       <div class="card">
         <h2>Campo sigiloso</h2>
         <p class="sub">Histórico das trocas de senha da sua conta. Para abrir, digite a senha da sua conta. <b>3 tentativas erradas bloqueiam o botão por 5 horas.</b></p>
-        <label for="sig-senha">Senha da sua conta</label>
+        <label for="sig-senha">Senha da sua conta</label><p class="ch-finalidade">Só pra confirmar que é você antes de abrir o histórico.</p>
         <input id="sig-senha" type="password" autocomplete="current-password">
         <div class="msg" id="sig-msg"></div>
         <button type="button" class="sec" id="sig-go">Abrir campo sigiloso</button>
         <div id="sig-lista" style="margin-top:12px"></div>
       </div>
     </section>
+
+    <!-- ============ MEUS DADOS (LGPD) — só logado ============ -->
+    <section id="view-dados" hidden="">
+      <div class="card">
+        <h2>Meus dados</h2>
+        <p class="sub">Os dados da sua conta que a CH Technology guarda. Só você vê esta tela.</p>
+        <div class="ch-dado"><b>Nome</b><span id="md-nome">—</span></div>
+        <div class="ch-dado"><b>E-mail</b><span id="md-email">—</span></div>
+        <div class="ch-dado"><b>Data de nascimento</b><span id="md-nascimento">não informada</span></div>
+        <div class="ch-dado"><b>Como você entra</b><span id="md-metodo">—</span></div>
+        <p class="ch-finalidade" style="margin-top:10px"><a href="https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/privacidade.html" id="md-privacidade" class="ch-privacidade-link" target="_blank" rel="noopener">Política de Privacidade</a></p>
+      </div>
+      <div class="card">
+        <h3>Corrigir um dado</h3>
+        <p class="sub">Nome ou data de nascimento errados? Escreva o dado certo aqui — o pedido vai pro suporte, que confere e corrige na sua conta.</p>
+        <label for="md-correcao">O que precisa corrigir (ex.: meu nome certo é…)</label>
+        <input id="md-correcao" type="text" maxlength="160" placeholder="Escreva o dado correto">
+        <p class="ch-finalidade">Usamos só pra fazer a correção que você pediu.</p>
+        <div class="msg" id="md-correcao-msg"></div>
+        <button type="button" class="sec" id="md-corrigir">Enviar pedido de correção</button>
+      </div>
+      <div class="card">
+        <h3>Excluir minha conta e meus dados</h3>
+        <p class="sub">Excluir a conta apaga <b>todos</b> os seus dados: conta, compras e planos, pontos e cupons, itens, comentários, cadastro de parceiro e backup. Só fica o registro mínimo de compra, sem seu nome e sem seu e-mail, que a lei manda guardar. Não tem volta.</p>
+        <div class="msg" id="md-excluir-msg"></div>
+        <button type="button" class="sec" id="md-excluir" style="color:#b91c1c;border-color:rgba(185,28,28,.5)">Excluir conta</button>
+      </div>
+    </section>
     <!-- ============ DEV (só no arquivo DEV; some no export final) ============ -->
     
   </main>
+  <footer class="ch-rodape"><a href="https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/privacidade.html" id="rodape-privacidade" class="ch-privacidade-link" target="_blank" rel="noopener">Política de Privacidade</a></footer>
   <div id="toast" role="status" style="display: none;"></div>
+  <div id="chRecusa" role="alert" class="">Entre na sua conta em Minha área para ver o relatório.</div>
+  <div id="chConfirmarExclusao" class="ch-modal-fundo hide" role="dialog" aria-modal="true" aria-labelledby="chExcTitulo"><div class="ch-modal">
+    <h3 id="chExcTitulo">Excluir conta</h3>
+    <p class="sub">Isso apaga <b>todos</b> os seus dados e não tem volta:</p>
+    <ul style="margin:4px 0 10px;padding-left:20px;font-size:14px;line-height:1.6">
+      <li>Sua conta, nome, e-mail e data de nascimento</li>
+      <li>Compras, planos e acesso aos aplicativos</li>
+      <li>Pontos, cupons, itens e comentários</li>
+      <li>Cadastro de parceiro do CH Indicou Ganhou, se houver</li>
+      <li>Seu backup guardado com a gente</li>
+    </ul>
+    <p class="sub">Só fica o registro mínimo de compra, sem seu nome e sem seu e-mail, que a lei manda guardar.</p>
+    <label for="chExcConfirmacao">Digite <b>eu confirmo</b> para liberar</label>
+    <input id="chExcConfirmacao" type="text" autocomplete="off" placeholder="eu confirmo">
+    <div id="chExcSenhaBox" class="hide"><label for="chExcSenha">Sua senha</label><input id="chExcSenha" type="password" autocomplete="current-password"></div>
+    <div id="chExcCodigoBox" class="hide"><label for="chExcCodigo">Código de confirmação (chegou no seu e-mail)</label>
+    <div class="row"><input id="chExcCodigo" type="text" inputmode="numeric" maxlength="6" placeholder="6 dígitos"><button type="button" class="sec" id="chExcPedirCodigo">Enviar código</button></div></div>
+    <div class="msg" id="chExcMsg"></div>
+    <div class="row"><button type="button" class="sec" id="chExcCancelar">Cancelar</button><button type="button" class="main" id="chExcConfirmar" disabled="" style="background:linear-gradient(90deg,#991b1b,#dc2626)">Excluir conta</button></div>
+  </div></div>
   <a class="wa-float" id="wa-float" href="https://wa.me/558699518864" target="_blank" rel="noopener" aria-label="Suporte no WhatsApp">
     <span class="wa-ball"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.2-1.36A9.96 9.96 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"></path><g transform="translate(12,12) scale(0.58) translate(-12,-12)"><path fill="#25D366" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></g></svg></span>
     <span class="wa-label">Suporte</span>
   </a>
 
-  <script>var EMBEDDED_PORTAL_CONFIG = {"apiUrl":"https://script.google.com/macros/s/AKfycbxFXoTIE-xPF92m7rorVfUCsmCDZ7Y5rWwEu4KSE0x3NHTcOLMa2WZMI5es7Qu8kO5ltQ/exec","logoUrl":"https://drive.google.com/file/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T/view?usp=drivesdkw","lojaUrl":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/","telaLogin":{"fundoHorizontal":"","fundoVertical":"","tema":"formas","cor":"#c98a4a","googleClientId":"191959079436-8mlduo2ko2rgd1spmcf692j2f13emigk.apps.googleusercontent.com","hubAppId":"HUB_43F04CC77E99E5E8E9C0DC38D87F56DA"},"voltar":{"gif":"https://drive.google.com/file/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T/view?usp=drivesdkw","link":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/"}};/* EMBEDDED_EXPORT */</script>
+  <script>var EMBEDDED_PORTAL_CONFIG = {"apiUrl":"https://script.google.com/macros/s/AKfycbxFXoTIE-xPF92m7rorVfUCsmCDZ7Y5rWwEu4KSE0x3NHTcOLMa2WZMI5es7Qu8kO5ltQ/exec","logoUrl":"","lojaUrl":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/","privacidadeUrl":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/privacidade.html","telaLogin":{"fundoHorizontal":"","fundoVertical":"","tema":"espaco","cor":"#4a7fb5","googleClientId":"","hubAppId":"HUB_43F04CC77E99E5E8E9C0DC38D87F56DA"},"voltar":{"gif":"https://drive.google.com/file/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T/view?usp=drivesdkw","link":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/"}};/* EMBEDDED_EXPORT */</script>
   <script id="main-script">
   (function () {
     'use strict';
@@ -261,6 +349,9 @@
     var EMBEDDED = (typeof EMBEDDED_PORTAL_CONFIG !== 'undefined') ? EMBEDDED_PORTAL_CONFIG : null;
     var DEV_CFG_KEY = 'chPortalDevCfg';
     var LOJA_URL_PADRAO = 'https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/';
+    /* [V6] A Política mora no site: aqui só o link (login, rodapé, Meus dados).
+       Endereço configurável na Dev e gravado no final exportado. */
+    var PRIVACIDADE_URL_PADRAO = 'https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/privacidade.html';
     var HUB_APP_ID_PADRAO = 'HUB_43F04CC77E99E5E8E9C0DC38D87F56DA';
     var V34_MSG = 'Para carregar seus produtos com o login do Google, o servidor da loja precisa estar atualizado. Enquanto isso, entre com e-mail e senha.';
     var LICENCA_MSG = 'Você precisa de uma licença válida para entrar. Compre o aplicativo na loja e tente de novo.';
@@ -271,6 +362,15 @@
     var _dc = devCfg();
     var api = (_dc.apiUrl) || API_URL || localStorage.getItem('chApiUrl') || '';
     var lojaUrl = _dc.lojaUrl || LOJA_URL_PADRAO;
+    var privacidadeUrl = /^https?:\/\//.test(_dc.privacidadeUrl || '') ? _dc.privacidadeUrl : PRIVACIDADE_URL_PADRAO;
+    function aplicarPrivacidadeUrl(url) {
+      var v = String(url == null ? '' : url).trim();
+      if (/^https?:\/\//.test(v)) privacidadeUrl = v;
+      Array.prototype.forEach.call(document.querySelectorAll('a.ch-privacidade-link'), function (a) {
+        a.href = privacidadeUrl; a.target = '_blank'; a.rel = 'noopener';
+      });
+      return privacidadeUrl;
+    }
     /* Dois tokens: tokenCli ('cli', de lic_portal_login) e tokenLoja (loja, de appLoginGoogle ou loginCodigoSenha). */
     var tokenCli = localStorage.getItem('chPortalTokenCli') || '';
     var tokenLoja = localStorage.getItem('chPortalTokenLoja') || '';
@@ -290,7 +390,9 @@
     }
     function toast(m) { var t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { t.style.display = 'none'; }, 4200); }
     function show(id, on) { var e = $(id); if (e) e.classList.toggle('hide', !on); }
-    function msg(id, text, cls) { var e = $(id); if (!e) return; e.textContent = text || ''; e.className = 'msg' + (cls ? ' ' + cls : ''); }
+    function msg(id, text, cls) { var e = $(id); if (!e) return; e.textContent = text || ''; e.className = 'msg' + (cls ? ' ' + cls : ''); if (text && cls !== 'ok' && cls !== 'warn') recusa(text); }
+    /* [V5] Recusa em cardzinho vermelho embaixo (~2s), onde a pessoa está olhando. */
+    function recusa(texto) { var r = $('chRecusa'); if (!r || !texto) return; r.textContent = texto; r.classList.add('on'); clearTimeout(recusa.t); recusa.t = setTimeout(function () { r.classList.remove('on'); }, 2200); }
     function money(n) { return 'R$ ' + Number(n || 0).toFixed(2).replace('.', ','); }
     function fmtDate(iso) { try { return new Date(iso).toLocaleDateString('pt-BR'); } catch (_) { return ''; } }
     function deviceId() { var k = 'chPortalDev'; var v = localStorage.getItem(k); if (!v) { var a = new Uint8Array(20); crypto.getRandomValues(a); v = 'P' + Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); localStorage.setItem(k, v); } return v; }
@@ -373,11 +475,13 @@
     function tab(name) {
       $('view-area').hidden = name !== 'area';
       var vr = $('view-relatorio'); if (vr) vr.hidden = name !== 'relatorio';
+      var vd2 = $('view-dados'); if (vd2) vd2.hidden = name !== 'dados';
       var vc0 = $('view-config'); if (vc0) vc0.hidden = true;
       var vd = $('view-dev'); if (vd) vd.hidden = name !== 'dev';
       $('nav-area').classList.toggle('on', name === 'area');
       var nr = $('nav-relatorio'); if (nr) nr.classList.toggle('on', name === 'relatorio');
       var nd = $('nav-dev'); if (nd) nd.classList.toggle('on', name === 'dev');
+      var ndados = $('nav-dados'); if (ndados) ndados.classList.toggle('on', name === 'dados');
     }
     $('nav-area').onclick = function () { tab('area'); };
     $('nav-relatorio').onclick = function () { tab('relatorio'); abrirRelatorio(); };
@@ -719,6 +823,15 @@
       passo2.appendChild(btnTrocarEmail);
       painel.appendChild(passo1);
       painel.appendChild(passo2);
+      var linkPrivacidade = document.createElement('a');
+      linkPrivacidade.id = pid('ch-auth-privacidade');
+      linkPrivacidade.className = 'ch-login-privacidade ch-privacidade-link';
+      linkPrivacidade.href = privacidadeUrl;
+      linkPrivacidade.target = '_blank';
+      linkPrivacidade.rel = 'noopener';
+      linkPrivacidade.textContent = 'Política de Privacidade';
+      if (opcoes.previa) linkPrivacidade.style.pointerEvents = 'none';
+      painel.appendChild(linkPrivacidade);
       if (opcoes.modoTeste) {
         var btnFecharTeste = document.createElement('button');
         btnFecharTeste.type = 'button';
@@ -1017,6 +1130,19 @@
        abre sempre a tela personalizada. Na Dev o formulário antigo continua
        visível para teste. O "Esqueci minha senha" continua funcionando nos
        dois modos (a tela nova leva para a caixa de esqueci). */
+    /* [V6] Meus dados: mostra o que a conta tem; correção pelo suporte, exclusão aqui digitando "eu confirmo". */
+    function atualizarMeusDados() {
+      var logado = !!(tokenCli || tokenLoja);
+      var nd = $('nav-dados'); if (nd) nd.classList.toggle('hide', !logado);
+      var u = userLoja || {};
+      var nasc = u.dataNascimento || u.nascimento || u.birthday || '';
+      var set = function (id, v) { var e = $(id); if (e) e.textContent = v || '—'; };
+      set('md-nome', userName || u.name || u.nome || '');
+      set('md-email', userEmail || u.email || '');
+      set('md-nascimento', nasc ? String(nasc).split('-').reverse().join('/') : 'não informada');
+      var m = u.metodoLoginLoja || '';
+      set('md-metodo', m === 'A' ? 'E-mail e senha' : (m === 'C' ? 'E-mail, código e senha' : (m === 'B' ? 'E-mail e código' : '—')));
+    }
     function mostrarBoxLogin() {
       show('box-login', true);
       var f = $('login-form'), n = $('box-login-novo');
@@ -1068,7 +1194,7 @@
     };
     function logout(silent) {
       var tc = tokenCli, tl = tokenLoja;
-      tokenCli = ''; tokenLoja = ''; userLoja = null;
+      tokenCli = ''; tokenLoja = ''; userLoja = null; userName = ''; atualizarMeusDados();
       areaCarregada = false;
       try { localStorage.removeItem('chPortalTokenCli'); localStorage.removeItem('chPortalTokenLoja'); sessionStorage.removeItem('chPortalToken'); } catch (_) {}
       if (!silent) {
@@ -1076,7 +1202,7 @@
         if (tl) call('logout', { token: tl }, false);
       }
       show('box-area', false); mostrarBoxLogin();
-      if (EMBEDDED) { tab('area'); chPortalLoginAbrir(); }
+      if (EMBEDDED) { tab('area'); } /* [V5] sair não reabre o login sozinho */
     }
     $('a-logout').onclick = function () { logout(false); };
 
@@ -1134,7 +1260,7 @@
           toast(say(d)); /* sessão expirada: o call() já deslogou e reabriu o login */
           return;
         }
-        areaCarregada = true;
+        areaCarregada = true; atualizarMeusDados();
         show('a-tentar-de-novo', false);
         show('box-login', false); show('box-area', true);
         if (d.nome) userName = d.nome;
@@ -1322,7 +1448,7 @@
     };
     /* ---------- Como quero entrar (método de login A/B/C — vem da loja) ---------- */
     var METODO_TXT = { A: 'A — só e-mail e senha', B: 'B — e-mail e código', C: 'C — e-mail, código e senha' };
-    function metodoAtualUI(metodo) {
+    function metodoAtualUI(metodo) { window.__chMetodoAtual = metodo || 'B'; atualizarMeusDados();
       var cur = $('metodo-atual');
       if (cur) cur.textContent = metodo ? ('Método atual: ' + (METODO_TXT[metodo] || metodo)) : 'Método atual: não sei ainda.';
       Array.prototype.forEach.call(document.querySelectorAll('.metodo-btn'), function (b) {
@@ -1561,14 +1687,86 @@
     function waSaudacao(hora) { var h = (typeof hora === 'number') ? hora : new Date().getHours(); var turno = h < 12 ? 'bom dia' : (h < 18 ? 'boa tarde' : 'boa noite'); return 'Oi ' + turno + ' eu estou com uma dúvida, poderia me ajudar agora?'; }
     function waLink(hora) { return 'https://wa.me/558699518864?text=' + encodeURIComponent(waSaudacao(hora)); }
     var _wa = $('wa-float'); if (_wa) _wa.addEventListener('click', function (e) { e.preventDefault(); window.open(waLink(), '_blank', 'noopener'); });
+
+    /* ===== [V6] Meus dados, correção pelo suporte e exclusão digitando "eu confirmo" (a Política é só link externo) ===== */
+    (function lgpdInit() {
+      var SUPORTE_WA = '558699518864';
+      function pedidoSuporte(assunto, detalhe) {
+        var texto = 'Oi! Sou ' + (userName || 'cliente') + ' (' + (userEmail || 'sem e-mail') + '). ' + assunto + (detalhe ? ' ' + detalhe : '');
+        window.open('https://wa.me/' + SUPORTE_WA + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+      }
+      var nd = $('nav-dados'); if (nd) nd.onclick = function () { atualizarMeusDados(); tab('dados'); };
+      var lc = $('l-criar-conta'); if (lc) lc.onclick = function (e) { e.preventDefault(); window.open(lojaUrl, '_blank', 'noopener'); };
+      var bc = $('md-corrigir');
+      if (bc) bc.onclick = function () {
+        var v = ($('md-correcao').value || '').trim();
+        if (!v) { msg('md-correcao-msg', 'Escreva o dado correto pra gente corrigir.'); return; }
+        pedidoSuporte('Quero corrigir um dado da minha conta:', v);
+        msg('md-correcao-msg', 'Pedido pronto no WhatsApp do suporte — é só enviar. A gente confere e corrige.', 'ok');
+      };
+      var modal = $('chConfirmarExclusao');
+      function metodoExcluir() { return window.__chMetodoAtual || (userLoja && userLoja.metodoLoginLoja) || 'B'; }
+      function abrirExclusao() {
+        if (!modal) return;
+        var m = metodoExcluir();
+        show('chExcSenhaBox', m === 'A' || m === 'C');
+        show('chExcCodigoBox', m === 'B' || m === 'C');
+        $('chExcConfirmacao').value = ''; $('chExcSenha').value = ''; $('chExcCodigo').value = '';
+        msg('chExcMsg', ''); $('chExcConfirmar').disabled = true;
+        modal.classList.remove('hide'); $('chExcConfirmacao').focus();
+      }
+      var be = $('md-excluir'); if (be) be.onclick = abrirExclusao;
+      var bae = $('a-excluir-conta'); if (bae) bae.onclick = abrirExclusao;
+      var conf = $('chExcConfirmacao');
+      if (conf) conf.addEventListener('input', function () {
+        $('chExcConfirmar').disabled = conf.value.trim().toLowerCase() !== 'eu confirmo';
+      });
+      var bPedir = $('chExcPedirCodigo');
+      if (bPedir) bPedir.onclick = function () {
+        bPedir.disabled = true;
+        call('lic_excluir_conta_codigo_pedir', {}).then(function (d) {
+          bPedir.disabled = false;
+          if (!d.ok) { msg('chExcMsg', say(d)); return; }
+          msg('chExcMsg', 'Código enviado para o seu e-mail. Ele vale por 10 minutos.', 'ok');
+        });
+      };
+      var bCancel = $('chExcCancelar');
+      if (bCancel) bCancel.onclick = function () { modal.classList.add('hide'); msg('md-excluir-msg', 'Exclusão cancelada. Nada foi apagado.', 'warn'); };
+      var bConf = $('chExcConfirmar');
+      if (bConf) bConf.onclick = function () {
+        if (conf.value.trim().toLowerCase() !== 'eu confirmo') return;
+        bConf.disabled = true;
+        call('lic_excluir_conta', { confirmacao: conf.value.trim(), senha: $('chExcSenha').value, codigo: $('chExcCodigo').value }).then(function (d) {
+          if (!d.ok) { bConf.disabled = false; msg('chExcMsg', say(d)); return; }
+          modal.classList.add('hide');
+          logout(true); tab('area');
+          toast(say(d));
+          msg('l-msg', say(d), 'ok');
+        });
+      };
+      if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.add('hide'); });
+      /* Recusa do login também no cardzinho embaixo (progresso não é recusa). */
+      if (window.MutationObserver) {
+        var obs = new MutationObserver(function () {
+          var sts = document.querySelectorAll('.ch-login-status');
+          Array.prototype.forEach.call(sts, function (st) {
+            var t = (st.textContent || '').trim();
+            if (t && !/^(Enviando|Validando|Entrando|Testando)/.test(t) && st.dataset.chRecusa !== t) { st.dataset.chRecusa = t; recusa(t); }
+          });
+        });
+        obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+      }
+      atualizarMeusDados();
+    })();
     /* ---------- início ---------- */
     aplicarTelaLoginAoPortal(); applyLogo(_dc.logoUrl || '');
     chVoltarAplicar();
     var _lk = $('a-loja-link'); if (_lk) _lk.href = lojaUrl;
+    aplicarPrivacidadeUrl(privacidadeUrl);
     if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(api)) { needConfig(); return; }
     if (location.hash === '#esqueci') { tab('area'); mostrarBoxLogin(); show('forgot-box', true); }
     if (tokenCli || tokenLoja) { tab('area'); if (EMBEDDED) mostrarBoxLogin(); loadArea(); }
-    else if (EMBEDDED) { tab('area'); mostrarBoxLogin(); chPortalLoginAbrir(); }
+    else if (EMBEDDED) { tab('area'); mostrarBoxLogin(); /* [V6] abrir não pede login: a pessoa toca em Entrar, Criar conta ou Política de Privacidade */ }
     else { tab('area'); }
   })();
 
