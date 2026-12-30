@@ -3811,8 +3811,8 @@ a.profileItem{text-decoration:none}
 </style>
 </head>
 <body data-theme="anonovo" data-cartfx="galaxy" data-cursor="alfredo" data-bg="escuro">
-<canvas id="fxBack" aria-hidden="true" width="223" height="466"></canvas>
-<canvas id="fxFront" aria-hidden="true" width="223" height="466"></canvas>
+<canvas id="fxBack" aria-hidden="true" width="406" height="848"></canvas>
+<canvas id="fxFront" aria-hidden="true" width="406" height="848"></canvas>
 <header>
   <div class="hwrap">
     <div class="logo"><span class="logoMark">CH</span><span>CH TECHNOLOGY<small>HUB · LOJA · SUPORTE</small></span></div>
@@ -4276,6 +4276,7 @@ a.profileItem{text-decoration:none}
         <p>Acesso liberado e recibo enviado para o seu e-mail.</p></div></div>
     </div>
     <div class="msg" id="ckMsg" role="status" aria-live="polite"></div>
+    <a class="btn gold" id="btnPayMp" href="#" rel="noopener" style="width:100%;display:none;text-align:center;text-decoration:none;box-sizing:border-box;margin-bottom:10px">Ir para o Mercado Pago →</a>
     <button class="btn gold" id="btnPaid" style="width:100%;display:none">Já paguei</button>
     <button class="btn" id="btnDownloadSim" style="width:100%;display:none">Baixar aplicativo</button>
   </div>
@@ -4922,13 +4923,156 @@ function lojaApi(action,payload,useToken){
   .then(function(r){return r.json()})
   .then(function(d){
     if(!d||!d.ok){
-      var e=new Error((d&&(d.error||d.mensagem))||"Não foi possível concluir. Tente de novo.");
-      e.code=d&&(d.code||d.codigo||"");e.data=d||null;throw e;
+      /* formatos reais do servidor: Google responde
+         {error:"PRECISA_DATA_NASCIMENTO",message:"Informe…"} (código
+         no error), outras ações {codigo,mensagem} ou {code,erro}.
+         Sem ler o código do error, o "Quase lá!" nunca abria e a
+         data de nascimento se perdia no caminho do Google. */
+      var errTxt=d&&typeof d.error==="string"?d.error:"";
+      var errIsCode=/^[A-Z][A-Z0-9_]{2,}$/.test(errTxt);
+      var e=new Error((d&&(d.message||d.mensagem||d.erro
+        ||(errTxt&&!errIsCode?errTxt:"")))
+        ||"Não foi possível concluir. Tente de novo.");
+      e.code=(d&&(d.code||d.codigo))||(errIsCode?errTxt:"");
+      e.data=d||null;throw e;
     }
     return d;
   },function(){throw new Error("Não consegui falar com a loja agora. Confira a internet e tente de novo.")});
 }
 window.__lojaApi=lojaApi;
+/* ===== conta vinculada: nada se perde (regra do dono, 2026-12-30) =====
+   Data de nascimento, convite e nome público moram no servidor e
+   voltam no login (userInfo/myPoints da v79; com servidor antigo o
+   convite vincula pelo linkInviteCode logo após entrar). Carrinho e
+   cupom aplicado o servidor não guarda: ficam neste aparelho, por
+   conta (chave pelo e-mail), e voltam ao entrar de novo aqui — entre
+   aparelhos não sincroniza. Rascunho de convite fica guardado até
+   vincular. Tudo com try/catch: arquivo local sem armazenamento
+   continua funcionando, só não guarda. Simulação não grava nada. */
+var inviteLinkAttempted="";
+var cartRestoreGuard=false;
+function normInviteCode(v){v=String(v||"").trim().toUpperCase();
+  return /^CH-[A-Z0-9]{4}$/.test(v)?v:""}
+function lsGet(k){try{return window.localStorage?localStorage.getItem(k):null}catch(e){return null}}
+function lsSet(k,v){try{if(window.localStorage)localStorage.setItem(k,v)}catch(e){}}
+function lsDel(k){try{if(window.localStorage)localStorage.removeItem(k)}catch(e){}}
+function saveInviteDraft(code){code=normInviteCode(code);
+  if(state.profileDraft)state.profileDraft.invite=code;
+  if(!isRealMode())return;
+  if(code)lsSet("chHubInviteDraft",code);else lsDel("chHubInviteDraft");}
+function clearInviteDraft(){saveInviteDraft("")}
+function pendingInviteCode(){
+  var c="";
+  if(typeof pendingAuth!=="undefined"&&pendingAuth
+      &&pendingAuth.type==="invite")c=normInviteCode(pendingAuth.code);
+  if(!c&&state.profileDraft)c=normInviteCode(state.profileDraft.invite);
+  if(!c){var el=$("#inviteInput");if(el)c=normInviteCode(el.value)}
+  if(!c&&isRealMode())c=normInviteCode(lsGet("chHubInviteDraft"));
+  return c;
+}
+window.__pendingInviteCode=pendingInviteCode;
+if(isRealMode()){
+  var bootInviteDraft=normInviteCode(lsGet("chHubInviteDraft"));
+  if(bootInviteDraft&&state.profileDraft&&!state.profileDraft.invite)
+    state.profileDraft.invite=bootInviteDraft;
+}
+function cartStorageKey(email){
+  return "chHubCart:"+String(email||"").trim().toLowerCase()}
+function persistCart(){
+  if(cartRestoreGuard||!isRealMode())return;
+  var email=String(realSession.email||state.realEmail||"")
+    .trim().toLowerCase();
+  if(!email)return;
+  try{lsSet(cartStorageKey(email),JSON.stringify(
+    {cart:state.cart||[],coupon:state.coupon||null}))}catch(e){}
+}
+window.__persistCart=persistCart;
+function restoreCartForAccount(email){
+  email=String(email||"").trim().toLowerCase();
+  if(!email||!isRealMode()||state.cart.length)return false;
+  var saved=null;
+  try{saved=JSON.parse(lsGet(cartStorageKey(email))||"null")}catch(e){}
+  if(!saved||!Array.isArray(saved.cart)||!saved.cart.length)return false;
+  var items=saved.cart.filter(function(x){return x&&x.id&&x.name});
+  if(!items.length)return false;
+  state.cart=items;
+  cartRestoreGuard=true;renderCart();cartRestoreGuard=false;
+  var coupon=String(saved.coupon||"").trim().toUpperCase();
+  if(coupon){
+    var ci=$("#couponInput");if(ci)ci.value=coupon;
+    /* revalida no servidor: se não valer mais, applyCoupon descarta
+       e o guardado é atualizado sem ele */
+    applyCoupon(coupon);
+  }else persistCart();
+  return true;
+}
+window.__restoreCartForAccount=restoreCartForAccount;
+/* pedido aguardando pagamento no Mercado Pago: guardado por conta
+   neste aparelho antes de sair pra página deles (mesma aba, sem
+   popup). Ao voltar e entrar de novo, o carrinho e o pedido voltam
+   e a pessoa confere com "Já paguei" sem criar pagamento duplicado. */
+function checkoutStorageKey(email){
+  return "chHubCheckout:"+String(email||"").trim().toLowerCase()}
+function savePendingCheckout(data){
+  if(!isRealMode())return;
+  var email=String(realSession.email||state.realEmail||"")
+    .trim().toLowerCase();
+  if(!email||!data||!data.url)return;
+  persistCart();
+  try{lsSet(checkoutStorageKey(email),JSON.stringify({
+    cartId:data.cartId||"",url:data.url,total:data.total||null,
+    cart:state.cart||[],coupon:state.coupon||null,at:Date.now()}))}
+  catch(e){}
+}
+function clearPendingCheckout(){
+  var email=String(realSession.email||state.realEmail||"")
+    .trim().toLowerCase();
+  if(email)lsDel(checkoutStorageKey(email));
+}
+function openCheckoutReturn(){
+  if(typeof pendingRealCheckout==="undefined"
+      ||!pendingRealCheckout||!pendingRealCheckout.url)return false;
+  var steps=$$("#ckSteps .ckStep");
+  steps.forEach(function(st,i){
+    st.className="ckStep"+(i<2?" done":i===2?" run":"");
+    if(i<2)st.querySelector(".ic").textContent="✓";});
+  $("#ckBar").style.width="80%";
+  if(typeof pendingRealCheckout.total==="number")
+    $("#ckTotal").textContent="Total: "+money(pendingRealCheckout.total)+".";
+  var msg=$("#ckMsg");msg.className="msg show info";
+  msg.textContent="Você tem um pagamento aguardando no Mercado Pago. Se já pagou, toque em “Já paguei — verificar”. Se ainda não, volte ao Mercado Pago pelo botão abaixo — seu carrinho continua guardado.";
+  var link=$("#btnPayMp");
+  link.href=pendingRealCheckout.url;
+  link.textContent="Voltar ao Mercado Pago →";
+  link.style.display="block";
+  var bp=$("#btnPaid");bp.style.display="block";
+  bp.textContent="Já paguei — verificar";
+  $("#btnDownloadSim").style.display="none";
+  openLayer($("#checkoutModal"));
+  return true;
+}
+window.__openCheckoutReturn=openCheckoutReturn;
+function restorePendingCheckout(email,openModal){
+  email=String(email||"").trim().toLowerCase();
+  if(!email||!isRealMode())return false;
+  var saved=null;
+  try{saved=JSON.parse(lsGet(checkoutStorageKey(email))||"null")}
+  catch(e){}
+  if(!saved||!saved.url||!/^https:\/\//i.test(saved.url))return false;
+  if(saved.at&&Date.now()-saved.at>7*24*60*60*1000){
+    lsDel(checkoutStorageKey(email));return false}
+  pendingRealCheckout={cartId:saved.cartId||"",url:saved.url,
+    total:typeof saved.total==="number"?saved.total:null};
+  if(!state.cart.length&&Array.isArray(saved.cart)&&saved.cart.length){
+    state.cart=saved.cart.filter(function(x){return x&&x.id&&x.name});
+    if(saved.coupon&&!state.coupon)state.coupon=saved.coupon;
+    cartRestoreGuard=true;renderCart();cartRestoreGuard=false;
+    persistCart();
+  }
+  if(openModal)openCheckoutReturn();
+  return true;
+}
+window.__restorePendingCheckout=restorePendingCheckout;
 /* ===== versão, preço e planos DIRETO DO SERVIDOR (modo real) =====
    Quem manda é o servidor, não a configuração da Dev:
    - VERSÃO de cada aplicativo: servidor de ATUALIZAÇÕES
@@ -5336,7 +5480,12 @@ function refreshAccountReal(){
     if(p.inviteCode)state.ownInviteCode=p.inviteCode;
     if(p.codigoConviteUsado){state.inviteLinked=
       String(p.codigoConviteUsado).toUpperCase();
-      state.invitePct=p.convitePct||state.invitePct}
+      state.invitePct=p.convitePct||state.invitePct;
+      if(state.profileDraft
+          &&normInviteCode(state.profileDraft.invite)===state.inviteLinked)
+        clearInviteDraft();}
+    /* aniversário salvo na conta volta pra tela ao entrar de novo */
+    if(p.dataNascimento)state.birthday=String(p.dataNascimento);
     (Array.isArray(p.coupons)?p.coupons:[]).forEach(function(c){
       if(!c||!c.codigo)return;
       if(c.status&&c.status!=="Ativo")return;
@@ -5403,17 +5552,63 @@ window.__simModeChanged=function(simulacao){
 /* entrou de verdade: guarda token/e-mail, mostra nome/pontos reais
    (myPoints) e segue o mesmo caminho visual do login simulado,
    sem inventar ponto nenhum. */
-function finishRealLogin(d,created,birthISO){
+function finishRealLogin(d,created,birthISO,chosenName){
   var user=(d&&d.user)||{};
   realSession.token=(d&&d.token)||"";
   realSession.email=String(user.email||(d&&d.email)||"").toLowerCase();
   realSession.isSupport=user.isSupport===true;
-  var name=user.name||nameFromEmail(realSession.email||"cliente@ch");
+  /* nome escolhido no "Quase lá!" manda; sem ele, o nome salvo na
+     conta; só por último o padrão tirado do e-mail */
+  var name=chosenName||user.name
+    ||nameFromEmail(realSession.email||"cliente@ch");
   state.realEmail=realSession.email;
-  if(user.codigoConviteUsado){state.inviteLinked=String(user.codigoConviteUsado).toUpperCase();
-    state.invitePct=user.convitePct||5}
+  var pendingInvite=pendingInviteCode();
+  var linked=String(user.codigoConviteUsado
+    ||(d&&d.codigoConviteUsado)||"").trim().toUpperCase();
+  state.inviteLinked=linked;
+  state.invitePct=user.convitePct||(d&&d.convitePct)||5;
+  /* aniversário: o salvo na conta manda; senão o que a pessoa acabou
+     de informar no "Quase lá!" (o servidor grava se estava vazio) */
+  state.birthday=String(user.dataNascimento
+    ||(d&&d.dataNascimento)||birthISO||"");
+  if(linked&&pendingInvite===linked)clearInviteDraft();
+  var pendBefore=typeof pendingAuth!=="undefined"?pendingAuth:null;
+  cartRestoreGuard=true;
   doLogin(name,!!created,birthISO||"",{real:true});
+  var restored=restoreCartForAccount(realSession.email);
+  cartRestoreGuard=false;
+  /* voltou do Mercado Pago (ou fechou a página pagando): pedido e
+     carrinho voltam; se entrou por outra intenção, só avisa */
+  var restoredCheckout=restorePendingCheckout(realSession.email,
+    !pendBefore||pendBefore.type==="checkout");
+  if(restoredCheckout&&pendBefore&&pendBefore.type!=="checkout")
+    setTimeout(function(){
+      toast("Você tem um pagamento aguardando no Mercado Pago — finalize a compra para conferir.")},900);
+  if(!restored&&state.cart.length)persistCart();
   refreshAccountReal();
+  /* convite pendente que o servidor ainda não vinculou (servidor
+     antigo, sem convite no login do Google): vincula agora, com o
+     token da conta. Falhar não derruba o login: avisa e segue. */
+  var aviso=String((d&&d.conviteAviso)||"");
+  if(pendingInvite&&linked!==pendingInvite){
+    inviteLinkAttempted=pendingInvite;
+    if(aviso){toast(aviso)}
+    else if(realSession.token){
+      lojaApi("linkInviteCode",{email:realSession.email,
+        inviteCode:pendingInvite,deviceId:realDeviceId},true)
+      .then(function(r){
+        state.inviteLinked=String(r.codigoConviteUsado
+          ||pendingInvite).toUpperCase();
+        state.invitePct=r.discountPct||r.convitePct||5;
+        clearInviteDraft();renderProfile();renderCart();
+        toast("Convite vinculado: "+state.invitePct
+          +"% de desconto na primeira compra.");
+      }).catch(function(e){
+        toast((e&&e.message)
+          ||"Não consegui vincular o convite agora. Confira o código no seu perfil.");
+      });
+    }
+  }else if(aviso)toast(aviso);
 }
 var pendingReal=null; /* {email,pass,method} aguardando código (método C) */
 var pendingRealPass=null; /* {email,pass,name,birthISO} definir senha pós-Google */
@@ -5463,8 +5658,11 @@ function startGoogleReal(){
         if(!cred){done();loginMsg("err","O Google não devolveu a conta. Tente de novo ou entre manualmente.");return}
         var email=googleCredentialEmail(cred);
         label.textContent="Conferindo com a loja…";
-        lojaApi("appLoginGoogle",{idToken:cred,appId:String(config.hubId||"").trim(),
-          deviceId:realDeviceId},false).then(function(d){
+        var inviteFirst=pendingInviteCode();
+        var googlePayload={idToken:cred,appId:String(config.hubId||"").trim(),
+          deviceId:realDeviceId};
+        if(inviteFirst)googlePayload.inviteCode=inviteFirst;
+        lojaApi("appLoginGoogle",googlePayload,false).then(function(d){
           done();
           if(!d.token||!d.user)throw new Error("A loja não devolveu a sessão. Tente a entrada manual.");
           finishRealLogin(d,false,"");
@@ -6950,6 +7148,9 @@ function resumePendingAuth(){
       if(pack){showTab("planos");addToCart(itemCartEntry(pack),"item",null);
         startCheckout();}
     }else if(pend.type==="checkout"){
+      if(typeof pendingRealCheckout!=="undefined"
+          &&pendingRealCheckout&&pendingRealCheckout.url
+          &&openCheckoutReturn())return;
       var typed=($("#couponInput").value||"").trim().toUpperCase();
       if(typed&&typed!==state.coupon){
         /* cupom digitado antes do login: aplica agora; se não valer,
@@ -6967,10 +7168,16 @@ function resumePendingAuth(){
       if(app4)openPartnerRequest(app4);
     }else if(pend.type==="invite"){
       showTab("perfil");
+      /* já vinculou no login (Google/servidor) ou já tentou agora:
+         não clica de novo pra não duplicar vínculo nem erro */
+      if(state.inviteLinked
+          ||(pend.code&&inviteLinkAttempted===normInviteCode(pend.code)))
+        return;
       var invBtn=$("#profileBox [data-profile='link-invite']");
       if(invBtn)invBtn.click();
     }else if(pend.type==="birthday"){
       showTab("perfil");
+      if(state.birthday)return;
       var bdBtn=$("#profileBox [data-profile='save-birthday']");
       if(bdBtn)bdBtn.click();
     }else if(pend.type==="redeem"){
@@ -7725,6 +7932,7 @@ function totals(){
     total:Math.max(0,sub-disc-inviteDisc),applied:applied};
 }
 function renderCart(){
+  persistCart();
   var wrap=$("#cartItems"),badge=$("#cartBadge");
   badge.style.display=state.cart.length?"grid":"none";
   badge.textContent=state.cart.reduce(function(n,x){return n+(x.qty||1)},0);
@@ -8052,7 +8260,8 @@ function finishRealCheckout(text){
   $("#btnDownloadSim").style.display="none";
   var m=$("#ckMsg");m.className="msg show ok";m.textContent=text;
   pushNotif("Compra confirmada","Obrigado pela compra! Suas compras e downloads ficam no Portal do Cliente.","compra");
-  pendingRealCheckout=null;
+  pendingRealCheckout=null;clearPendingCheckout();
+  $("#btnPayMp").style.display="none";
   state.cart=[];state.coupon=null;planCouponOk=null;
   fetchItemBalances();fetchRealNotifs();
   $("#couponInput").value="";$("#couponSel").value="";
@@ -8066,6 +8275,7 @@ function startCheckoutReal(){
   steps.forEach(function(st){st.className="ckStep"});
   var msg=$("#ckMsg");msg.className="msg";
   $("#btnPaid").style.display="none";$("#btnDownloadSim").style.display="none";
+  $("#btnPayMp").style.display="none";
   openLayer($("#checkoutModal"));
   if(window.__alfContext)window.__alfContext("checkout");
   ckTimers.forEach(clearTimeout);ckTimers=[];
@@ -8108,14 +8318,29 @@ function startCheckoutReal(){
         " Acesso liberado na sua conta — downloads no Portal do Cliente.");
       return;
     }
-    var url=d.checkoutUrl||d.initPoint||"";
-    pendingRealCheckout={cartId:d.cartId||d.purchaseId||"",url:url};
+    var url=String(d.checkoutUrl||d.initPoint||"");
+    if(!/^https:\/\//i.test(url)){
+      $("#ckBar").style.width="100%";
+      msg.className="msg show err";
+      msg.textContent="O pagamento foi criado, mas a página do Mercado Pago não veio. Seu carrinho continua guardado — toque em finalizar de novo em instantes.";
+      return;
+    }
+    pendingRealCheckout={cartId:d.cartId||d.purchaseId||"",url:url,
+      total:typeof d.total==="number"?d.total:null};
+    /* guarda pedido + carrinho da conta ANTES de sair: ao voltar,
+       nada se perde e não precisa criar outro pagamento */
+    savePendingCheckout(pendingRealCheckout);
     if(typeof d.total==="number")
       $("#ckTotal").textContent="Total: "+money(d.total)+".";
     msg.className="msg show info";
-    msg.textContent="Pagamento criado no Mercado Pago. Abrimos a página de pagamento numa aba nova — depois de pagar, volte aqui e toque em “Já paguei”.";
+    msg.textContent="Pagamento criado! Estamos te levando ao Mercado Pago nesta mesma aba. Depois de pagar, volte para cá e toque em “Já paguei — verificar”.";
+    var link=$("#btnPayMp");link.href=url;
+    link.textContent="Ir para o Mercado Pago →";
+    link.style.display="block";
     var bp=$("#btnPaid");bp.style.display="block";bp.textContent="Já paguei — verificar";
-    if(url)window.open(url,"_blank","noopener");
+    /* MESMA aba, nunca popup: window.open depois da resposta do
+       servidor é bloqueado pelo navegador (relato de cliente) */
+    window.location.assign(url);
   }).catch(function(e){
     if(window.__alfLoading)window.__alfLoading(-1);
     $("#ckBar").style.width="100%";
@@ -8247,6 +8472,10 @@ $("#btnPaid").addEventListener("click",function(){
 });
 $("#btnDownloadSim").addEventListener("click",function(){
   toast("Download liberado na sua conta.")});
+window.addEventListener("pageshow",function(e){
+  if(e.persisted&&isRealMode()&&pendingRealCheckout
+      &&pendingRealCheckout.url)openCheckoutReturn();
+});
 
 /* ---------- notificações ---------- */
 var SEALS={oferta:"Oferta",atualizacao:"Atualização",parceria:"Parceria",parceria_aprovada:"Parceria",parceria_recusada:"Parceria",compra:"Compra",sistema:"Sistema",teste:"Teste",comunicado:"Comunicado"};
@@ -9045,7 +9274,7 @@ var COMMENTS_EXAMPLE=[
   text:"Fiz minha primeira rifa no SorteBoa e vendeu tudo em dois dias. O número ganhador aparecendo grandão na tela fez o maior sucesso no grupo!"},
  {id:"c2",authorId:"joao",author:"João Pedro",appId:"hub",stars:5,when:"há 5 horas",ageHours:5,
   text:"Entrei pelo Hub, comprei, baixei e já estava usando em minutos. A loja gira, o Alfredo apresenta e não tem aquela burocracia de sempre."},
- {id:"c3",authorId:"voce",author:"Você (cliente)",appId:"gestao",stars:5,when:"há 1 dia",ageHours:24,
+ {id:"c3",authorId:"voce",author:"Lucas Almeida",appId:"gestao",stars:5,when:"há 1 dia",ageHours:24,
   text:"O Gestão organizou as contas da minha lojinha: a receber, a pagar e o saldo do mês num lugar só. O teste grátis limitado me convenceu sem gastar limite à toa."},
  {id:"c4",authorId:"ana",author:"Ana Beatriz",appId:"central",stars:4,when:"há 3 dias",ageHours:72,
   text:"A Central acabou com a bagunça dos meus documentos. Envio com a minha chave e acho tudo rapidinho. Só queria mais cores de pasta."},
@@ -9063,7 +9292,7 @@ var COMMENTS_EXAMPLE=[
   text:"Obrigado por cada comentário! A gente lê todos: os dos aplicativos e os daqui do Hub. Qualquer dúvida, o Portal do Cliente está sempre aberto."},
  {id:"c11",authorId:"patricia",author:"Patrícia Gomes",appId:"sorteboa",stars:5,when:"há 5 dias",ageHours:120,
   text:"O cartão compartilhável do SorteBoa é lindo, todo mundo pergunta onde eu fiz. Pagamento conferido sem eu ficar caçando comprovante."},
- {id:"c12",authorId:"voce",author:"Você (cliente)",appId:"hub",stars:4,when:"há 12 horas",ageHours:12,
+ {id:"c12",authorId:"voce",author:"Camila Ribeiro",appId:"hub",stars:4,when:"há 12 horas",ageHours:12,
   text:"A vitrine nova girando com a logo CH em neon ficou chique demais. Só achei que podia ter mais um tema de festa no ano."}
 ];
 /* cópia pra simulação: editar/apagar lá não mexe na base oficial */
@@ -9072,7 +9301,7 @@ var COMMENTS_SIM=COMMENTS_EXAMPLE.map(function(c){
 var COMMENTS=isRealMode()?mergedComments():COMMENTS_SIM;
 var SIM_USERS={
  visitante:{id:null,role:"visitante",label:"Visitante"},
- cliente:{id:"voce",role:"cliente",label:"Cliente (dono dos comentários “Você”)"},
+ cliente:{id:"voce",role:"cliente",label:"Cliente (dono de dois comentários da base na simulação)"},
  suporte:{id:"suporte",role:"suporte",label:"Suporte CH"}};
 var simUser=SIM_USERS.visitante,openCommentId=null,waveVisible=true;
 /* filtros dos comentários: aplicativo + estrelas exatas + ordem,
@@ -9152,7 +9381,7 @@ function canDeleteComment(c){
   if(isRealMode())return c.mine===true||realSession.isSupport===true;
   return canEditComment(c)||simUser.role==="suporte"}
 /* carinha do Alfredo nos comentários: comentário da própria pessoa
-   ("Você") sai com a expressão que ela escolheu no perfil; trocou a
+   sai com a expressão que ela escolheu no perfil; trocou a
    expressão, os comentários dela acompanham. Sem escolha — e nos
    comentários das outras pessoas — ficam as iniciais de reserva. */
 function commentInitials(c){
@@ -9617,6 +9846,7 @@ function askLogout(){
     confirmLabel:"Sim, sair da conta",
     onConfirm:function(){
       if(isRealMode()&&realSession.token){
+        persistCart();
         lojaApi("logout",{},true).catch(function(){});
         realSession.token="";realSession.email="";
         realSession.isSupport=false;state.realEmail="";
@@ -9815,8 +10045,14 @@ function doLogin(name,created,birthISO,opts){
   if(window.__resetCommentFilters)window.__resetCommentFilters();
   if(state.accountName!==name){
     state.accountName=name;state.accountCreatedAt=localDateISO(new Date());
-    state.inviteLinked="";state.invitePct=5;state.birthday="";
-    state.purchases=[];state.coupon=null;
+    /* login real: convite/aniversário já vieram da conta (servidor)
+       e o cupom é o guardado dela — trocar o nome exibido não pode
+       apagar o que acabou de voltar pra tela */
+    if(!(opts&&opts.real)){
+      state.inviteLinked="";state.invitePct=5;state.birthday="";
+      state.coupon=null;
+    }
+    state.purchases=[];
   }
   if(created||!state.accountCreatedAt)state.accountCreatedAt=localDateISO(new Date());
   if(created&&birthISO){state.birthday=birthISO;
@@ -9903,18 +10139,24 @@ $("#btnConcluir").addEventListener("click",function(){
       loginMsg("err","Entre com o Google primeiro para concluir a conta nova.");return}
     var btnC=$("#btnConcluir");btnC.disabled=true;
     if(window.__alfLoading)window.__alfLoading(1);
-    lojaApi("appLoginGoogle",{idToken:pendingGoogle.credential,
+    var inviteConcluir=pendingInviteCode();
+    var concluirPayload={idToken:pendingGoogle.credential,
       appId:String(config.hubId||"").trim(),deviceId:realDeviceId,
-      dataNascimento:birthISO},false).then(function(d){
+      dataNascimento:birthISO};
+    if(inviteConcluir)concluirPayload.inviteCode=inviteConcluir;
+    var nameFailed=false;
+    lojaApi("appLoginGoogle",concluirPayload,false).then(function(d){
       if(!d.token||!d.user)throw new Error("A loja não devolveu a sessão. Tente entrar de novo.");
       realSession.token=d.token;
       realSession.email=String((d.user&&d.user.email)||pendingGoogle.email||"").toLowerCase();
       state.realEmail=realSession.email;
-      return lojaApi("setName",{name:name},true).catch(function(){return d})
+      /* nome público: se não salvar, avisa depois — nunca calado */
+      return lojaApi("setName",{name:name},true)
+        .catch(function(){nameFailed=true;return d})
         .then(function(){return d});
     }).then(function(d){
       /* senha escolhida: confirma com codigo no e-mail (resetAccessPassword) */
-      pendingRealPass={email:realSession.email,pass:pass,name:name,birthISO:birthISO,login:d};
+      pendingRealPass={email:realSession.email,pass:pass,name:name,birthISO:birthISO,login:d,nameFailed:nameFailed};
       return lojaApi("requestCode",{email:realSession.email},false);
     }).then(function(){
       if(window.__alfLoading)window.__alfLoading(-1);
@@ -10065,8 +10307,12 @@ $("#btnConfirmCode").addEventListener("click",function(){
       lojaApi("resetAccessPassword",{email:pendingRealPass.email,code:code2,
         newPassword:pendingRealPass.pass,dataNascimento:pendingRealPass.birthISO},false)
       .then(function(){
-        var d=pendingRealPass.login,birth=pendingRealPass.birthISO;
-        pendingRealPass=null;kDone();finishRealLogin(d,true,birth);
+        var d=pendingRealPass.login,birth=pendingRealPass.birthISO,
+            chosen=pendingRealPass.name,nameFailed=pendingRealPass.nameFailed;
+        pendingRealPass=null;kDone();finishRealLogin(d,true,birth,chosen);
+        if(nameFailed)setTimeout(function(){
+          toast("Conta criada, mas não consegui salvar seu nome público agora. Você pode trocar no seu perfil.");
+        },reduced?80:600);
       }).catch(function(e){kDone();realLoginError(e,"Código incorreto. Confira e tente de novo.")});
       return;
     }
@@ -10591,14 +10837,14 @@ $("#profileBox").addEventListener("click",function(e){
     var inviteEl=$("#inviteInput"),inviteCode=(inviteEl?inviteEl.value:"").trim().toUpperCase();
     var inviteMsgEl=$("#inviteMsg");
     function iMsg(kind,text){if(inviteMsgEl){inviteMsgEl.className="msg show "+kind;inviteMsgEl.textContent=text}}
-    state.profileDraft.invite=inviteCode;
+    saveInviteDraft(inviteCode);
     if(!state.user){
       requireAccount({type:"invite",code:inviteCode},
         "Entre na sua conta para vincular o convite. Depois de entrar, o código "+(inviteCode||"digitado")+" é vinculado sem você digitar de novo.");
       return;
     }
     if(state.inviteLinked){iMsg("info","Você já tem o convite "+state.inviteLinked+" vinculado.");return}
-    if(!/^CH-[A-Z2-9]{4}$/.test(inviteCode)){
+    if(!/^CH-[A-Z0-9]{4}$/.test(inviteCode)){
       iMsg("err","Código de convite inválido. Ele tem o formato CH-XXXX.");return;
     }
     if(inviteCode===state.ownInviteCode){
@@ -10610,7 +10856,7 @@ $("#profileBox").addEventListener("click",function(e){
         inviteCode:inviteCode,deviceId:realDeviceId},true)
       .then(function(d){
         state.inviteLinked=d.codigoConviteUsado||inviteCode;
-        state.invitePct=d.discountPct||5;state.profileDraft.invite="";
+        state.invitePct=d.discountPct||5;clearInviteDraft();
         renderProfile();renderCart();
         toast("Convite vinculado: "+state.invitePct+"% de desconto na primeira compra.");
         pushNotif("Convite vinculado","Seu desconto já aparece no carrinho.","sistema");
@@ -10622,7 +10868,7 @@ $("#profileBox").addEventListener("click",function(e){
     if(inviteCode!=="CH-B8M3"){
       iMsg("err","Código não encontrado. Código de teste: CH-B8M3.");return;
     }
-    state.inviteLinked=inviteCode;state.invitePct=5;state.profileDraft.invite="";
+    state.inviteLinked=inviteCode;state.invitePct=5;clearInviteDraft();
     renderProfile();renderCart();
     toast("Convite vinculado: 5% de desconto na primeira compra.");
     pushNotif("Convite vinculado","Seu desconto já aparece no carrinho.","sistema");
@@ -10649,7 +10895,9 @@ $("#profileBox").addEventListener("click",function(e){
       bMsg("info","Salvando seu aniversário…");
       lojaApi("lic_salvar_aniversario",{dataNascimento:birthISO},true)
       .then(function(d){
-        state.birthday=birthISO;renderProfile();
+        state.birthday=birthISO;
+        if(state.profileDraft)state.profileDraft.birthday="";
+        renderProfile();
         toast(d.cupom?"Parabéns! Seu cupom de aniversário "+d.cupom+" já está na sua conta."
           :d.carenciaAniversario?"Aniversário salvo — o cupom chega a partir de 1 ano de conta."
           :"Aniversário salvo. No seu dia, o cupom chega na sua conta.");
