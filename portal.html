@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" style="--bg: rgb(237,242,248); --card: #ffffff; --card2: rgb(215,227,239); --line: rgb(183,204,225); --ac: #4a7fb5; --ac2: rgb(137,172,207); --acBtn: rgb(58,99,141);"><head>
+<html lang="pt-BR" style="--bg: rgb(242,241,249); --card: #ffffff; --card2: rgb(226,223,241); --line: rgb(202,197,230); --ac: #7a6fc0; --ac2: rgb(169,161,214); --acBtn: rgb(95,87,150);"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="favicon.ico">
@@ -7,7 +7,7 @@
   <!-- Política de segurança: a página só se conecta ao seu Apps Script (e ao serviço de IP, só para registro). -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com; style-src 'unsafe-inline'; img-src data: blob: https://drive.google.com https://drive.usercontent.google.com https://lh3.googleusercontent.com https://accounts.google.com; connect-src https://script.google.com https://script.googleusercontent.com https://api.ipify.org https://accounts.google.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Portal do Cliente — CH Technology</title>
-  <!-- Portal DEV v6 (2026-12-28): a Política de Privacidade mora externamente no site (privacidade.html); aqui fica só o link discreto (login, rodapé e Meus dados), com endereço configurável na Dev e gravado no final exportado. Meus dados, exclusão digitando "eu confirmo", método A/B/C, troca de senha, Campo sigiloso e visual vidro/dourado intactos. Base: DEV v5. -->
+  <!-- Portal DEV v7 (2026-12-30): botão Voltar no canto inferior esquerdo (não cobre mais o topo); nova aba "Meus planos" (ação lic_meus_planos do servidor da loja: planos da conta com vencimento/dias restantes, busca, filtros próximos de vencer/ativos/vencidos/vitalícios/todos e botão Renovar para o link da loja configurado na Dev); interface mais elegante em vidro fosco (glassmorphism combinando com o Hub novo), contraste sempre, texto nunca some no fundo, celular e PC. Política só link externo editável na Dev, Meus dados, exclusão digitando "eu confirmo" + método, método A/B/C, trocar senha sem a antiga e Campo sigiloso intactos. Base: DEV v6. -->
   <script>
     /* Anti-clickjacking: se esta página for aberta dentro de outro site, não funciona. */
     (function () { var f = false; try { f = window.top !== window.self; } catch (_) { f = true; } if (f) { document.documentElement.textContent = ''; var b = document.createElement('body'); b.textContent = 'Por segurança, esta página não pode ser exibida dentro de outro site.'; document.documentElement.appendChild(b); try { window.stop(); } catch (_) {} } })();
@@ -47,7 +47,7 @@
     .bar { height:8px; border-radius:99px; background:var(--line); overflow:hidden; margin-top:10px; } .bar > i { display:block; height:100%; width:0; background:var(--ac); transition:width .2s; }
     .note { background:#fef3c7; border:1px solid #fcd34d; color:#92400e; padding:12px 14px; border-radius:12px; font-size:13px; }
     .dev { font-size:13px; color:var(--mut); margin:8px 0 0; }
-    #toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#1e293b; color:#fff; border:1px solid #1e293b; padding:10px 16px; border-radius:12px; font-size:13px; display:none; max-width:92vw; z-index:20; }
+    #toast { position:fixed; left:50%; bottom:86px; transform:translateX(-50%); background:#1e293b; color:#fff; border:1px solid #1e293b; padding:10px 16px; border-radius:12px; font-size:13px; display:none; max-width:92vw; z-index:20; }
     .hide { display:none !important; }
     .brand-logo { height:34px; vertical-align:middle; margin-right:8px; border-radius:8px; background:#fff; }
     .swatch { width:34px; height:34px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px var(--line); cursor:pointer; padding:0; flex:0 0 auto; }
@@ -79,9 +79,9 @@
     .pedido-badge.ok { background:#dcfce7; color:#15803d; }
     .pedido-badge.warn { background:#fef3c7; color:#92400e; }
     .pedido-badge.err { background:#fee2e2; color:#b91c1c; }
-    .ch-voltar-btn { position:fixed; top:12px; right:12px; z-index:60; min-width:96px; padding:12px 18px; border:1px solid rgba(255,255,255,.6); border-radius:14px; background-size:cover; background-position:center; background-color:var(--acBtn); color:#fff; font-weight:800; font-size:14px; cursor:pointer; text-shadow:0 1px 4px rgba(0,0,0,.8), 0 0 8px rgba(0,0,0,.6); box-shadow:0 4px 14px rgba(0,0,0,.25); }
+    .ch-voltar-btn { position:fixed; left:18px; bottom:18px; bottom:calc(18px + env(safe-area-inset-bottom, 0px)); z-index:60; min-width:96px; padding:12px 18px; border:1px solid rgba(255,255,255,.6); border-radius:14px; background-size:cover; background-position:center; background-color:var(--acBtn); color:#fff; font-weight:800; font-size:14px; cursor:pointer; text-shadow:0 1px 4px rgba(0,0,0,.8), 0 0 8px rgba(0,0,0,.6); box-shadow:0 4px 14px rgba(0,0,0,.25); }
     .ch-voltar-btn:focus-visible { outline:2px solid var(--ac); outline-offset:2px; }
-    @media (max-width:760px){ .ch-voltar-btn { min-width:0; padding:8px 12px; font-size:12px; top:10px; right:10px; } }
+    @media (max-width:760px){ .ch-voltar-btn { min-width:0; padding:9px 14px; font-size:13px; left:12px; bottom:12px; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); } }
     /* --- Tela de login (adaptada do Hub v32) --- */
     .ch-login-tela{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b0620;transition:opacity .45s ease;}
     .ch-login-tela.ch-login-sumindo{opacity:0;}
@@ -158,7 +158,7 @@
     .ch-dado{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;border-top:1px solid rgba(212,175,55,.35);font-size:14px;}
     .ch-dado b{color:#8a6508;white-space:nowrap;}
     .ch-dado span{text-align:right;word-break:break-word;}
-    #chRecusa{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:200;background:#b91c1c;color:#fff;font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:14px;box-shadow:0 12px 32px rgba(185,28,28,.4);max-width:92vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;}
+    #chRecusa{position:fixed;left:50%;bottom:86px;transform:translate(-50%,16px);z-index:200;background:#b91c1c;color:#fff;font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:14px;box-shadow:0 12px 32px rgba(185,28,28,.4);max-width:92vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;}
     #chRecusa.on{opacity:1;transform:translate(-50%,0);}
     .ch-modal-fundo{position:fixed;inset:0;z-index:150;background:rgba(30,20,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;}
     .ch-modal{background:rgba(255,253,248,.96);backdrop-filter:blur(14px);border:1px solid rgba(212,175,55,.5);border-radius:20px;max-width:440px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.3);max-height:90dvh;overflow:auto;}
@@ -172,15 +172,68 @@
       .ch-dado{flex-direction:column;gap:2px;} .ch-dado span{text-align:left;}
     }
     @media (prefers-reduced-motion: reduce){#chRecusa{transition:none;}}
+
+    /* ===== Portal v7: vidro fosco elegante (glassmorphism do Hub novo) =====
+       Contraste sempre: texto escuro sobre vidro claro bem opaco — o texto
+       nunca some no fundo, no celular e no PC. */
+    :root{--txt:#221d12;--mut:#5f5138;}
+    body{background:radial-gradient(1100px 520px at 12% -8%,rgba(212,175,55,.30),transparent 60%),radial-gradient(900px 480px at 105% 8%,rgba(184,134,11,.20),transparent 55%),linear-gradient(160deg,#fffaf0,#fdf3d8 45%,#f5e7c8);background-attachment:fixed;color:var(--txt);}
+    header{background:rgba(255,252,245,.68);backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45);border-bottom:1px solid rgba(212,175,55,.55);box-shadow:0 8px 32px rgba(120,90,10,.14),inset 0 1px 0 rgba(255,255,255,.8);}
+    header h1{letter-spacing:.2px;}
+    nav button{background:rgba(255,255,255,.62);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);border-color:rgba(184,134,11,.45);color:#5f5138;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);}
+    nav button:hover{background:rgba(255,255,255,.88);color:#221d12;}
+    nav button.on{background:linear-gradient(90deg,#a87908,#d4af37);color:#fff;text-shadow:0 1px 3px rgba(90,64,0,.45);box-shadow:0 6px 18px rgba(184,134,11,.35),inset 0 1px 0 rgba(255,255,255,.45);}
+    .card{background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,250,235,.66));backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);border:1px solid rgba(212,175,55,.52);border-radius:22px;box-shadow:0 16px 42px rgba(120,90,10,.14),inset 0 1px 0 rgba(255,255,255,.85);}
+    .prod{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(253,246,227,.62));backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);border:1px solid rgba(212,175,55,.48);border-radius:18px;box-shadow:0 10px 28px rgba(120,90,10,.11),inset 0 1px 0 rgba(255,255,255,.8);}
+    .prod .meta{color:var(--mut);}
+    input,select{background:rgba(255,255,255,.88);border:1px solid rgba(184,134,11,.45);color:var(--txt);box-shadow:inset 0 1px 3px rgba(120,90,10,.08);}
+    input::placeholder{color:#8a7a55;}
+    input:focus,select:focus{outline:2px solid rgba(184,134,11,.75);outline-offset:1px;background:#fff;}
+    label{color:var(--mut);font-weight:700;}
+    p.sub,.dev,.ch-finalidade{color:var(--mut);}
+    a{color:#8a6508;font-weight:700;}
+    button.main{background:linear-gradient(90deg,#a87908,#d4af37);color:#fff;text-shadow:0 1px 3px rgba(90,64,0,.4);box-shadow:0 8px 22px rgba(184,134,11,.34),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;}
+    button.main:hover{filter:brightness(1.06);transform:translateY(-1px);}
+    button.sec{background:rgba(255,255,255,.68);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);border-color:rgba(184,134,11,.5);color:var(--txt);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);transition:background .15s ease,transform .15s ease;}
+    button.sec:hover{background:rgba(255,255,255,.92);transform:translateY(-1px);}
+    .method{background:rgba(255,255,255,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(184,134,11,.45);color:var(--txt);}
+    .method.on{background:linear-gradient(145deg,rgba(255,248,220,.95),rgba(253,236,190,.85));border-color:#b8860b;box-shadow:0 8px 22px rgba(184,134,11,.22);}
+    .hist-item{border-top:1px solid rgba(212,175,55,.4);}
+    .ch-dado{border-top:1px solid rgba(212,175,55,.42);}
+    .ch-modal{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,250,235,.88));backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);border:1px solid rgba(212,175,55,.6);box-shadow:0 28px 70px rgba(80,58,0,.32),inset 0 1px 0 rgba(255,255,255,.9);color:var(--txt);}
+    .wa-float .wa-label{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+    .ch-rodape a{color:var(--mut);}
+    @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+      header,.card,.prod,.ch-modal,nav button,button.sec,.method{background:rgba(255,253,248,.97);}
+    }
+    /* --- Meus planos (v7) --- */
+    .planos-filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+    .planos-filtro{padding:8px 16px;border-radius:999px;border:1px solid rgba(184,134,11,.5);background:rgba(255,255,255,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#5f5138;font-weight:800;font-size:13px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);transition:background .15s ease,color .15s ease;}
+    .planos-filtro:hover{background:rgba(255,255,255,.92);color:#221d12;}
+    .planos-filtro.on{background:linear-gradient(90deg,#a87908,#d4af37);color:#fff;text-shadow:0 1px 3px rgba(90,64,0,.45);border-color:transparent;box-shadow:0 6px 18px rgba(184,134,11,.35);}
+    .plano-item .plano-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+    .plano-item .pedido-badge{margin-top:0;flex:0 0 auto;}
+    .plano-item .acts{margin-top:10px;}
+    a.planos-renovar{display:inline-block;padding:9px 22px;border-radius:999px;background:linear-gradient(90deg,#a87908,#d4af37);color:#fff;font-weight:800;font-size:14px;text-decoration:none;text-shadow:0 1px 3px rgba(90,64,0,.4);box-shadow:0 8px 22px rgba(184,134,11,.34),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s ease,filter .15s ease;}
+    a.planos-renovar:hover{filter:brightness(1.06);transform:translateY(-1px);}
+    .plano-item .meta{margin:2px 0;}
+    @media (max-width:760px){
+      .card{border-radius:18px;}
+      nav button{padding:6px 10px;font-size:12px;}
+      .planos-filtro{padding:8px 13px;font-size:12.5px;}
+      .plano-item .acts > a.planos-renovar{display:block;text-align:center;width:100%;}
+    }
+    @media (prefers-reduced-motion: reduce){button.main,button.sec,a.planos-renovar{transition:none;}button.main:hover,button.sec:hover,a.planos-renovar:hover{transform:none;}}
   </style>
 </head>
 <body>
-  <div id="chPortalFundo" aria-hidden="true" data-tema="espaco" data-cor="#4a7fb5" style="--ch-login-cor: #d2dfed; --ch-login-clara: #cbd8e6; --ch-login-escura: #6c96c4; --ch-login-comp: #cdb6e2;"><div class="ch-portal-fundo-inner"><div class="ch-login-tema" data-tema="espaco" data-ch-login-tema="espaco"><i class="ch-login-estrela" style="left: 38.9%; top: 66.7%; animation-delay: 0.33s; animation-duration: 3.16s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 3.8%; top: 88%; animation-delay: 1.33s; animation-duration: 2.07s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 28.1%; top: 52.1%; animation-delay: 2.24s; animation-duration: 3.44s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 48.8%; top: 73.4%; animation-delay: 1.24s; animation-duration: 2.13s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 30.8%; top: 23.8%; animation-delay: 0.61s; animation-duration: 1.95s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 73.9%; top: 10.9%; animation-delay: 2.1s; animation-duration: 2.83s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 19.7%; top: 58.1%; animation-delay: 1.83s; animation-duration: 3.1s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 36.2%; top: 68%; animation-delay: 1.65s; animation-duration: 2.06s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 67.1%; top: 14.4%; animation-delay: 0.96s; animation-duration: 2.08s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 90.9%; top: 94.6%; animation-delay: 1.69s; animation-duration: 2.07s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 57.9%; top: 39.3%; animation-delay: 2.08s; animation-duration: 2.88s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 99.1%; top: 83.7%; animation-delay: 0.11s; animation-duration: 1.98s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 4.1%; top: 39%; animation-delay: 0.97s; animation-duration: 3.07s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 10.8%; top: 25.7%; animation-delay: 0.02s; animation-duration: 2.26s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 21.1%; top: 7.6%; animation-delay: 2.06s; animation-duration: 3.5s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 77.2%; top: 8.6%; animation-delay: 1.79s; animation-duration: 2.56s; width: 1px; height: 1px;"></i><div class="ch-login-planeta" style="width: 150px; height: 150px; top: -30px; right: -30px; background: radial-gradient(circle at 32% 30%, rgb(203, 216, 230), rgb(210, 223, 237) 65%, rgb(108, 150, 196));"></div><div class="ch-login-planeta" style="width: 64px; height: 64px; bottom: 12%; left: 6%; animation-delay: 2.5s; background: radial-gradient(circle at 32% 30%, rgb(203, 216, 230), rgb(205, 182, 226) 70%);"></div><div class="ch-login-cadente" style="top: 18%; right: 12%;"></div></div></div><div class="ch-portal-veu"></div></div>
+  <div id="chPortalFundo" aria-hidden="true" data-tema="espaco" data-cor="#7a6fc0" style="--ch-login-cor: #dedbef; --ch-login-clara: #d1cde4; --ch-login-escura: #8378c3; --ch-login-comp: #e0b8da;"><div class="ch-portal-fundo-inner"><div class="ch-login-tema" data-tema="espaco" data-ch-login-tema="espaco"><i class="ch-login-estrela" style="left: 52.2%; top: 18.3%; animation-delay: 0.39s; animation-duration: 2.55s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 8.3%; top: 43.4%; animation-delay: 2.12s; animation-duration: 3.19s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 57.2%; top: 4.5%; animation-delay: 2.48s; animation-duration: 2.08s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 51.7%; top: 81.9%; animation-delay: 0.22s; animation-duration: 3.17s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 14.8%; top: 81.7%; animation-delay: 0.15s; animation-duration: 3.35s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 27.5%; top: 16.7%; animation-delay: 2.19s; animation-duration: 1.84s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 59.6%; top: 9.4%; animation-delay: 1.55s; animation-duration: 3.55s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 8.3%; top: 43%; animation-delay: 0.37s; animation-duration: 1.83s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 59.3%; top: 76%; animation-delay: 1.08s; animation-duration: 2.86s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 92.2%; top: 37.5%; animation-delay: 1.43s; animation-duration: 2.19s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 94.3%; top: 93.8%; animation-delay: 1.94s; animation-duration: 3.52s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 4.6%; top: 32.3%; animation-delay: 0.87s; animation-duration: 1.67s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 2.5%; top: 40.1%; animation-delay: 2.46s; animation-duration: 2.61s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 0.9%; top: 22.5%; animation-delay: 1.51s; animation-duration: 3.21s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 12.8%; top: 22.2%; animation-delay: 0.8s; animation-duration: 1.61s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 80.5%; top: 33%; animation-delay: 0.36s; animation-duration: 2.68s; width: 2px; height: 2px;"></i><div class="ch-login-planeta" style="width: 150px; height: 150px; top: -30px; right: -30px; background: radial-gradient(circle at 32% 30%, rgb(209, 205, 228), rgb(222, 219, 239) 65%, rgb(131, 120, 195));"></div><div class="ch-login-planeta" style="width: 64px; height: 64px; bottom: 12%; left: 6%; animation-delay: 2.5s; background: radial-gradient(circle at 32% 30%, rgb(209, 205, 228), rgb(224, 184, 218) 70%);"></div><div class="ch-login-cadente" style="top: 18%; right: 12%;"></div></div></div><div class="ch-portal-veu"></div></div>
   <header>
     <h1><svg class="ch-alfredo" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 34 L28 8 L44 24 Z" fill="#111"></path><path d="M78 34 L72 8 L56 24 Z" fill="#fff" stroke="#111" stroke-width="3"></path><path d="M50 18 a34 34 0 1 0 0 68 Z" fill="#111"></path><path d="M50 18 a34 34 0 1 1 0 68 Z" fill="#fff" stroke="#111" stroke-width="3"></path><ellipse cx="37" cy="50" rx="6" ry="8" fill="#d4af37"></ellipse><ellipse cx="63" cy="50" rx="6" ry="8" fill="#d4af37"></ellipse><path d="M44 66 q6 5 12 0" stroke="#e11d63" stroke-width="4" fill="none" stroke-linecap="round"></path><circle cx="50" cy="88" r="8" fill="#d4af37"></circle><text x="50" y="92" font-size="9" font-weight="800" text-anchor="middle" fill="#5c4300">CH</text></svg><img id="brand-logo" class="brand-logo" alt="" data-ch-logo-step="direct" src="https://lh3.googleusercontent.com/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T"><span id="brand-title-text" class="hide"><span>CH</span> Technology — </span>Portal do Cliente</h1>
     <nav>
       <button type="button" id="nav-area" class="on">Minha área</button>
-      <button type="button" id="nav-relatorio" class="">Relatório</button>
+      <button type="button" id="nav-planos" class="hide">Meus planos</button>
+      <button type="button" id="nav-relatorio">Relatório</button>
       <button type="button" id="nav-dados" class="hide">Meus dados</button>
     </nav>
   </header>
@@ -262,13 +315,33 @@
         </div>
       </div>
     </section>
+    <!-- ============ MEUS PLANOS — só logado ============ -->
+    <section id="view-planos" hidden="">
+      <div class="card">
+        <h2>Meus planos</h2>
+        <p class="sub">Todos os planos da sua conta, com vencimento e dias restantes. Para renovar, toque em <b>Renovar</b> — você vai para a loja.</p>
+        <label for="planos-busca">Buscar um plano</label>
+        <input id="planos-busca" type="search" placeholder="Ex.: Unificado, Central…" autocomplete="off">
+        <div class="planos-filtros" role="group" aria-label="Filtrar planos">
+          <button type="button" class="planos-filtro on" data-filtro="todos">Todos</button>
+          <button type="button" class="planos-filtro" data-filtro="proximos">Mais próximos de vencer</button>
+          <button type="button" class="planos-filtro" data-filtro="ativos">Ativos</button>
+          <button type="button" class="planos-filtro" data-filtro="vencidos">Vencidos</button>
+          <button type="button" class="planos-filtro" data-filtro="vitalicios">Vitalícios</button>
+        </div>
+        <p class="sub" id="planos-resumo" style="margin:12px 0 0;font-weight:700"></p>
+        <div id="planos-lista"></div>
+        <div class="msg" id="planos-msg"></div>
+        <button type="button" class="sec" id="planos-reload" style="margin-top:10px">Atualizar planos</button>
+      </div>
+    </section>
     <!-- ============ RELATÓRIO ============ -->
     <section id="view-relatorio" hidden="">
       <div class="card">
         <h2>Relatório de compras</h2>
         <p class="sub">Cada compra numa linha, com data, horário, valor total, desconto e status. Os mesmos dados de "Meus pedidos" — nenhuma consulta nova ao servidor.</p>
         <div id="rel-lista"></div>
-        <div class="msg" id="rel-msg">Entre na sua conta em Minha área para ver o relatório.</div>
+        <div class="msg" id="rel-msg"></div>
         <button type="button" class="sec" id="rel-reload">Atualizar relatório</button>
       </div>
       <div class="card">
@@ -314,7 +387,7 @@
   </main>
   <footer class="ch-rodape"><a href="https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/privacidade.html" id="rodape-privacidade" class="ch-privacidade-link" target="_blank" rel="noopener">Política de Privacidade</a></footer>
   <div id="toast" role="status" style="display: none;"></div>
-  <div id="chRecusa" role="alert" class="">Entre na sua conta em Minha área para ver o relatório.</div>
+  <div id="chRecusa" role="alert"></div>
   <div id="chConfirmarExclusao" class="ch-modal-fundo hide" role="dialog" aria-modal="true" aria-labelledby="chExcTitulo"><div class="ch-modal">
     <h3 id="chExcTitulo">Excluir conta</h3>
     <p class="sub">Isso apaga <b>todos</b> os seus dados e não tem volta:</p>
@@ -339,7 +412,7 @@
     <span class="wa-label">Suporte</span>
   </a>
 
-  <script>var EMBEDDED_PORTAL_CONFIG = {"apiUrl":"https://script.google.com/macros/s/AKfycbxFXoTIE-xPF92m7rorVfUCsmCDZ7Y5rWwEu4KSE0x3NHTcOLMa2WZMI5es7Qu8kO5ltQ/exec","logoUrl":"","lojaUrl":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/","privacidadeUrl":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/privacidade.html","telaLogin":{"fundoHorizontal":"","fundoVertical":"","tema":"espaco","cor":"#4a7fb5","googleClientId":"","hubAppId":"HUB_43F04CC77E99E5E8E9C0DC38D87F56DA"},"voltar":{"gif":"https://drive.google.com/file/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T/view?usp=drivesdkw","link":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/"}};/* EMBEDDED_EXPORT */</script>
+  <script>var EMBEDDED_PORTAL_CONFIG = {"apiUrl":"https://script.google.com/macros/s/AKfycbxFXoTIE-xPF92m7rorVfUCsmCDZ7Y5rWwEu4KSE0x3NHTcOLMa2WZMI5es7Qu8kO5ltQ/exec","logoUrl":"","lojaUrl":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/","privacidadeUrl":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/privacidade.html","telaLogin":{"fundoHorizontal":"","fundoVertical":"","tema":"espaco","cor":"#7a6fc0","googleClientId":"","hubAppId":"HUB_43F04CC77E99E5E8E9C0DC38D87F56DA"},"voltar":{"gif":"https://drive.google.com/file/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T/view?usp=drivesdkw","link":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/"}};/* EMBEDDED_EXPORT */</script>
   <script id="main-script">
   (function () {
     'use strict';
@@ -474,16 +547,19 @@
     /* ---------- navegação ---------- */
     function tab(name) {
       $('view-area').hidden = name !== 'area';
+      var vpl = $('view-planos'); if (vpl) vpl.hidden = name !== 'planos';
       var vr = $('view-relatorio'); if (vr) vr.hidden = name !== 'relatorio';
       var vd2 = $('view-dados'); if (vd2) vd2.hidden = name !== 'dados';
       var vc0 = $('view-config'); if (vc0) vc0.hidden = true;
       var vd = $('view-dev'); if (vd) vd.hidden = name !== 'dev';
       $('nav-area').classList.toggle('on', name === 'area');
+      var npl = $('nav-planos'); if (npl) npl.classList.toggle('on', name === 'planos');
       var nr = $('nav-relatorio'); if (nr) nr.classList.toggle('on', name === 'relatorio');
       var nd = $('nav-dev'); if (nd) nd.classList.toggle('on', name === 'dev');
       var ndados = $('nav-dados'); if (ndados) ndados.classList.toggle('on', name === 'dados');
     }
     $('nav-area').onclick = function () { tab('area'); };
+    var _navPlanos = $('nav-planos'); if (_navPlanos) _navPlanos.onclick = function () { tab('planos'); abrirPlanos(); };
     $('nav-relatorio').onclick = function () { tab('relatorio'); abrirRelatorio(); };
 
     /* ---------- configuração do servidor ---------- */
@@ -1134,6 +1210,7 @@
     function atualizarMeusDados() {
       var logado = !!(tokenCli || tokenLoja);
       var nd = $('nav-dados'); if (nd) nd.classList.toggle('hide', !logado);
+      var npl2 = $('nav-planos'); if (npl2) npl2.classList.toggle('hide', !logado);
       var u = userLoja || {};
       var nasc = u.dataNascimento || u.nascimento || u.birthday || '';
       var set = function (id, v) { var e = $(id); if (e) e.textContent = v || '—'; };
@@ -1195,6 +1272,8 @@
     function logout(silent) {
       var tc = tokenCli, tl = tokenLoja;
       tokenCli = ''; tokenLoja = ''; userLoja = null; userName = ''; atualizarMeusDados();
+      planosCache = null; /* [V7] planos da conta anterior não ficam na tela */
+      var _vp = $('view-planos'); if (_vp && !_vp.hidden) tab('area');
       areaCarregada = false;
       try { localStorage.removeItem('chPortalTokenCli'); localStorage.removeItem('chPortalTokenLoja'); sessionStorage.removeItem('chPortalToken'); } catch (_) {}
       if (!silent) {
@@ -1414,6 +1493,144 @@
     }
     $('a-hist-reload').onclick = function () { loadHistorico(); };
     $('rel-reload').onclick = function () { loadHistorico(); };
+    /* ---------- Meus planos (v7) ----------
+       Ação do servidor da loja: lic_meus_planos (já existe desde a v56 do
+       servidor; conferida na v78). Devolve os planos da conta logada
+       agrupados por aplicativo (o melhor plano de cada um):
+       { ok, planos: [{ appId, titulo, plano, planoNome, vencimento,
+       diasRestantes, ativo, vitalicio, compradoEm }] }.
+       Aceita o token da loja (login Google ou código+senha) — por isso
+       'either', que prefere o tokenLoja. Só compras aprovadas; compra
+       sem vencimento conta como vitalícia no servidor. */
+    var planosCache = null;      // planos da última resposta ok
+    var planosFiltro = 'todos';  // todos|proximos|ativos|vencidos|vitalicios
+    var planosLoading = false;
+    function planosNorm(txt) {
+      var t = String(txt == null ? '' : txt).toLowerCase();
+      try { t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (_) {}
+      return t;
+    }
+    function planoStatus(pl) {
+      if (pl.vitalicio) return { texto: 'Vitalício', cls: 'ok' };
+      var dias = (typeof pl.diasRestantes === 'number') ? pl.diasRestantes : null;
+      if (pl.ativo) {
+        if (dias === 0) return { texto: 'Vence hoje', cls: 'warn' };
+        if (dias !== null && dias <= 7) return { texto: 'Vence em ' + dias + (dias === 1 ? ' dia' : ' dias'), cls: 'warn' };
+        return { texto: 'Ativo', cls: 'ok' };
+      }
+      if (dias !== null && dias < 0) return { texto: 'Vencido há ' + (-dias) + (dias === -1 ? ' dia' : ' dias'), cls: 'err' };
+      return { texto: 'Vencido', cls: 'err' };
+    }
+    function planosFiltrados() {
+      var lista = (planosCache || []).slice();
+      if (planosFiltro === 'proximos') {
+        lista = lista.filter(function (pl) { return !pl.vitalicio && pl.ativo && typeof pl.diasRestantes === 'number'; });
+        lista.sort(function (a, b) { return a.diasRestantes - b.diasRestantes; });
+      } else if (planosFiltro === 'ativos') {
+        lista = lista.filter(function (pl) { return !!pl.ativo; });
+      } else if (planosFiltro === 'vencidos') {
+        lista = lista.filter(function (pl) { return !pl.ativo && !pl.vitalicio; });
+      } else if (planosFiltro === 'vitalicios') {
+        lista = lista.filter(function (pl) { return !!pl.vitalicio; });
+      }
+      var busca = planosNorm(($('planos-busca') || {}).value || '').trim();
+      if (busca) {
+        lista = lista.filter(function (pl) {
+          return planosNorm((pl.titulo || '') + ' ' + (pl.planoNome || '') + ' ' + (pl.plano || '') + ' ' + (pl.appId || '')).indexOf(busca) >= 0;
+        });
+      }
+      return lista;
+    }
+    function renderPlanos() {
+      var box = $('planos-lista'); if (!box) return;
+      box.textContent = '';
+      Array.prototype.forEach.call(document.querySelectorAll('.planos-filtro'), function (b) {
+        b.classList.toggle('on', b.getAttribute('data-filtro') === planosFiltro);
+      });
+      var resumo = $('planos-resumo');
+      if (!planosCache) { if (resumo) resumo.textContent = ''; return; }
+      if (!planosCache.length) {
+        if (resumo) resumo.textContent = '';
+        var p0 = document.createElement('p'); p0.className = 'sub'; p0.style.marginTop = '12px';
+        p0.textContent = 'Você ainda não tem planos nesta conta. Escolha um plano na loja para começar.';
+        box.appendChild(p0);
+        var lk0 = document.createElement('a'); lk0.href = lojaUrl; lk0.target = '_blank'; lk0.rel = 'noopener';
+        lk0.className = 'planos-renovar'; lk0.textContent = 'Ver planos na loja'; box.appendChild(lk0);
+        return;
+      }
+      var lista = planosFiltrados();
+      if (resumo) resumo.textContent = lista.length + (lista.length === 1 ? ' plano' : ' planos') +
+        (lista.length !== planosCache.length ? ' (de ' + planosCache.length + ' na conta)' : ' na sua conta');
+      if (!lista.length) {
+        var p1 = document.createElement('p'); p1.className = 'sub'; p1.style.marginTop = '12px';
+        p1.textContent = 'Nenhum plano encontrado com essa busca/filtro. Tente outro nome ou toque em "Todos".';
+        box.appendChild(p1);
+        return;
+      }
+      lista.forEach(function (pl) {
+        var st = planoStatus(pl);
+        var c = document.createElement('div'); c.className = 'prod plano-item';
+        c.setAttribute('data-appid', pl.appId || '');
+        c.setAttribute('data-ativo', pl.ativo ? '1' : '0');
+        c.setAttribute('data-vitalicio', pl.vitalicio ? '1' : '0');
+        var topo = document.createElement('div'); topo.className = 'plano-topo';
+        var h = document.createElement('b'); h.textContent = pl.titulo || pl.appId || 'Plano'; topo.appendChild(h);
+        var badge = document.createElement('span'); badge.className = 'pedido-badge ' + st.cls; badge.textContent = st.texto; topo.appendChild(badge);
+        c.appendChild(topo);
+        var linhas = [];
+        linhas.push('Plano: ' + (pl.planoNome || pl.plano || '—'));
+        if (pl.vitalicio) linhas.push('Vencimento: sem vencimento (vitalício)');
+        else if (pl.vencimento) linhas.push('Vence em: ' + relDataHora(pl.vencimento).data +
+          (typeof pl.diasRestantes === 'number'
+            ? (pl.diasRestantes >= 0 ? ' • faltam ' + pl.diasRestantes + (pl.diasRestantes === 1 ? ' dia' : ' dias')
+                                     : ' • vencido há ' + (-pl.diasRestantes) + (pl.diasRestantes === -1 ? ' dia' : ' dias'))
+            : ''));
+        else linhas.push('Vencimento: —');
+        if (pl.compradoEm) linhas.push('Comprado em ' + fmtDate(pl.compradoEm));
+        linhas.forEach(function (txt) {
+          var m = document.createElement('div'); m.className = 'meta'; m.textContent = txt; c.appendChild(m);
+        });
+        var acts = document.createElement('div'); acts.className = 'acts';
+        var ren = document.createElement('a'); ren.className = 'planos-renovar';
+        ren.href = lojaUrl; ren.target = '_blank'; ren.rel = 'noopener';
+        ren.textContent = pl.vitalicio ? 'Ver na loja' : 'Renovar';
+        ren.setAttribute('aria-label', (pl.vitalicio ? 'Ver na loja: ' : 'Renovar na loja: ') + (pl.titulo || pl.appId || 'plano'));
+        acts.appendChild(ren); c.appendChild(acts);
+        box.appendChild(c);
+      });
+    }
+    function loadPlanos() {
+      if (planosLoading) return;
+      if (!tokenCli && !tokenLoja) { msg('planos-msg', 'Entre na sua conta em Minha área para ver seus planos.'); return; }
+      planosLoading = true;
+      msg('planos-msg', 'Carregando seus planos…', 'warn');
+      call('lic_meus_planos', {}, 'either').then(function (d) {
+        planosLoading = false;
+        if (!d.ok) {
+          planosCache = null; renderPlanos();
+          var m = say(d);
+          if ((d.codigo === 'NAO_AUTORIZADO' || /faça login/i.test(m)) && tokenCli && !tokenLoja)
+            m = 'Para ver seus planos, saia e entre de novo na sua conta (o servidor pede o login completo da loja para esta consulta).';
+          msg('planos-msg', m);
+          return;
+        }
+        planosCache = d.planos || [];
+        msg('planos-msg', '');
+        renderPlanos();
+      });
+    }
+    function abrirPlanos() {
+      if (!tokenCli && !tokenLoja) { msg('planos-msg', 'Entre na sua conta em Minha área para ver seus planos.'); return; }
+      if (planosCache) { renderPlanos(); return; }
+      loadPlanos();
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.planos-filtro'), function (b) {
+      b.onclick = function () { planosFiltro = b.getAttribute('data-filtro') || 'todos'; renderPlanos(); };
+    });
+    var _planosBusca = $('planos-busca');
+    if (_planosBusca) _planosBusca.addEventListener('input', renderPlanos);
+    var _planosReload = $('planos-reload');
+    if (_planosReload) _planosReload.onclick = function () { planosCache = null; loadPlanos(); };
     var _aRetry = $('a-tentar-de-novo');
     if (_aRetry) _aRetry.onclick = function () { loadArea(); };
     /* ---------- revalidação ao voltar (V3-ITEM2) ----------
@@ -1597,8 +1814,9 @@
     /* ================= BOTÃO VOLTAR (GIF por link + contorno neon) =================
        Criado em runtime pelo JS (não fica no HTML estático), então aparece
        também no final exportado. Exige GIF E link; sem os dois, botão nenhum.
-       Fixo no canto superior direito, acima do cabeçalho e abaixo da tela de
-       login; o balão do WhatsApp fica embaixo e não é coberto. */
+       Fixo no canto inferior esquerdo (pedido do dono 2026-12-30: no topo
+       ele cobria outra função), abaixo da tela de login; o balão do
+       WhatsApp fica no canto inferior direito e não é coberto. */
     function chVoltarCorDominante(url, cb) {
       try {
         var img = new Image();
