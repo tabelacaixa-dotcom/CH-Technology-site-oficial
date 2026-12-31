@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" style="--bg: rgb(242,241,249); --card: #ffffff; --card2: rgb(226,223,241); --line: rgb(202,197,230); --ac: #7a6fc0; --ac2: rgb(169,161,214); --acBtn: rgb(95,87,150);"><head>
+<html lang="pt-BR" style="--bg: rgb(237,242,248); --card: #ffffff; --card2: rgb(215,227,239); --line: rgb(183,204,225); --ac: #4a7fb5; --ac2: rgb(137,172,207); --acBtn: rgb(58,99,141);"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="favicon.ico">
@@ -7,6 +7,7 @@
   <!-- Política de segurança: a página só se conecta ao seu Apps Script (e ao serviço de IP, só para registro). -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com; style-src 'unsafe-inline'; img-src data: blob: https://drive.google.com https://drive.usercontent.google.com https://lh3.googleusercontent.com https://accounts.google.com; connect-src https://script.google.com https://script.googleusercontent.com https://api.ipify.org https://accounts.google.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Portal do Cliente — CH Technology</title>
+  <!-- Portal DEV v8 (2026-12-30): pedido de correcao de dados REGISTRADO no servidor (Meus dados > Corrigir um dado: escolhe o dado nome/data de nascimento/outro, escreve o dado certo e a explicacao; vai pra fila Pedidos de dados do ADM via lic_pedido_dados_criar, servidor v80; se o servidor ainda nao conhecer a acao ou estiver sem conexao, cai no pedido pelo WhatsApp do suporte pra nao perder). Nome/data relidos do servidor ao entrar e ao abrir Meus dados (lic_meus_dados), sem cache velho do aparelho: dado corrigido pelo suporte aparece atualizado. Base: DEV v7. -->
   <!-- Portal DEV v7 (2026-12-30): botão Voltar no canto inferior esquerdo (não cobre mais o topo); nova aba "Meus planos" (ação lic_meus_planos do servidor da loja: planos da conta com vencimento/dias restantes, busca, filtros próximos de vencer/ativos/vencidos/vitalícios/todos e botão Renovar para o link da loja configurado na Dev); interface mais elegante em vidro fosco (glassmorphism combinando com o Hub novo), contraste sempre, texto nunca some no fundo, celular e PC. Política só link externo editável na Dev, Meus dados, exclusão digitando "eu confirmo" + método, método A/B/C, trocar senha sem a antiga e Campo sigiloso intactos. Base: DEV v6. -->
   <script>
     /* Anti-clickjacking: se esta página for aberta dentro de outro site, não funciona. */
@@ -227,7 +228,7 @@
   </style>
 </head>
 <body>
-  <div id="chPortalFundo" aria-hidden="true" data-tema="espaco" data-cor="#7a6fc0" style="--ch-login-cor: #dedbef; --ch-login-clara: #d1cde4; --ch-login-escura: #8378c3; --ch-login-comp: #e0b8da;"><div class="ch-portal-fundo-inner"><div class="ch-login-tema" data-tema="espaco" data-ch-login-tema="espaco"><i class="ch-login-estrela" style="left: 52.2%; top: 18.3%; animation-delay: 0.39s; animation-duration: 2.55s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 8.3%; top: 43.4%; animation-delay: 2.12s; animation-duration: 3.19s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 57.2%; top: 4.5%; animation-delay: 2.48s; animation-duration: 2.08s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 51.7%; top: 81.9%; animation-delay: 0.22s; animation-duration: 3.17s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 14.8%; top: 81.7%; animation-delay: 0.15s; animation-duration: 3.35s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 27.5%; top: 16.7%; animation-delay: 2.19s; animation-duration: 1.84s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 59.6%; top: 9.4%; animation-delay: 1.55s; animation-duration: 3.55s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 8.3%; top: 43%; animation-delay: 0.37s; animation-duration: 1.83s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 59.3%; top: 76%; animation-delay: 1.08s; animation-duration: 2.86s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 92.2%; top: 37.5%; animation-delay: 1.43s; animation-duration: 2.19s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 94.3%; top: 93.8%; animation-delay: 1.94s; animation-duration: 3.52s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 4.6%; top: 32.3%; animation-delay: 0.87s; animation-duration: 1.67s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 2.5%; top: 40.1%; animation-delay: 2.46s; animation-duration: 2.61s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 0.9%; top: 22.5%; animation-delay: 1.51s; animation-duration: 3.21s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 12.8%; top: 22.2%; animation-delay: 0.8s; animation-duration: 1.61s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 80.5%; top: 33%; animation-delay: 0.36s; animation-duration: 2.68s; width: 2px; height: 2px;"></i><div class="ch-login-planeta" style="width: 150px; height: 150px; top: -30px; right: -30px; background: radial-gradient(circle at 32% 30%, rgb(209, 205, 228), rgb(222, 219, 239) 65%, rgb(131, 120, 195));"></div><div class="ch-login-planeta" style="width: 64px; height: 64px; bottom: 12%; left: 6%; animation-delay: 2.5s; background: radial-gradient(circle at 32% 30%, rgb(209, 205, 228), rgb(224, 184, 218) 70%);"></div><div class="ch-login-cadente" style="top: 18%; right: 12%;"></div></div></div><div class="ch-portal-veu"></div></div>
+  <div id="chPortalFundo" aria-hidden="true" data-tema="espaco" data-cor="#4a7fb5" style="--ch-login-cor: #d2dfed; --ch-login-clara: #cbd8e6; --ch-login-escura: #6c96c4; --ch-login-comp: #cdb6e2;"><div class="ch-portal-fundo-inner"><div class="ch-login-tema" data-tema="espaco" data-ch-login-tema="espaco"><i class="ch-login-estrela" style="left: 13.3%; top: 60.8%; animation-delay: 0.62s; animation-duration: 2.15s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 68.7%; top: 29%; animation-delay: 0.98s; animation-duration: 2.52s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 81.2%; top: 71.3%; animation-delay: 0.93s; animation-duration: 3.32s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 48.9%; top: 7.3%; animation-delay: 2.46s; animation-duration: 3.32s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 7.5%; top: 82%; animation-delay: 2.41s; animation-duration: 1.66s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 83.8%; top: 88%; animation-delay: 2.17s; animation-duration: 2.87s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 34%; top: 26.7%; animation-delay: 0.5s; animation-duration: 1.88s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 87.8%; top: 98.2%; animation-delay: 1.65s; animation-duration: 2.59s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 68.7%; top: 20.1%; animation-delay: 0.33s; animation-duration: 2.92s; width: 3px; height: 3px;"></i><i class="ch-login-estrela" style="left: 64.3%; top: 74.2%; animation-delay: 0.88s; animation-duration: 3.41s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 46.3%; top: 58.2%; animation-delay: 0.13s; animation-duration: 1.84s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 77.5%; top: 88.5%; animation-delay: 0.92s; animation-duration: 2.52s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 38.7%; top: 96.3%; animation-delay: 2.12s; animation-duration: 2.51s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 71.4%; top: 96.6%; animation-delay: 1.86s; animation-duration: 1.78s; width: 1px; height: 1px;"></i><i class="ch-login-estrela" style="left: 30.2%; top: 14%; animation-delay: 2.15s; animation-duration: 2.97s; width: 2px; height: 2px;"></i><i class="ch-login-estrela" style="left: 34.2%; top: 87.8%; animation-delay: 0.89s; animation-duration: 2.09s; width: 1px; height: 1px;"></i><div class="ch-login-planeta" style="width: 150px; height: 150px; top: -30px; right: -30px; background: radial-gradient(circle at 32% 30%, rgb(203, 216, 230), rgb(210, 223, 237) 65%, rgb(108, 150, 196));"></div><div class="ch-login-planeta" style="width: 64px; height: 64px; bottom: 12%; left: 6%; animation-delay: 2.5s; background: radial-gradient(circle at 32% 30%, rgb(203, 216, 230), rgb(205, 182, 226) 70%);"></div><div class="ch-login-cadente" style="top: 18%; right: 12%;"></div></div></div><div class="ch-portal-veu"></div></div>
   <header>
     <h1><svg class="ch-alfredo" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 34 L28 8 L44 24 Z" fill="#111"></path><path d="M78 34 L72 8 L56 24 Z" fill="#fff" stroke="#111" stroke-width="3"></path><path d="M50 18 a34 34 0 1 0 0 68 Z" fill="#111"></path><path d="M50 18 a34 34 0 1 1 0 68 Z" fill="#fff" stroke="#111" stroke-width="3"></path><ellipse cx="37" cy="50" rx="6" ry="8" fill="#d4af37"></ellipse><ellipse cx="63" cy="50" rx="6" ry="8" fill="#d4af37"></ellipse><path d="M44 66 q6 5 12 0" stroke="#e11d63" stroke-width="4" fill="none" stroke-linecap="round"></path><circle cx="50" cy="88" r="8" fill="#d4af37"></circle><text x="50" y="92" font-size="9" font-weight="800" text-anchor="middle" fill="#5c4300">CH</text></svg><img id="brand-logo" class="brand-logo" alt="" data-ch-logo-step="direct" src="https://lh3.googleusercontent.com/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T"><span id="brand-title-text" class="hide"><span>CH</span> Technology — </span>Portal do Cliente</h1>
     <nav>
@@ -368,9 +369,17 @@
       </div>
       <div class="card">
         <h3>Corrigir um dado</h3>
-        <p class="sub">Nome ou data de nascimento errados? Escreva o dado certo aqui — o pedido vai pro suporte, que confere e corrige na sua conta.</p>
-        <label for="md-correcao">O que precisa corrigir (ex.: meu nome certo é…)</label>
-        <input id="md-correcao" type="text" maxlength="160" placeholder="Escreva o dado correto">
+        <p class="sub">Nome ou data de nascimento errados? Escolha o dado, escreva o certo e explique — o pedido fica registrado pro suporte, que confere, corrige na sua conta e avisa você por e-mail e no sininho.</p>
+        <label for="md-correcao-campo">Qual dado precisa corrigir?</label>
+        <select id="md-correcao-campo">
+          <option value="data_nascimento">Data de nascimento</option>
+          <option value="nome">Nome</option>
+          <option value="outro">Outro dado</option>
+        </select>
+        <label for="md-correcao" id="md-correcao-rotulo">Data de nascimento correta</label>
+        <input id="md-correcao" type="date" maxlength="160" placeholder="">
+        <label for="md-correcao-explicacao">Explique o motivo</label>
+        <input id="md-correcao-explicacao" type="text" maxlength="500" placeholder="Ex.: digitei o dia errado quando criei a conta">
         <p class="ch-finalidade">Usamos só pra fazer a correção que você pediu.</p>
         <div class="msg" id="md-correcao-msg"></div>
         <button type="button" class="sec" id="md-corrigir">Enviar pedido de correção</button>
@@ -412,7 +421,7 @@
     <span class="wa-label">Suporte</span>
   </a>
 
-  <script>var EMBEDDED_PORTAL_CONFIG = {"apiUrl":"https://script.google.com/macros/s/AKfycbxFXoTIE-xPF92m7rorVfUCsmCDZ7Y5rWwEu4KSE0x3NHTcOLMa2WZMI5es7Qu8kO5ltQ/exec","logoUrl":"","lojaUrl":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/","privacidadeUrl":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/privacidade.html","telaLogin":{"fundoHorizontal":"","fundoVertical":"","tema":"espaco","cor":"#7a6fc0","googleClientId":"","hubAppId":"HUB_43F04CC77E99E5E8E9C0DC38D87F56DA"},"voltar":{"gif":"https://drive.google.com/file/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T/view?usp=drivesdkw","link":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/"}};/* EMBEDDED_EXPORT */</script>
+  <script>var EMBEDDED_PORTAL_CONFIG = {"apiUrl":"https://script.google.com/macros/s/AKfycbxFXoTIE-xPF92m7rorVfUCsmCDZ7Y5rWwEu4KSE0x3NHTcOLMa2WZMI5es7Qu8kO5ltQ/exec","logoUrl":"","lojaUrl":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/","privacidadeUrl":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/privacidade.html","telaLogin":{"fundoHorizontal":"","fundoVertical":"","tema":"espaco","cor":"#4a7fb5","googleClientId":"","hubAppId":"HUB_43F04CC77E99E5E8E9C0DC38D87F56DA"},"voltar":{"gif":"https://drive.google.com/file/d/1e3LoMTe7VukAv2qdqk6iWihYhWw0dK6T/view?usp=drivesdkw","link":"https://tabelacaixa-dotcom.github.io/CH-Technology-site-oficial/"}};/* EMBEDDED_EXPORT */</script>
   <script id="main-script">
   (function () {
     'use strict';
@@ -1214,11 +1223,28 @@
       var u = userLoja || {};
       var nasc = u.dataNascimento || u.nascimento || u.birthday || '';
       var set = function (id, v) { var e = $(id); if (e) e.textContent = v || '—'; };
-      set('md-nome', userName || u.name || u.nome || '');
+      set('md-nome', u.name || u.nome || userName || ''); /* [v8] servidor vence cache velho */
       set('md-email', userEmail || u.email || '');
       set('md-nascimento', nasc ? String(nasc).split('-').reverse().join('/') : 'não informada');
       var m = u.metodoLoginLoja || '';
       set('md-metodo', m === 'A' ? 'E-mail e senha' : (m === 'C' ? 'E-mail, código e senha' : (m === 'B' ? 'E-mail e código' : '—')));
+    }
+    /* [v8] Relê nome/data do SERVIDOR (lic_meus_dados): dado corrigido pelo
+       suporte aparece atualizado, sem valor velho guardado no aparelho. */
+    function relerDadosServidor() {
+      if (!tokenCli && !tokenLoja) return Promise.resolve(false);
+      return call('lic_meus_dados', {}, 'either').then(function (d) {
+        if (d && d.ok && d.usuario) {
+          userLoja = { name: d.usuario.nome || '', email: d.usuario.email || userEmail,
+            dataNascimento: d.usuario.dataNascimento || '', metodoLoginLoja: d.usuario.metodoLoginLoja || '' };
+          if (d.usuario.nome) userName = d.usuario.nome;
+          if (d.usuario.email) userEmail = d.usuario.email;
+          var an = $('a-nome'); if (an && userName) an.textContent = 'Olá, ' + userName;
+          atualizarMeusDados();
+          return true;
+        }
+        return false;
+      }).catch(function () { return false; });
     }
     function mostrarBoxLogin() {
       show('box-login', true);
@@ -1339,7 +1365,7 @@
           toast(say(d)); /* sessão expirada: o call() já deslogou e reabriu o login */
           return;
         }
-        areaCarregada = true; atualizarMeusDados();
+        areaCarregada = true; atualizarMeusDados(); relerDadosServidor(); /* [v8] nome/data frescos do servidor */
         show('a-tentar-de-novo', false);
         show('box-login', false); show('box-area', true);
         if (d.nome) userName = d.nome;
@@ -1913,14 +1939,46 @@
         var texto = 'Oi! Sou ' + (userName || 'cliente') + ' (' + (userEmail || 'sem e-mail') + '). ' + assunto + (detalhe ? ' ' + detalhe : '');
         window.open('https://wa.me/' + SUPORTE_WA + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
       }
-      var nd = $('nav-dados'); if (nd) nd.onclick = function () { atualizarMeusDados(); tab('dados'); };
+      var nd = $('nav-dados'); if (nd) nd.onclick = function () { atualizarMeusDados(); tab('dados'); relerDadosServidor(); }; /* [v8] relê do servidor ao abrir */
       var lc = $('l-criar-conta'); if (lc) lc.onclick = function (e) { e.preventDefault(); window.open(lojaUrl, '_blank', 'noopener'); };
+      var campoSel = $('md-correcao-campo');
+      function sincronizarCampoCorrecao() {
+        var campo = campoSel ? campoSel.value : 'outro';
+        var inp = $('md-correcao'), rot = $('md-correcao-rotulo');
+        if (!inp) return;
+        if (campo === 'data_nascimento') { inp.type = 'date'; if (rot) rot.textContent = 'Data de nascimento correta'; inp.placeholder = ''; }
+        else if (campo === 'nome') { inp.type = 'text'; if (rot) rot.textContent = 'Nome correto'; inp.placeholder = 'Escreva seu nome certo'; }
+        else { inp.type = 'text'; if (rot) rot.textContent = 'Dado correto'; inp.placeholder = 'Escreva o dado correto'; }
+      }
+      if (campoSel) campoSel.onchange = sincronizarCampoCorrecao;
+      sincronizarCampoCorrecao();
       var bc = $('md-corrigir');
       if (bc) bc.onclick = function () {
+        var campo = campoSel ? campoSel.value : 'outro';
         var v = ($('md-correcao').value || '').trim();
+        var expl = (($('md-correcao-explicacao') || {}).value || '').trim();
         if (!v) { msg('md-correcao-msg', 'Escreva o dado correto pra gente corrigir.'); return; }
-        pedidoSuporte('Quero corrigir um dado da minha conta:', v);
-        msg('md-correcao-msg', 'Pedido pronto no WhatsApp do suporte — é só enviar. A gente confere e corrige.', 'ok');
+        if (!expl) { msg('md-correcao-msg', 'Explique o motivo da correção.'); return; }
+        bc.disabled = true;
+        msg('md-correcao-msg', 'Enviando pedido…');
+        call('lic_pedido_dados_criar', { campo: campo, valorPedido: v, explicacao: expl }, 'either').then(function (d) {
+          bc.disabled = false;
+          if (d && d.ok) {
+            $('md-correcao').value = ''; $('md-correcao-explicacao').value = '';
+            msg('md-correcao-msg', say(d), 'ok');
+            return;
+          }
+          var m = say(d);
+          if (/desconhecida|sem conexão/i.test(m)) {
+            /* Servidor antigo/sem conexão: não perde o pedido, vai pelo WhatsApp. */
+            var rotulo = campo === 'data_nascimento' ? 'data de nascimento' : campo === 'nome' ? 'nome' : 'dado';
+            var valorTxt = campo === 'data_nascimento' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v.split('-').reverse().join('/') : v;
+            pedidoSuporte('Quero corrigir um dado da minha conta:', rotulo + ' correto: ' + valorTxt + '. Motivo: ' + expl);
+            msg('md-correcao-msg', 'Pedido pronto no WhatsApp do suporte — é só enviar. A gente confere e corrige.', 'ok');
+            return;
+          }
+          msg('md-correcao-msg', m);
+        });
       };
       var modal = $('chConfirmarExclusao');
       function metodoExcluir() { return window.__chMetodoAtual || (userLoja && userLoja.metodoLoginLoja) || 'B'; }
